@@ -52,11 +52,37 @@ _Avoid_: Tag, emotion label, feeling chip
 A situational or environmental attribute linked to an emotional state or entry (e.g., Work, Sleep, Social).
 _Avoid_: Category, activity tag, trigger
 
+**Affect Coordinate**:
+A two-dimensional point on a continuous plane representing valence and energy, with an origin corresponding to physiological equilibrium.
+_Avoid_: Mood coordinate, feeling score
+
+**Sleep Anchor**:
+A foundational morning check-in capturing sleep quality and dream presence to establish the day's baseline affect.
+_Avoid_: Sleep log, sleep rating
+
+**Dream Entry**:
+A qualitative record of a recalled dream captured during a Sleep Anchor, annotated with an affective tone.
+_Avoid_: Dream log, nightmare note
+
 ### Scheduling & Cadence
 
 **Check-in Window**:
-A user-configured daily timeframe for triggering local reminders for Momentary Emotions or Daily Moods.
+A user-configured daily timeframe—customizable per day of the week—for triggering local reminders for Momentary Emotions or Daily Moods.
 _Avoid_: Alarm, alert, notification time
+
+### Analytics & Reflection
+
+**Trigger Matrix**:
+A rank-ordered attribution model mapping context factors to their net delta impact on valence and energy.
+_Avoid_: Trigger list, cause-and-effect report
+
+**Recovery Latency**:
+The measured duration required for an affective state to return to baseline following an acute negative delta shift.
+_Avoid_: Bounce-back time, healing speed
+
+**Engine Diagnostic**:
+An internal analytical view exposing sample size, variance, and correlation significance to validate statistical power during alpha testing.
+_Avoid_: Debug stats, dev mode
 
 ### Security & Storage
 
