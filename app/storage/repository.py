@@ -1,0 +1,275 @@
+"""Persistent SQLite repository implementation for Journaly."""
+
+import json
+from datetime import datetime
+from typing import List, Optional
+
+from app.db import get_connection
+from app.domain.models import (
+    MomentaryEmotion,
+    DailyMood,
+    SleepAnchor,
+    DreamEntry,
+    JournalEntry
+)
+
+
+class JournalyRepository:
+    def __init__(self, db_path: str = None):
+        self.db_path = db_path
+
+    # ==========================================
+    # 1. Momentary Emotions
+    # ==========================================
+    def insert_momentary_emotion(self, emotion: MomentaryEmotion) -> MomentaryEmotion:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                INSERT INTO momentary_emotions (
+                    id, created_at, valence, energy, emotion_descriptors, context_factors, note
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    emotion.id,
+                    emotion.created_at.isoformat(),
+                    emotion.valence,
+                    emotion.energy,
+                    json.dumps(emotion.emotion_descriptors),
+                    json.dumps(emotion.context_factors),
+                    emotion.note
+                )
+            )
+            conn.commit()
+        return emotion
+
+    def get_momentary_emotions(self, limit: int = 500) -> List[MomentaryEmotion]:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                SELECT id, created_at, valence, energy, emotion_descriptors, context_factors, note
+                FROM momentary_emotions
+                ORDER BY created_at DESC
+                LIMIT ?
+                """,
+                (limit,)
+            )
+            rows = cursor.fetchall()
+
+        results = []
+        for r in rows:
+            results.append(
+                MomentaryEmotion(
+                    id=r["id"],
+                    created_at=datetime.fromisoformat(r["created_at"]),
+                    valence=r["valence"],
+                    energy=r["energy"],
+                    emotion_descriptors=json.loads(r["emotion_descriptors"]),
+                    context_factors=json.loads(r["context_factors"]),
+                    note=r["note"]
+                )
+            )
+        return results
+
+    def delete_momentary_emotion(self, item_id: str) -> bool:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute("DELETE FROM momentary_emotions WHERE id = ?", (item_id,))
+            conn.commit()
+            return cursor.rowcount > 0
+
+    # ==========================================
+    # 2. Daily Moods
+    # ==========================================
+    def insert_daily_mood(self, mood: DailyMood) -> DailyMood:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                INSERT INTO daily_moods (
+                    id, date, created_at, valence, energy, is_retrospective, reflection_note, context_factors
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    mood.id,
+                    mood.date,
+                    mood.created_at.isoformat(),
+                    mood.valence,
+                    mood.energy,
+                    1 if mood.is_retrospective else 0,
+                    mood.reflection_note,
+                    json.dumps(mood.context_factors)
+                )
+            )
+            conn.commit()
+        return mood
+
+    def get_daily_moods(self, limit: int = 500) -> List[DailyMood]:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                SELECT id, date, created_at, valence, energy, is_retrospective, reflection_note, context_factors
+                FROM daily_moods
+                ORDER BY date DESC, created_at DESC
+                LIMIT ?
+                """,
+                (limit,)
+            )
+            rows = cursor.fetchall()
+
+        results = []
+        for r in rows:
+            results.append(
+                DailyMood(
+                    id=r["id"],
+                    date=r["date"],
+                    created_at=datetime.fromisoformat(r["created_at"]),
+                    valence=r["valence"],
+                    energy=r["energy"],
+                    is_retrospective=bool(r["is_retrospective"]),
+                    reflection_note=r["reflection_note"],
+                    context_factors=json.loads(r["context_factors"])
+                )
+            )
+        return results
+
+    def delete_daily_mood(self, item_id: str) -> bool:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute("DELETE FROM daily_moods WHERE id = ?", (item_id,))
+            conn.commit()
+            return cursor.rowcount > 0
+
+    # ==========================================
+    # 3. Sleep Anchors
+    # ==========================================
+    def insert_sleep_anchor(self, anchor: SleepAnchor) -> SleepAnchor:
+        dream_json = json.dumps(anchor.dream_entry.model_dump()) if anchor.dream_entry else None
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                INSERT INTO sleep_anchors (
+                    id, date, created_at, sleep_quality, dream_recalled, dream_entry, baseline_modifier, notes
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    anchor.id,
+                    anchor.date,
+                    anchor.created_at.isoformat(),
+                    anchor.sleep_quality,
+                    1 if anchor.dream_recalled else 0,
+                    dream_json,
+                    anchor.baseline_modifier,
+                    anchor.notes
+                )
+            )
+            conn.commit()
+        return anchor
+
+    def get_sleep_anchors(self, limit: int = 500) -> List[SleepAnchor]:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                SELECT id, date, created_at, sleep_quality, dream_recalled, dream_entry, baseline_modifier, notes
+                FROM sleep_anchors
+                ORDER BY date DESC, created_at DESC
+                LIMIT ?
+                """,
+                (limit,)
+            )
+            rows = cursor.fetchall()
+
+        results = []
+        for r in rows:
+            dream = None
+            if r["dream_entry"]:
+                d_data = json.loads(r["dream_entry"])
+                dream = DreamEntry(**d_data)
+
+            results.append(
+                SleepAnchor(
+                    id=r["id"],
+                    date=r["date"],
+                    created_at=datetime.fromisoformat(r["created_at"]),
+                    sleep_quality=r["sleep_quality"],
+                    dream_recalled=bool(r["dream_recalled"]),
+                    dream_entry=dream,
+                    baseline_modifier=r["baseline_modifier"],
+                    notes=r["notes"]
+                )
+            )
+        return results
+
+    def delete_sleep_anchor(self, item_id: str) -> bool:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute("DELETE FROM sleep_anchors WHERE id = ?", (item_id,))
+            conn.commit()
+            return cursor.rowcount > 0
+
+    # ==========================================
+    # 4. Journal Entries
+    # ==========================================
+    def insert_journal_entry(self, entry: JournalEntry) -> JournalEntry:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                INSERT INTO journal_entries (
+                    id, created_at, title, content, template_name, linked_affect_id, linked_affect_type, context_factors
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    entry.id,
+                    entry.created_at.isoformat(),
+                    entry.title,
+                    entry.content,
+                    entry.template_name,
+                    entry.linked_affect_id,
+                    entry.linked_affect_type,
+                    json.dumps(entry.context_factors)
+                )
+            )
+            conn.commit()
+        return entry
+
+    def get_journal_entries(self, limit: int = 500) -> List[JournalEntry]:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                SELECT id, created_at, title, content, template_name, linked_affect_id, linked_affect_type, context_factors
+                FROM journal_entries
+                ORDER BY created_at DESC
+                LIMIT ?
+                """,
+                (limit,)
+            )
+            rows = cursor.fetchall()
+
+        results = []
+        for r in rows:
+            results.append(
+                JournalEntry(
+                    id=r["id"],
+                    created_at=datetime.fromisoformat(r["created_at"]),
+                    title=r["title"],
+                    content=r["content"],
+                    template_name=r["template_name"],
+                    linked_affect_id=r["linked_affect_id"],
+                    linked_affect_type=r["linked_affect_type"],
+                    context_factors=json.loads(r["context_factors"])
+                )
+            )
+        return results
+
+    def delete_journal_entry(self, item_id: str) -> bool:
+        with get_connection(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute("DELETE FROM journal_entries WHERE id = ?", (item_id,))
+            conn.commit()
+            return cursor.rowcount > 0

@@ -1,0 +1,15 @@
+services:
+  journaly:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: journaly-alpha
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./app:/app/app
+    environment:
+      - DATA_DIR=/app/data
+      - DATABASE_PATH=/app/data/journaly.db
+    restart: unless-stopped

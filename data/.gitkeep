@@ -1,0 +1,2 @@
+# This file ensures the data/ directory exists for mounting SQLite persistence.
+# Database files (*.db) are gitignored.

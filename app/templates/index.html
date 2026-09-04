@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journaly · 30-Day Alpha Dogfooding Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0B0F19;
+      --bg-card: #131B2E;
+      --bg-card-hover: #1E293B;
+      --bg-input: #0F172A;
+      --border: #1E293B;
+      --border-accent: #334155;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-primary: #6366F1;
+      --accent-hover: #4F46E5;
+      --quad-yellow: #F59E0B;
+      --quad-red: #EF4444;
+      --quad-green: #10B981;
+      --quad-blue: #3B82F6;
+      --quad-center: #8B5CF6;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(19, 27, 46, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #6366F1, #A855F7);
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .logo-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .alpha-pill {
+      font-size: 0.75rem;
+      background: rgba(99, 102, 241, 0.15);
+      color: #A5B4FC;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .db-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+      background: var(--bg-card-hover);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-input);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.55rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Cards & Containers */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* 5x5 Affect Grid (ADR-0018) */
+    .grid-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-axis-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-wrapper {
+      position: relative;
+      display: inline-block;
+      padding: 1rem;
+      background: #080D1A;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .affect-grid-5x5 {
+      display: grid;
+      grid-template-columns: repeat(5, 52px);
+      grid-template-rows: repeat(5, 52px);
+      gap: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .affect-grid-5x5 {
+        grid-template-columns: repeat(5, 42px);
+        grid-template-rows: repeat(5, 42px);
+        gap: 4px;
+      }
+    }
+
+    .grid-cell {
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      transition: transform 0.1s, border-color 0.1s;
+      user-select: none;
+    }
+
+    .grid-cell:hover {
+      transform: scale(1.08);
+      z-index: 5;
+      border-color: #FFFFFF;
+    }
+
+    .grid-cell.selected {
+      border-color: #FFFFFF !important;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
+      transform: scale(1.12);
+      z-index: 10;
+    }
+
+    /* Quadrant Colors */
+    .cell-yellow { background: rgba(245, 158, 11, 0.35); color: #FDE68A; }
+    .cell-red { background: rgba(239, 68, 68, 0.35); color: #FECACA; }
+    .cell-green { background: rgba(16, 185, 129, 0.35); color: #A7F3D0; }
+    .cell-blue { background: rgba(59, 130, 246, 0.35); color: #BFDBFE; }
+    .cell-homeostasis { background: rgba(139, 92, 246, 0.5); color: #E9D5FF; font-weight: 700; }
+
+    .grid-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      font-size: 0.75rem;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* Chips & Tags */
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--border-accent);
+      color: var(--text-main);
+    }
+
+    .chip.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: white;
+      font-weight: 500;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .btn {
+      background: var(--accent-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #F87171;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 4px;
+    }
+
+    .btn-danger-outline:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* Timeline Items (ADR-0011) */
+    .timeline-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      display: flex;
+      gap: 1rem;
+      transition: border-color 0.15s;
+      position: relative;
+    }
+
+    .timeline-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .stream-indicator {
+      width: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .timeline-content {
+      flex: 1;
+    }
+
+    .timeline-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .badge-emotion { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .badge-mood { background: rgba(139, 92, 246, 0.15); color: #C084FC; }
+    .badge-sleep { background: rgba(99, 102, 241, 0.15); color: #A5B4FC; }
+    .badge-journal { background: rgba(14, 165, 233, 0.15); color: #38BDF8; }
+
+    .timeline-timestamp {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-subtitle {
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.65rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .timeline-tag {
+      font-size: 0.7rem;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Diagnostics Section (ADR-0009, ADR-0023) */
+    .diag-metric {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .diag-metric:last-child {
+      border-bottom: none;
+    }
+
+    .diag-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366F1, #10B981);
+      border-radius: 9999px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    /* Safety Card Banner (ADR-0013) */
+    .safety-banner {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .safety-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .safety-title {
+      font-weight: 700;
+      color: #F87171;
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    .safety-text {
+      font-size: 0.82rem;
+      color: #FECACA;
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.5;
+    }
+
+    /* Star rating */
+    .star-rating {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .star-rating span {
+      color: #475569;
+      transition: color 0.15s;
+    }
+
+    .star-rating span.active {
+      color: #FBBF24;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <span class="logo-badge">J</span>
+        <span class="logo-title">Journaly</span>
+        <span class="alpha-pill">N-of-1 Alpha (ADR-0023)</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="db-status">
+          <span class="status-dot"></span>
+          <span>SQLite: {{ db_path }}</span>
+        </div>
+        <a href="/docs" target="_blank" class="nav-link">API Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Layout -->
+  <main>
+    <!-- Left Column: Check-in Actions & Multi-Stream Timeline -->
+    <div>
+      <!-- Safety Card Trigger (ADR-0013) -->
+      {% if safety_card.triggered %}
+      <div class="safety-banner" id="safetyBanner">
+        <div class="safety-icon">🤍</div>
+        <div>
+          <div class="safety-title">Grounding Resource · Take a Moment</div>
+          <div class="safety-text">
+            {{ safety_card.trigger_reason }} {{ safety_card.disclaimer }}
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" onclick="openModal('groundingModal')">
+              Grounding Exercises
+            </button>
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" onclick="openModal('crisisModal')">
+              Free Support Contacts
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Primary Tabs: Decoupled Multi-Stream Logging -->
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchStreamTab('emotionTab', this)">⚡ Momentary Emotion</button>
+        <button class="tab-btn" onclick="switchStreamTab('sleepTab', this)">🌙 Sleep Anchor</button>
+        <button class="tab-btn" onclick="switchStreamTab('moodTab', this)">🌅 Daily Mood</button>
+        <button class="tab-btn" onclick="switchStreamTab('journalTab', this)">📖 Journal Entry</button>
+      </div>
+
+      <!-- Tab 1: Momentary Emotion (ADR-0011, ADR-0018) -->
+      <div id="emotionTab" class="stream-tab-content">
+        <div class="card">
+          <div class="card-title">
+            <span>Log Momentary Emotion</span>
+            <span id="selectedCoordsDisplay" style="font-family: 'JetBrains Mono'; font-size: 0.85rem; color: var(--text-muted);">
+              Valence: 0.0 · Energy: 0.0 (Homeostasis)
+            </span>
+          </div>
+          <div class="card-desc">
+            Sub-5-second check-in on the discrete 5×5 Affect Grid. Tap any cell to record your acute state.
+          </div>
+
+          <!-- 5x5 Affect Grid -->
+          <div class="grid-container">
+            <div class="grid-axis-label">▲ High Activation / Energy</div>
+            <div class="grid-wrapper">
+              <div class="affect-grid-5x5" id="affectGrid">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+            <div class="grid-axis-label" style="margin-top: 0.4rem;">▼ Low Activation / Lethargic</div>
+
+            <div class="grid-legend">
+              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-red);"></div> High Unpleasant (Red)</div>
+              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-yellow);"></div> High Pleasant (Yellow)</div>
+              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-blue);"></div> Low Unpleasant (Blue)</div>
+              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-green);"></div> Low Pleasant (Green)</div>
+              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-center);"></div> Homeostasis</div>
+            </div>
+          </div>
+
+          <!-- Emotion Descriptors Scaffolding -->
+          <div class="form-group">
+            <label class="form-label">Emotion Descriptors (Tap to select)</label>
+            <div class="chips-container" id="emotionDescriptorsChips">
+              <!-- Dynamically populated based on quadrant -->
+            </div>
+          </div>
+
+          <!-- Context Factors (Trigger Matrix inputs) -->
+          <div class="form-group">
+            <label class="form-label">Context Factors (Situational attribution)</label>
+            <div class="chips-container" id="contextFactorsChips">
+              <div class="chip" onclick="toggleChip(this)">Work</div>
+              <div class="chip" onclick="toggleChip(this)">Sleep</div>
+              <div class="chip" onclick="toggleChip(this)">Social</div>
+              <div class="chip" onclick="toggleChip(this)">Family</div>
+              <div class="chip" onclick="toggleChip(this)">Health</div>
+              <div class="chip" onclick="toggleChip(this)">Exercise</div>
+              <div class="chip" onclick="toggleChip(this)">Hobbies</div>
+              <div class="chip" onclick="toggleChip(this)">Commute</div>
+              <div class="chip" onclick="toggleChip(this)">Nutrition</div>
+              <div class="chip" onclick="toggleChip(this)">Solitude</div>
+            </div>
+          </div>
+
+          <!-- Brief Acute Note -->
+          <div class="form-group">
+            <label class="form-label">Brief Acute Note (Optional)</label>
+            <input type="text" id="emotionNote" class="form-input" placeholder="What's happening right now?">
+          </div>
+
+          <button class="btn" style="width: 100%;" onclick="submitMomentaryEmotion()">
+            Record Momentary Emotion
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Sleep Anchor (ADR-0007) -->
+      <div id="sleepTab" class="stream-tab-content" style="display: none;">
+        <div class="card">
+          <div class="card-title">Morning Sleep Anchor</div>
+          <div class="card-desc">
+            Morning baseline calibration ($B_0$) to decouple overnight sleep debt from daytime situational stressors.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Date</label>
+            <input type="date" id="sleepDate" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Sleep Quality (1 = Poor, 5 = Excellent)</label>
+            <div class="star-rating" id="sleepQualityRating">
+              <span data-val="1" onclick="setSleepQuality(1)">★</span>
+              <span data-val="2" onclick="setSleepQuality(2)">★</span>
+              <span data-val="3" class="active" onclick="setSleepQuality(3)">★</span>
+              <span data-val="4" onclick="setSleepQuality(4)">☆</span>
+              <span data-val="5" onclick="setSleepQuality(5)">☆</span>
+            </div>
+            <span id="sleepQualityLabel" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; display: block;">
+              Quality 3/5 · Baseline Modifier $B_0$: 0.00
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <input type="checkbox" id="dreamRecalled" onchange="toggleDreamSection(this.checked)"> Recalled a Dream?
+            </label>
+          </div>
+
+          <div id="dreamSection" style="display: none; background: var(--bg-input); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Affective Tone</label>
+              <select id="dreamTone" class="form-select">
+                <option value="pleasant">Pleasant / Inspiring</option>
+                <option value="neutral" selected>Neutral</option>
+                <option value="vivid">Vivid / Curious</option>
+                <option value="distressing">Distressing</option>
+                <option value="nightmare">Nightmare</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dream Narrative</label>
+              <textarea id="dreamNarrative" class="form-textarea" placeholder="Brief recollection of the dream..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Morning Notes</label>
+            <input type="text" id="sleepNotes" class="form-input" placeholder="Woke up refreshed, slight headache, etc.">
+          </div>
+
+          <button class="btn" style="width: 100%;" onclick="submitSleepAnchor()">
+            Log Morning Sleep Anchor
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Daily Mood (ADR-0014) -->
+      <div id="moodTab" class="stream-tab-content" style="display: none;">
+        <div class="card">
+          <div class="card-title">Daily Mood Reflection</div>
+          <div class="card-desc">
+            End-of-day aggregate evaluation. Permissive retrospective logging until midday next day with recall bias flag.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Day</label>
+            <input type="date" id="dailyMoodDate" class="form-input" onchange="checkRetrospectiveFlag()">
+            <span id="retroNotice" style="display: none; font-size: 0.75rem; color: #F59E0B; margin-top: 0.25rem;">
+              ⚠️ Date is prior to today. Will be logged with <code>is_retrospective = true</code> (ADR-0014 recall bias flag).
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Day Affect Grid Position</label>
+            <div style="display: flex; gap: 1rem;">
+              <div style="flex: 1;">
+                <label class="form-label" style="font-size: 0.75rem;">Valence (Pleasantness)</label>
+                <select id="dailyValence" class="form-select">
+                  <option value="-1.0">-1.0 (Very Unpleasant)</option>
+                  <option value="-0.5">-0.5 (Unpleasant)</option>
+                  <option value="0.0" selected>0.0 (Neutral Baseline)</option>
+                  <option value="0.5">+0.5 (Pleasant)</option>
+                  <option value="1.0">+1.0 (Very Pleasant)</option>
+                </select>
+              </div>
+              <div style="flex: 1;">
+                <label class="form-label" style="font-size: 0.75rem;">Energy (Activation)</label>
+                <select id="dailyEnergy" class="form-select">
+                  <option value="-1.0">-1.0 (Lethargic / Drained)</option>
+                  <option value="-0.5">-0.5 (Low Energy)</option>
+                  <option value="0.0" selected>0.0 (Moderate Energy)</option>
+                  <option value="0.5">+0.5 (High Energy)</option>
+                  <option value="1.0">+1.0 (Very Energized)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">End of Day Reflection Note</label>
+            <textarea id="dailyReflectionNote" class="form-textarea" placeholder="Summary of what defined the day overall..."></textarea>
+          </div>
+
+          <button class="btn" style="width: 100%;" onclick="submitDailyMood()">
+            Record Daily Mood
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 4: Journal Entry & Reflect Action (ADR-0011, CONTEXT.md) -->
+      <div id="journalTab" class="stream-tab-content" style="display: none;">
+        <div class="card">
+          <div class="card-title">
+            <span>Reflective Journal Entry</span>
+            <span id="linkedAffectBadge" style="display: none; font-size: 0.75rem; background: rgba(99, 102, 241, 0.2); color: #A5B4FC; padding: 0.2rem 0.5rem; border-radius: 4px;">
+              Linked Reflect Action
+            </span>
+          </div>
+          <div class="card-desc">
+            Unconstrained or template-guided reflection. Decoupled from quantitative rating requirements.
+          </div>
+
+          <!-- Template Selector -->
+          <div class="form-group">
+            <label class="form-label">Seeding Template</label>
+            <select id="journalTemplateSelect" class="form-select" onchange="applyJournalTemplate(this.value)">
+              <option value="Freeform">Freeform (Blank Canvas)</option>
+              <option value="Daily Reflection">Daily Reflection (Wins, Challenges, Outlook)</option>
+              <option value="Affect Deep-Dive">Affect Deep-Dive (Unpacking an Acute Trigger)</option>
+              <option value="Gratitude & Grounding">Gratitude & Grounding</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" id="journalTitle" class="form-input" value="Evening Reflection">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reflection Content</label>
+            <textarea id="journalContent" class="form-textarea" style="min-height: 140px;" placeholder="Write your thoughts..."></textarea>
+          </div>
+
+          <input type="hidden" id="linkedAffectId" value="">
+          <input type="hidden" id="linkedAffectType" value="">
+
+          <button class="btn" style="width: 100%;" onclick="submitJournalEntry()">
+            Save Journal Entry
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Stream Timeline Stream (ADR-0011) -->
+      <div class="card">
+        <div class="card-title">
+          <span>Decoupled Multi-Stream Timeline</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);" id="timelineCount">
+            {{ timeline|length }} items
+          </span>
+        </div>
+        <div class="card-desc">
+          Unified reverse-chronological stream presenting Momentary Emotions, Sleep Anchors, Daily Moods, and Journal Entries.
+        </div>
+
+        <div class="timeline-stream" id="timelineStream">
+          {% if timeline %}
+            {% for item in timeline %}
+              <div class="timeline-card">
+                <div class="stream-indicator" style="background-color: {{ item.quadrant_color or '#6366F1' }};"></div>
+                <div class="timeline-content">
+                  <div class="timeline-meta">
+                    <span class="timeline-badge badge-{{ item.stream_type.split('_')[0] }}">
+                      {{ item.stream_type.replace('_', ' ').title() }}
+                    </span>
+                    <span class="timeline-timestamp">{{ item.timestamp[:16].replace('T', ' ') }}</span>
+                  </div>
+
+                  <div class="timeline-title">{{ item.display_title }}</div>
+                  <div class="timeline-subtitle">{{ item.display_subtitle }}</div>
+
+                  <div class="timeline-footer">
+                    <div class="timeline-tags">
+                      {% for tag in item.tags %}
+                        <span class="timeline-tag">{{ tag }}</span>
+                      {% endfor %}
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                      {% if item.can_reflect %}
+                        <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.5rem;" 
+                                onclick="triggerReflectAction('{{ item.id }}', '{{ item.stream_type }}', '{{ item.display_title }}')">
+                          Reflect ✍️
+                        </button>
+                      {% endif %}
+                      <button class="btn-danger-outline" onclick="deleteItem('{{ item.stream_type }}', '{{ item.id }}')">
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <div class="empty-state">
+              <div class="empty-icon">🍃</div>
+              <p>No records logged yet.</p>
+              <p style="font-size: 0.8rem; margin-top: 0.25rem;">
+                Select a cell on the 5×5 Affect Grid above or log a Sleep Anchor to start your 30-day alpha dataset.
+              </p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Engine Diagnostic & Statistical Power View (ADR-0009, ADR-0023) -->
+    <div>
+      <div class="card">
+        <div class="card-title">
+          <span>Engine Diagnostic</span>
+          <span class="alpha-pill">Day {{ diagnostics.alpha_day_count }}/30</span>
+        </div>
+        <div class="card-desc">
+          Longitudinal mathematical validation view for the 30-day N-of-1 alpha dogfooding protocol.
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width: {{ (diagnostics.alpha_day_count / 30 * 100) | round }}%;"></div>
+        </div>
+
+        <div class="diag-metric">
+          <span style="color: var(--text-muted);">Alpha Status</span>
+          <span class="diag-value" style="color: #60A5FA;">{{ diagnostics.alpha_readiness_status }}</span>
+        </div>
+        <div class="diag-metric">
+          <span style="color: var(--text-muted);">Momentary Emotions</span>
+          <span class="diag-value">{{ diagnostics.total_momentary_emotions }}</span>
+        </div>
+        <div class="diag-metric">
+          <span style="color: var(--text-muted);">Daily Moods</span>
+          <span class="diag-value">{{ diagnostics.total_daily_moods }}</span>
+        </div>
+        <div class="diag-metric">
+          <span style="color: var(--text-muted);">Sleep Anchors</span>
+          <span class="diag-value">{{ diagnostics.total_sleep_anchors }}</span>
+        </div>
+        <div class="diag-metric">
+          <span style="color: var(--text-muted);">Journal Entries</span>
+          <span class="diag-value">{{ diagnostics.total_journal_entries }}</span>
+        </div>
+
+        <div style="margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+          <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem;">
+            14-Day Rolling Baseline ($B$)
+          </div>
+          <div class="diag-metric">
+            <span style="color: var(--text-muted);">Mean Valence</span>
+            <span class="diag-value">{{ "%+.2f"|format(diagnostics.rolling_baseline.mean_valence) }}</span>
+          </div>
+          <div class="diag-metric">
+            <span style="color: var(--text-muted);">Mean Energy</span>
+            <span class="diag-value">{{ "%+.2f"|format(diagnostics.rolling_baseline.mean_energy) }}</span>
+          </div>
+          <div class="diag-metric">
+            <span style="color: var(--text-muted);">Sample Size ($N$)</span>
+            <span class="diag-value">{{ diagnostics.rolling_baseline.sample_size }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trigger Matrix (ADR-0021) -->
+      <div class="card">
+        <div class="card-title">
+          <span>Trigger Matrix</span>
+          <span style="font-size: 0.75rem; color: #A5B4FC;">ADR-0021</span>
+        </div>
+        <div class="card-desc">
+          Context factor delta shifts ($\Delta V$, $\Delta E$) against rolling baseline. Association-only transparency ($N \ge 3$).
+        </div>
+
+        {% if diagnostics.trigger_matrix %}
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>$N$</th>
+                <th>$\Delta V$</th>
+                <th>$\Delta E$</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in diagnostics.trigger_matrix %}
+              <tr>
+                <td style="font-weight: 500;">{{ item.context_factor }}</td>
+                <td style="font-family: 'JetBrains Mono';">{{ item.sample_size_n }}</td>
+                <td style="font-family: 'JetBrains Mono'; color: {{ '#10B981' if item.mean_valence_delta >= 0 else '#EF4444' }};">
+                  {{ "%+.2f"|format(item.mean_valence_delta) }}
+                </td>
+                <td style="font-family: 'JetBrains Mono';">
+                  {{ "%+.2f"|format(item.mean_energy_delta) }}
+                </td>
+                <td style="font-size: 0.7rem; color: var(--text-muted);">
+                  {{ item.statistical_confidence }}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div style="font-size: 0.8rem; color: var(--text-muted); padding: 0.5rem 0;">
+          No context factors tagged yet. Add tags like "Work" or "Sleep" when logging Momentary Emotions to compute delta shifts.
+        </div>
+        {% endif %}
+
+        <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.85rem; line-height: 1.4; border-top: 1px solid var(--border); padding-top: 0.5rem;">
+          ℹ️ <strong>Association Transparency</strong>: Observed deltas represent behavioral co-occurrence correlations, not confirmed medical causation.
+        </div>
+      </div>
+
+      <!-- Daily Score Comparison -->
+      <div class="card">
+        <div class="card-title">Predicted vs Subjective Mood</div>
+        <div class="card-desc">
+          Evaluates divergence between algorithmic momentary predictions and subjective end-of-day scores.
+        </div>
+
+        {% if diagnostics.daily_score_comparisons %}
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Pred ($V$)</th>
+                <th>Subj ($V$)</th>
+                <th>Divergence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for comp in diagnostics.daily_score_comparisons[:7] %}
+              <tr>
+                <td style="font-family: 'JetBrains Mono'; font-size: 0.75rem;">{{ comp.date[5:] }}</td>
+                <td style="font-family: 'JetBrains Mono';">
+                  {{ "%+.1f"|format(comp.predicted_valence) if comp.predicted_valence is not none else "—" }}
+                </td>
+                <td style="font-family: 'JetBrains Mono';">
+                  {{ "%+.1f"|format(comp.subjective_valence) if comp.subjective_valence is not none else "—" }}
+                  {% if comp.is_retrospective %}<span title="Retrospective Log">⏱️</span>{% endif %}
+                </td>
+                <td style="font-family: 'JetBrains Mono'; color: #CBD5E1;">
+                  {{ "%.2f"|format(comp.divergence_score) if comp.divergence_score is not none else "—" }}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div style="font-size: 0.8rem; color: var(--text-muted); padding: 0.5rem 0;">
+          Log both Momentary Emotions and Daily Moods on the same day to observe algorithmic divergence.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // State
+    const VALID_STEPS = [-1.0, -0.5, 0.0, 0.5, 1.0];
+    let selectedValence = 0.0;
+    let selectedEnergy = 0.0;
+    let selectedSleepQuality = 3;
+
+    const QUADRANT_DESCRIPTORS = {
+      "high_energy_positive": ["Joyful", "Excited", "Motivated", "Inspired", "Energized", "Proud", "Optimistic", "Playful"],
+      "high_energy_negative": ["Anxious", "Frustrated", "Angry", "Stressed", "Overwhelmed", "Restless", "Irritated", "Frightened"],
+      "low_energy_positive": ["Calm", "Grateful", "Content", "Peaceful", "Relaxed", "Serene", "Satisfied", "Reflective"],
+      "low_energy_negative": ["Sad", "Drained", "Lonely", "Depressed", "Exhausted", "Disappointed", "Bored", "Gloomy"],
+      "homeostasis": ["Centered", "Balanced", "Neutral", "Even-keeled"]
+    };
+
+    const TEMPLATES = {
+      "Freeform": "",
+      "Daily Reflection": "### What went well today?\n- \n\n### What challenged me?\n- \n\n### What am I looking forward to tomorrow?\n- ",
+      "Affect Deep-Dive": "### Immediate Affect Trigger\nWhat specifically happened right before this feeling?\n\n### Bodily Sensations\nWhere do I feel this physiological activation?\n\n### Perspective Shift\nWhat is one constructive reframe of this situation?\n",
+      "Gratitude & Grounding": "### 3 Things I am Grateful For\n1. \n2. \n3. \n\n### Present Grounding\nRight now, in this moment, I am safe and focused on..."
+    };
+
+    // Initialize 5x5 Affect Grid
+    function initAffectGrid() {
+      const grid = document.getElementById("affectGrid");
+      grid.innerHTML = "";
+
+      // Energy goes from +1.0 (top) down to -1.0 (bottom)
+      const energyLevels = [1.0, 0.5, 0.0, -0.5, -1.0];
+      // Valence goes from -1.0 (left) to +1.0 (right)
+      const valenceLevels = [-1.0, -0.5, 0.0, 0.5, 1.0];
+
+      energyLevels.forEach(e => {
+        valenceLevels.forEach(v => {
+          const cell = document.createElement("div");
+          cell.className = "grid-cell " + getCellClass(v, e);
+          cell.dataset.valence = v;
+          cell.dataset.energy = e;
+          cell.innerHTML = `<span>${v >= 0 ? '+' : ''}${v}</span><span>${e >= 0 ? '+' : ''}${e}</span>`;
+
+          if (v === 0.0 && e === 0.0) {
+            cell.classList.add("selected");
+          }
+
+          cell.onclick = () => selectGridCell(v, e, cell);
+          grid.appendChild(cell);
+        });
+      });
+
+      updateDescriptorsChips("homeostasis");
+    }
+
+    function getCellClass(v, e) {
+      if (v === 0.0 && e === 0.0) return "cell-homeostasis";
+      if (e >= 0.0 && v > 0.0) return "cell-yellow";
+      if (e > 0.0 && v <= 0.0) return "cell-red";
+      if (e <= 0.0 && v >= 0.0) return "cell-green";
+      return "cell-blue";
+    }
+
+    function classifyQuad(v, e) {
+      if (v === 0.0 && e === 0.0) return "homeostasis";
+      if (e >= 0.0 && v > 0.0) return "high_energy_positive";
+      if (e > 0.0 && v <= 0.0) return "high_energy_negative";
+      if (e <= 0.0 && v >= 0.0) return "low_energy_positive";
+      return "low_energy_negative";
+    }
+
+    function selectGridCell(v, e, cellEl) {
+      selectedValence = v;
+      selectedEnergy = e;
+
+      document.querySelectorAll(".grid-cell").forEach(c => c.classList.remove("selected"));
+      cellEl.classList.add("selected");
+
+      const quad = classifyQuad(v, e);
+      document.getElementById("selectedCoordsDisplay").innerText = 
+        `Valence: ${v >= 0 ? '+' : ''}${v.toFixed(1)} · Energy: ${e >= 0 ? '+' : ''}${e.toFixed(1)} (${quad.replace(/_/g, ' ')})`;
+
+      updateDescriptorsChips(quad);
+    }
+
+    function updateDescriptorsChips(quad) {
+      const container = document.getElementById("emotionDescriptorsChips");
+      container.innerHTML = "";
+      const descriptors = QUADRANT_DESCRIPTORS[quad] || QUADRANT_DESCRIPTORS["homeostasis"];
+      descriptors.forEach(desc => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.innerText = desc;
+        chip.onclick = () => toggleChip(chip);
+        container.appendChild(chip);
+      });
+    }
+
+    function toggleChip(el) {
+      el.classList.toggle("active");
+    }
+
+    function getActiveChips(containerId) {
+      const chips = document.querySelectorAll(`#${containerId} .chip.active`);
+      return Array.from(chips).map(c => c.innerText);
+    }
+
+    // Tab Switching
+    function switchStreamTab(tabId, btn) {
+      document.querySelectorAll(".stream-tab-content").forEach(el => el.style.display = "none");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).style.display = "block";
+      btn.classList.add("active");
+    }
+
+    // Sleep Quality Rating
+    function setSleepQuality(val) {
+      selectedSleepQuality = val;
+      const stars = document.querySelectorAll("#sleepQualityRating span");
+      stars.forEach(s => {
+        const v = parseInt(s.dataset.val);
+        if (v <= val) {
+          s.classList.add("active");
+          s.innerText = "★";
+        } else {
+          s.classList.remove("active");
+          s.innerText = "☆";
+        }
+      });
+      const mod = ((val - 3) * 0.25).toFixed(2);
+      document.getElementById("sleepQualityLabel").innerText = 
+        `Quality ${val}/5 · Baseline Modifier B0: ${mod >= 0 ? '+' : ''}${mod}`;
+    }
+
+    function toggleDreamSection(checked) {
+      document.getElementById("dreamSection").style.display = checked ? "block" : "none";
+    }
+
+    function checkRetrospectiveFlag() {
+      const val = document.getElementById("dailyMoodDate").value;
+      if (!val) return;
+      const today = new Date().toISOString().split("T")[0];
+      const notice = document.getElementById("retroNotice");
+      if (val < today) {
+        notice.style.display = "block";
+      } else {
+        notice.style.display = "none";
+      }
+    }
+
+    function applyJournalTemplate(name) {
+      const text = TEMPLATES[name] || "";
+      document.getElementById("journalContent").value = text;
+    }
+
+    function triggerReflectAction(affectId, affectType, title) {
+      // Switch to journal tab
+      const journalTabBtn = document.querySelectorAll(".tab-btn")[3];
+      switchStreamTab("journalTab", journalTabBtn);
+
+      document.getElementById("linkedAffectId").value = affectId;
+      document.getElementById("linkedAffectType").value = affectType;
+      document.getElementById("journalTitle").value = `Reflecting on: ${title}`;
+      document.getElementById("linkedAffectBadge").style.display = "inline-block";
+      document.getElementById("linkedAffectBadge").innerText = `Linked to ${affectType.replace('_', ' ')}`;
+
+      // Pre-seed with deep-dive template
+      document.getElementById("journalTemplateSelect").value = "Affect Deep-Dive";
+      applyJournalTemplate("Affect Deep-Dive");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Submit Handlers
+    async function submitMomentaryEmotion() {
+      const descriptors = getActiveChips("emotionDescriptorsChips");
+      const factors = getActiveChips("contextFactorsChips");
+      const note = document.getElementById("emotionNote").value;
+
+      try {
+        const res = await fetch("/api/emotions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            valence: selectedValence,
+            energy: selectedEnergy,
+            emotion_descriptors: descriptors,
+            context_factors: factors,
+            note: note || null
+          })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          window.location.reload();
+        } else {
+          alert("Error logging emotion.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error.");
+      }
+    }
+
+    async function submitSleepAnchor() {
+      const date = document.getElementById("sleepDate").value;
+      const dreamRecalled = document.getElementById("dreamRecalled").checked;
+      let dreamEntry = null;
+      if (dreamRecalled) {
+        dreamEntry = {
+          narrative: document.getElementById("dreamNarrative").value,
+          affective_tone: document.getElementById("dreamTone").value
+        };
+      }
+      const notes = document.getElementById("sleepNotes").value;
+
+      try {
+        const res = await fetch("/api/sleep-anchors", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            date: date || undefined,
+            sleep_quality: selectedSleepQuality,
+            dream_recalled: dreamRecalled,
+            dream_entry: dreamEntry,
+            notes: notes || null
+          })
+        });
+
+        if (res.ok) {
+          window.location.reload();
+        } else {
+          alert("Error logging sleep anchor.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error.");
+      }
+    }
+
+    async function submitDailyMood() {
+      const date = document.getElementById("dailyMoodDate").value;
+      const v = parseFloat(document.getElementById("dailyValence").value);
+      const e = parseFloat(document.getElementById("dailyEnergy").value);
+      const note = document.getElementById("dailyReflectionNote").value;
+
+      try {
+        const res = await fetch("/api/daily-moods", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            date: date || undefined,
+            valence: v,
+            energy: e,
+            reflection_note: note || null
+          })
+        });
+
+        if (res.ok) {
+          window.location.reload();
+        } else {
+          alert("Error logging daily mood.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error.");
+      }
+    }
+
+    async function submitJournalEntry() {
+      const title = document.getElementById("journalTitle").value;
+      const content = document.getElementById("journalContent").value;
+      const template = document.getElementById("journalTemplateSelect").value;
+      const linkedId = document.getElementById("linkedAffectId").value || null;
+      const linkedType = document.getElementById("linkedAffectType").value || null;
+
+      try {
+        const res = await fetch("/api/journal-entries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: title,
+            content: content,
+            template_name: template,
+            linked_affect_id: linkedId,
+            linked_affect_type: linkedType
+          })
+        });
+
+        if (res.ok) {
+          window.location.reload();
+        } else {
+          alert("Error saving journal entry.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error.");
+      }
+    }
+
+    async function deleteItem(streamType, itemId) {
+      if (!confirm("Delete this record from local SQLite?")) return;
+      try {
+        const res = await fetch(`/api/timeline/${streamType}/${itemId}`, { method: "DELETE" });
+        if (res.ok) {
+          window.location.reload();
+        } else {
+          alert("Error deleting item.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error.");
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // Set today's date in pickers
+    document.addEventListener("DOMContentLoaded", () => {
+      initAffectGrid();
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("sleepDate").value = today;
+      document.getElementById("dailyMoodDate").value = today;
+    });
+  </script>
+
+  <!-- Grounding Exercises Modal -->
+  <div id="groundingModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: #F8FAFC;">🌱 Guided Grounding Exercises</h3>
+        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;" onclick="closeModal('groundingModal')">✕</button>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">5-4-3-2-1 Sensory Technique (3 min)</div>
+        <p style="font-size: 0.85rem; color: #CBD5E1; line-height: 1.5;">
+          Take a deep breath. Look around your space and name silently or aloud:
+          <br>• <strong>5 things you can see</strong>
+          <br>• <strong>4 things you can physically feel</strong> (e.g. feet on floor, fabric)
+          <br>• <strong>3 things you can hear</strong>
+          <br>• <strong>2 things you can smell</strong>
+          <br>• <strong>1 positive affirmation</strong> or focus for this present moment
+        </p>
+      </div>
+
+      <div style="margin-bottom: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">Box Breathing (Square Respiration - 2 min)</div>
+        <p style="font-size: 0.85rem; color: #CBD5E1; line-height: 1.5;">
+          Slow your sympathetic nervous system:
+          <br>1. Inhale slowly through nose for <strong>4 seconds</strong>
+          <br>2. Hold breath gently for <strong>4 seconds</strong>
+          <br>3. Exhale smoothly through mouth for <strong>4 seconds</strong>
+          <br>4. Hold empty lungs for <strong>4 seconds</strong>
+          <br>Repeat for 4 to 6 cycles.
+        </p>
+      </div>
+
+      <button class="btn" style="width: 100%;" onclick="closeModal('groundingModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Crisis Contacts Modal -->
+  <div id="crisisModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: #F87171;">🤍 Free, Confidential Support</h3>
+        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;" onclick="closeModal('crisisModal')">✕</button>
+      </div>
+
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Journaly is a self-reflection tool, not an emergency medical service. If you need someone to talk to right now, trained compassionate help is free and confidential:
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">988 Suicide & Crisis Lifeline</div>
+          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Call or text 988 (US & Canada) · 24/7 Free</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Immediate support from trained crisis counselors.</div>
+        </div>
+
+        <div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">Crisis Text Line</div>
+          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Text HOME to 741741 (US, UK, Canada) · 24/7 Free</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Free SMS-based crisis counseling and de-escalation.</div>
+        </div>
+
+        <div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">International Support Directory</div>
+          <div style="font-size: 0.8rem; color: #60A5FA; margin: 0.2rem 0;">
+            <a href="https://findahelpline.com" target="_blank" style="color: #60A5FA; text-decoration: underline;">findahelpline.com</a> / 
+            <a href="https://www.befrienders.org" target="_blank" style="color: #60A5FA; text-decoration: underline;">befrienders.org</a>
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Free confidential crisis lines across 130+ countries.</div>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal('crisisModal')">Close</button>
+    </div>
+  </div>
+</body>
+</html>
