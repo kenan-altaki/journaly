@@ -37,7 +37,7 @@ An acute, in-the-moment check-in capturing how the user feels right now, measure
 _Avoid_: Mood swing, feeling, state, temporary mood
 
 **Daily Mood**:
-An aggregate, reflective evaluation of the user's overall affective disposition across an entire day.
+An aggregate, reflective evaluation of the user's overall affective disposition across an entire day, captured on the Affect Grid.
 _Avoid_: Daily rating, daily score, day grade
 
 **Predicted Daily Score**:
@@ -89,7 +89,7 @@ _Avoid_: Alarm, alert, notification time
 ### Navigation & Exploration
 
 **Timeline**:
-A unified, reverse-chronological stream presenting Journal Entries, Momentary Emotions, and Sleep Anchors.
+A unified, reverse-chronological stream presenting Journal Entries, Momentary Emotions, Sleep Anchors, and Daily Moods.
 _Avoid_: Feed, river, history list, activity stream
 
 **Mood Calendar**:
@@ -126,15 +126,15 @@ _Avoid_: Crisis popup, alert modal, suicide warning, emergency screen
 
 ### Security & Storage
 
-**Vault**:
+**Vault** (Phase 2):
 A password-protected, AES-256 encrypted zip archive containing exported local database records, markdown documents, and attachments for PC extraction and archiving.
 _Avoid_: Backup file, export dump, zip container
 
-**Full Restore**:
+**Full Restore** (Phase 2):
 A complete rehydration of the local database and attachments from a Vault onto a fresh installation.
 _Avoid_: Overwrite, wipe, hard reset
 
-**Merge Restore**:
+**Merge Restore** (Phase 2):
 A non-destructive recovery operation that reconciles records from a Vault into an existing active local database without overwriting newer unbacked-up data.
 _Avoid_: Sync, import, batch add
 
