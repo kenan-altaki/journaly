@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Journaly · 30-Day Alpha Dogfooding Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg-dark: #0B0F19;
@@ -276,11 +279,31 @@
     }
 
     /* Quadrant Colors */
-    .cell-yellow { background: rgba(245, 158, 11, 0.35); color: #FDE68A; }
-    .cell-red { background: rgba(239, 68, 68, 0.35); color: #FECACA; }
-    .cell-green { background: rgba(16, 185, 129, 0.35); color: #A7F3D0; }
-    .cell-blue { background: rgba(59, 130, 246, 0.35); color: #BFDBFE; }
-    .cell-homeostasis { background: rgba(139, 92, 246, 0.5); color: #E9D5FF; font-weight: 700; }
+    .cell-yellow {
+      background: rgba(245, 158, 11, 0.35);
+      color: #FDE68A;
+    }
+
+    .cell-red {
+      background: rgba(239, 68, 68, 0.35);
+      color: #FECACA;
+    }
+
+    .cell-green {
+      background: rgba(16, 185, 129, 0.35);
+      color: #A7F3D0;
+    }
+
+    .cell-blue {
+      background: rgba(59, 130, 246, 0.35);
+      color: #BFDBFE;
+    }
+
+    .cell-homeostasis {
+      background: rgba(139, 92, 246, 0.5);
+      color: #E9D5FF;
+      font-weight: 700;
+    }
 
     .grid-legend {
       display: flex;
@@ -349,7 +372,9 @@
       color: var(--text-muted);
     }
 
-    .form-input, .form-textarea, .form-select {
+    .form-input,
+    .form-textarea,
+    .form-select {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -362,7 +387,9 @@
       transition: border-color 0.15s;
     }
 
-    .form-input:focus, .form-textarea:focus, .form-select:focus {
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
       border-color: var(--accent-primary);
     }
 
@@ -462,10 +489,25 @@
       border-radius: 4px;
     }
 
-    .badge-emotion { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
-    .badge-mood { background: rgba(139, 92, 246, 0.15); color: #C084FC; }
-    .badge-sleep { background: rgba(99, 102, 241, 0.15); color: #A5B4FC; }
-    .badge-journal { background: rgba(14, 165, 233, 0.15); color: #38BDF8; }
+    .badge-emotion {
+      background: rgba(245, 158, 11, 0.15);
+      color: #FBBF24;
+    }
+
+    .badge-mood {
+      background: rgba(139, 92, 246, 0.15);
+      color: #C084FC;
+    }
+
+    .badge-sleep {
+      background: rgba(99, 102, 241, 0.15);
+      color: #A5B4FC;
+    }
+
+    .badge-journal {
+      background: rgba(14, 165, 233, 0.15);
+      color: #38BDF8;
+    }
 
     .timeline-timestamp {
       font-size: 0.75rem;
@@ -553,7 +595,8 @@
       font-size: 0.8rem;
     }
 
-    th, td {
+    th,
+    td {
       padding: 0.5rem 0.65rem;
       text-align: left;
       border-bottom: 1px solid var(--border);
@@ -626,6 +669,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Top Header -->
@@ -661,10 +705,12 @@
             {{ safety_card.trigger_reason }} {{ safety_card.disclaimer }}
           </div>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" onclick="openModal('groundingModal')">
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;"
+              onclick="openModal('groundingModal')">
               Grounding Exercises
             </button>
-            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" onclick="openModal('crisisModal')">
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;"
+              onclick="openModal('crisisModal')">
               Free Support Contacts
             </button>
           </div>
@@ -685,7 +731,8 @@
         <div class="card">
           <div class="card-title">
             <span>Log Momentary Emotion</span>
-            <span id="selectedCoordsDisplay" style="font-family: 'JetBrains Mono'; font-size: 0.85rem; color: var(--text-muted);">
+            <span id="selectedCoordsDisplay"
+              style="font-family: 'JetBrains Mono'; font-size: 0.85rem; color: var(--text-muted);">
               Valence: 0.0 · Energy: 0.0 (Homeostasis)
             </span>
           </div>
@@ -704,11 +751,21 @@
             <div class="grid-axis-label" style="margin-top: 0.4rem;">▼ Low Activation / Lethargic</div>
 
             <div class="grid-legend">
-              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-red);"></div> High Unpleasant (Red)</div>
-              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-yellow);"></div> High Pleasant (Yellow)</div>
-              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-blue);"></div> Low Unpleasant (Blue)</div>
-              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-green);"></div> Low Pleasant (Green)</div>
-              <div class="legend-item"><div class="legend-dot" style="background: var(--quad-center);"></div> Homeostasis</div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--quad-red);"></div> High Unpleasant (Red)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--quad-yellow);"></div> High Pleasant (Yellow)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--quad-blue);"></div> Low Unpleasant (Blue)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--quad-green);"></div> Low Pleasant (Green)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--quad-center);"></div> Homeostasis
+              </div>
             </div>
           </div>
 
@@ -725,6 +782,7 @@
             <label class="form-label">Context Factors (Situational attribution)</label>
             <div class="chips-container" id="contextFactorsChips">
               <div class="chip" onclick="toggleChip(this)">Work</div>
+              <div class="chip" onclick="toggleChip(this)">Personal</div>
               <div class="chip" onclick="toggleChip(this)">Sleep</div>
               <div class="chip" onclick="toggleChip(this)">Social</div>
               <div class="chip" onclick="toggleChip(this)">Family</div>
@@ -771,7 +829,8 @@
               <span data-val="4" onclick="setSleepQuality(4)">☆</span>
               <span data-val="5" onclick="setSleepQuality(5)">☆</span>
             </div>
-            <span id="sleepQualityLabel" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; display: block;">
+            <span id="sleepQualityLabel"
+              style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; display: block;">
               Quality 3/5 · Baseline Modifier $B_0$: 0.00
             </span>
           </div>
@@ -782,7 +841,8 @@
             </label>
           </div>
 
-          <div id="dreamSection" style="display: none; background: var(--bg-input); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+          <div id="dreamSection"
+            style="display: none; background: var(--bg-input); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
             <div class="form-group">
               <label class="form-label">Affective Tone</label>
               <select id="dreamTone" class="form-select">
@@ -795,13 +855,15 @@
             </div>
             <div class="form-group">
               <label class="form-label">Dream Narrative</label>
-              <textarea id="dreamNarrative" class="form-textarea" placeholder="Brief recollection of the dream..."></textarea>
+              <textarea id="dreamNarrative" class="form-textarea"
+                placeholder="Brief recollection of the dream..."></textarea>
             </div>
           </div>
 
           <div class="form-group">
             <label class="form-label">Morning Notes</label>
-            <input type="text" id="sleepNotes" class="form-input" placeholder="Woke up refreshed, slight headache, etc.">
+            <input type="text" id="sleepNotes" class="form-input"
+              placeholder="Woke up refreshed, slight headache, etc.">
           </div>
 
           <button class="btn" style="width: 100%;" onclick="submitSleepAnchor()">
@@ -815,14 +877,16 @@
         <div class="card">
           <div class="card-title">Daily Mood Reflection</div>
           <div class="card-desc">
-            End-of-day aggregate evaluation. Permissive retrospective logging until midday next day with recall bias flag.
+            End-of-day aggregate evaluation. Permissive retrospective logging until midday next day with recall bias
+            flag.
           </div>
 
           <div class="form-group">
             <label class="form-label">Target Day</label>
             <input type="date" id="dailyMoodDate" class="form-input" onchange="checkRetrospectiveFlag()">
             <span id="retroNotice" style="display: none; font-size: 0.75rem; color: #F59E0B; margin-top: 0.25rem;">
-              ⚠️ Date is prior to today. Will be logged with <code>is_retrospective = true</code> (ADR-0014 recall bias flag).
+              ⚠️ Date is prior to today. Will be logged with <code>is_retrospective = true</code> (ADR-0014 recall bias
+              flag).
             </span>
           </div>
 
@@ -854,7 +918,8 @@
 
           <div class="form-group">
             <label class="form-label">End of Day Reflection Note</label>
-            <textarea id="dailyReflectionNote" class="form-textarea" placeholder="Summary of what defined the day overall..."></textarea>
+            <textarea id="dailyReflectionNote" class="form-textarea"
+              placeholder="Summary of what defined the day overall..."></textarea>
           </div>
 
           <button class="btn" style="width: 100%;" onclick="submitDailyMood()">
@@ -868,7 +933,8 @@
         <div class="card">
           <div class="card-title">
             <span>Reflective Journal Entry</span>
-            <span id="linkedAffectBadge" style="display: none; font-size: 0.75rem; background: rgba(99, 102, 241, 0.2); color: #A5B4FC; padding: 0.2rem 0.5rem; border-radius: 4px;">
+            <span id="linkedAffectBadge"
+              style="display: none; font-size: 0.75rem; background: rgba(99, 102, 241, 0.2); color: #A5B4FC; padding: 0.2rem 0.5rem; border-radius: 4px;">
               Linked Reflect Action
             </span>
           </div>
@@ -894,7 +960,8 @@
 
           <div class="form-group">
             <label class="form-label">Reflection Content</label>
-            <textarea id="journalContent" class="form-textarea" style="min-height: 140px;" placeholder="Write your thoughts..."></textarea>
+            <textarea id="journalContent" class="form-textarea" style="min-height: 140px;"
+              placeholder="Write your thoughts..."></textarea>
           </div>
 
           <input type="hidden" id="linkedAffectId" value="">
@@ -915,55 +982,56 @@
           </span>
         </div>
         <div class="card-desc">
-          Unified reverse-chronological stream presenting Momentary Emotions, Sleep Anchors, Daily Moods, and Journal Entries.
+          Unified reverse-chronological stream presenting Momentary Emotions, Sleep Anchors, Daily Moods, and Journal
+          Entries.
         </div>
 
         <div class="timeline-stream" id="timelineStream">
           {% if timeline %}
-            {% for item in timeline %}
-              <div class="timeline-card">
-                <div class="stream-indicator" style="background-color: {{ item.quadrant_color or '#6366F1' }};"></div>
-                <div class="timeline-content">
-                  <div class="timeline-meta">
-                    <span class="timeline-badge badge-{{ item.stream_type.split('_')[0] }}">
-                      {{ item.stream_type.replace('_', ' ').title() }}
-                    </span>
-                    <span class="timeline-timestamp">{{ item.timestamp[:16].replace('T', ' ') }}</span>
-                  </div>
+          {% for item in timeline %}
+          <div class="timeline-card">
+            <div class="stream-indicator" style="background-color: {{ item.quadrant_color or '#6366F1' }};"></div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-badge badge-{{ item.stream_type.split('_')[0] }}">
+                  {{ item.stream_type.replace('_', ' ').title() }}
+                </span>
+                <span class="timeline-timestamp">{{ item.timestamp[:16].replace('T', ' ') }}</span>
+              </div>
 
-                  <div class="timeline-title">{{ item.display_title }}</div>
-                  <div class="timeline-subtitle">{{ item.display_subtitle }}</div>
+              <div class="timeline-title">{{ item.display_title }}</div>
+              <div class="timeline-subtitle">{{ item.display_subtitle }}</div>
 
-                  <div class="timeline-footer">
-                    <div class="timeline-tags">
-                      {% for tag in item.tags %}
-                        <span class="timeline-tag">{{ tag }}</span>
-                      {% endfor %}
-                    </div>
+              <div class="timeline-footer">
+                <div class="timeline-tags">
+                  {% for tag in item.tags %}
+                  <span class="timeline-tag">{{ tag }}</span>
+                  {% endfor %}
+                </div>
 
-                    <div style="display: flex; gap: 0.5rem; align-items: center;">
-                      {% if item.can_reflect %}
-                        <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.5rem;" 
-                                onclick="triggerReflectAction('{{ item.id }}', '{{ item.stream_type }}', '{{ item.display_title }}')">
-                          Reflect ✍️
-                        </button>
-                      {% endif %}
-                      <button class="btn-danger-outline" onclick="deleteItem('{{ item.stream_type }}', '{{ item.id }}')">
-                        ✕
-                      </button>
-                    </div>
-                  </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  {% if item.can_reflect %}
+                  <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.5rem;"
+                    onclick="triggerReflectAction('{{ item.id }}', '{{ item.stream_type }}', '{{ item.display_title }}')">
+                    Reflect ✍️
+                  </button>
+                  {% endif %}
+                  <button class="btn-danger-outline" onclick="deleteItem('{{ item.stream_type }}', '{{ item.id }}')">
+                    ✕
+                  </button>
                 </div>
               </div>
-            {% endfor %}
-          {% else %}
-            <div class="empty-state">
-              <div class="empty-icon">🍃</div>
-              <p>No records logged yet.</p>
-              <p style="font-size: 0.8rem; margin-top: 0.25rem;">
-                Select a cell on the 5×5 Affect Grid above or log a Sleep Anchor to start your 30-day alpha dataset.
-              </p>
             </div>
+          </div>
+          {% endfor %}
+          {% else %}
+          <div class="empty-state">
+            <div class="empty-icon">🍃</div>
+            <p>No records logged yet.</p>
+            <p style="font-size: 0.8rem; margin-top: 0.25rem;">
+              Select a cell on the 5×5 Affect Grid above or log a Sleep Anchor to start your 30-day alpha dataset.
+            </p>
+          </div>
           {% endif %}
         </div>
       </div>
@@ -1031,7 +1099,8 @@
           <span style="font-size: 0.75rem; color: #A5B4FC;">ADR-0021</span>
         </div>
         <div class="card-desc">
-          Context factor delta shifts ($\Delta V$, $\Delta E$) against rolling baseline. Association-only transparency ($N \ge 3$).
+          Context factor delta shifts ($\Delta V$, $\Delta E$) against rolling baseline. Association-only transparency
+          ($N \ge 3$).
         </div>
 
         {% if diagnostics.trigger_matrix %}
@@ -1051,7 +1120,8 @@
               <tr>
                 <td style="font-weight: 500;">{{ item.context_factor }}</td>
                 <td style="font-family: 'JetBrains Mono';">{{ item.sample_size_n }}</td>
-                <td style="font-family: 'JetBrains Mono'; color: {{ '#10B981' if item.mean_valence_delta >= 0 else '#EF4444' }};">
+                <td
+                  style="font-family: 'JetBrains Mono'; color: {{ '#10B981' if item.mean_valence_delta >= 0 else '#EF4444' }};">
                   {{ "%+.2f"|format(item.mean_valence_delta) }}
                 </td>
                 <td style="font-family: 'JetBrains Mono';">
@@ -1067,12 +1137,15 @@
         </div>
         {% else %}
         <div style="font-size: 0.8rem; color: var(--text-muted); padding: 0.5rem 0;">
-          No context factors tagged yet. Add tags like "Work" or "Sleep" when logging Momentary Emotions to compute delta shifts.
+          No context factors tagged yet. Add tags like "Work" or "Sleep" when logging Momentary Emotions to compute
+          delta shifts.
         </div>
         {% endif %}
 
-        <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.85rem; line-height: 1.4; border-top: 1px solid var(--border); padding-top: 0.5rem;">
-          ℹ️ <strong>Association Transparency</strong>: Observed deltas represent behavioral co-occurrence correlations, not confirmed medical causation.
+        <div
+          style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.85rem; line-height: 1.4; border-top: 1px solid var(--border); padding-top: 0.5rem;">
+          ℹ️ <strong>Association Transparency</strong>: Observed deltas represent behavioral co-occurrence correlations,
+          not confirmed medical causation.
         </div>
       </div>
 
@@ -1198,7 +1271,7 @@
       cellEl.classList.add("selected");
 
       const quad = classifyQuad(v, e);
-      document.getElementById("selectedCoordsDisplay").innerText = 
+      document.getElementById("selectedCoordsDisplay").innerText =
         `Valence: ${v >= 0 ? '+' : ''}${v.toFixed(1)} · Energy: ${e >= 0 ? '+' : ''}${e.toFixed(1)} (${quad.replace(/_/g, ' ')})`;
 
       updateDescriptorsChips(quad);
@@ -1249,7 +1322,7 @@
         }
       });
       const mod = ((val - 3) * 0.25).toFixed(2);
-      document.getElementById("sleepQualityLabel").innerText = 
+      document.getElementById("sleepQualityLabel").innerText =
         `Quality ${val}/5 · Baseline Modifier B0: ${mod >= 0 ? '+' : ''}${mod}`;
     }
 
@@ -1451,15 +1524,19 @@
   </script>
 
   <!-- Grounding Exercises Modal -->
-  <div id="groundingModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem;">
-    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
+  <div id="groundingModal"
+    style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div
+      style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h3 style="font-size: 1.15rem; font-weight: 700; color: #F8FAFC;">🌱 Guided Grounding Exercises</h3>
-        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;" onclick="closeModal('groundingModal')">✕</button>
+        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;"
+          onclick="closeModal('groundingModal')">✕</button>
       </div>
 
       <div style="margin-bottom: 1.25rem;">
-        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">5-4-3-2-1 Sensory Technique (3 min)</div>
+        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">5-4-3-2-1 Sensory
+          Technique (3 min)</div>
         <p style="font-size: 0.85rem; color: #CBD5E1; line-height: 1.5;">
           Take a deep breath. Look around your space and name silently or aloud:
           <br>• <strong>5 things you can see</strong>
@@ -1471,7 +1548,8 @@
       </div>
 
       <div style="margin-bottom: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">Box Breathing (Square Respiration - 2 min)</div>
+        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">Box Breathing (Square
+          Respiration - 2 min)</div>
         <p style="font-size: 0.85rem; color: #CBD5E1; line-height: 1.5;">
           Slow your sympathetic nervous system:
           <br>1. Inhale slowly through nose for <strong>4 seconds</strong>
@@ -1487,37 +1565,51 @@
   </div>
 
   <!-- Crisis Contacts Modal -->
-  <div id="crisisModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem;">
-    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
+  <div id="crisisModal"
+    style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div
+      style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h3 style="font-size: 1.15rem; font-weight: 700; color: #F87171;">🤍 Free, Confidential Support</h3>
-        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;" onclick="closeModal('crisisModal')">✕</button>
+        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;"
+          onclick="closeModal('crisisModal')">✕</button>
       </div>
 
       <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
-        Journaly is a self-reflection tool, not an emergency medical service. If you need someone to talk to right now, trained compassionate help is free and confidential:
+        Journaly is a self-reflection tool, not an emergency medical service. If you need someone to talk to right now,
+        trained compassionate help is free and confidential:
       </p>
 
       <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
-        <div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+        <div
+          style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
           <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">988 Suicide & Crisis Lifeline</div>
-          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Call or text 988 (US & Canada) · 24/7 Free</div>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">Immediate support from trained crisis counselors.</div>
+          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Call or text
+            988 (US & Canada) · 24/7 Free</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Immediate support from trained crisis counselors.
+          </div>
         </div>
 
-        <div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+        <div
+          style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
           <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">Crisis Text Line</div>
-          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Text HOME to 741741 (US, UK, Canada) · 24/7 Free</div>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">Free SMS-based crisis counseling and de-escalation.</div>
+          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Text HOME to
+            741741 (US, UK, Canada) · 24/7 Free</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Free SMS-based crisis counseling and de-escalation.
+          </div>
         </div>
 
-        <div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+        <div
+          style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
           <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">International Support Directory</div>
           <div style="font-size: 0.8rem; color: #60A5FA; margin: 0.2rem 0;">
-            <a href="https://findahelpline.com" target="_blank" style="color: #60A5FA; text-decoration: underline;">findahelpline.com</a> / 
-            <a href="https://www.befrienders.org" target="_blank" style="color: #60A5FA; text-decoration: underline;">befrienders.org</a>
+            <a href="https://findahelpline.com" target="_blank"
+              style="color: #60A5FA; text-decoration: underline;">findahelpline.com</a> /
+            <a href="https://www.befrienders.org" target="_blank"
+              style="color: #60A5FA; text-decoration: underline;">befrienders.org</a>
           </div>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">Free confidential crisis lines across 130+ countries.</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Free confidential crisis lines across 130+
+            countries.</div>
         </div>
       </div>
 
@@ -1525,4 +1617,5 @@
     </div>
   </div>
 </body>
+
 </html>

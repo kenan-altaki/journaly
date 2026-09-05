@@ -1,60 +1,104 @@
 """Discrete 5x5 Affect Grid logic based on Russell (1980) and ADR-0018."""
 
-from typing import Dict, List, Tuple
-
 VALID_GRID_STEPS = (-1.0, -0.5, 0.0, 0.5, 1.0)
 HOMEOSTASIS = (0.0, 0.0)
 
 # Quadrant Definitions based on Circumplex of Affect & Yale Mood Meter
 QUADRANT_YELLOW = "high_energy_positive"  # Energized / Pleasant (Joyful, Excited)
-QUADRANT_RED = "high_energy_negative"     # Energized / Unpleasant (Anxious, Stressed)
-QUADRANT_GREEN = "low_energy_positive"   # Deactivated / Pleasant (Calm, Peaceful)
-QUADRANT_BLUE = "low_energy_negative"    # Deactivated / Unpleasant (Sad, Exhausted)
-QUADRANT_HOMEOSTASIS = "homeostasis"     # Equilibrium baseline (0.0, 0.0)
+QUADRANT_RED = "high_energy_negative"  # Energized / Unpleasant (Anxious, Stressed)
+QUADRANT_GREEN = "low_energy_positive"  # Deactivated / Pleasant (Calm, Peaceful)
+QUADRANT_BLUE = "low_energy_negative"  # Deactivated / Unpleasant (Sad, Exhausted)
+QUADRANT_HOMEOSTASIS = "homeostasis"  # Equilibrium baseline (0.0, 0.0)
 
-QUADRANT_DESCRIPTIONS: Dict[str, Dict[str, str]] = {
+QUADRANT_DESCRIPTIONS: dict[str, dict[str, str]] = {
     QUADRANT_YELLOW: {
         "name": "High Energy · Pleasant",
         "color": "#F59E0B",
         "bg_class": "bg-yellow-500",
-        "summary": "Energized, joyful, motivated, inspired"
+        "summary": "Energized, joyful, motivated, inspired",
     },
     QUADRANT_RED: {
         "name": "High Energy · Unpleasant",
         "color": "#EF4444",
         "bg_class": "bg-red-500",
-        "summary": "Anxious, stressed, frustrated, overwhelmed"
+        "summary": "Anxious, stressed, frustrated, overwhelmed",
     },
     QUADRANT_GREEN: {
         "name": "Low Energy · Pleasant",
         "color": "#10B981",
         "bg_class": "bg-emerald-500",
-        "summary": "Calm, serene, content, grateful"
+        "summary": "Calm, serene, content, grateful",
     },
     QUADRANT_BLUE: {
         "name": "Low Energy · Unpleasant",
         "color": "#3B82F6",
         "bg_class": "bg-blue-500",
-        "summary": "Sad, drained, fatigued, melancholy"
+        "summary": "Sad, drained, fatigued, melancholy",
     },
     QUADRANT_HOMEOSTASIS: {
         "name": "Homeostasis · Equilibrium",
         "color": "#8B5CF6",
         "bg_class": "bg-purple-500",
-        "summary": "Balanced, centered, physiologically neutral"
-    }
+        "summary": "Balanced, centered, physiologically neutral",
+    },
 }
 
-SUGGESTED_DESCRIPTORS: Dict[str, List[str]] = {
-    QUADRANT_YELLOW: ["Joyful", "Excited", "Motivated", "Inspired", "Energized", "Proud", "Optimistic", "Playful"],
-    QUADRANT_RED: ["Anxious", "Frustrated", "Angry", "Stressed", "Overwhelmed", "Restless", "Irritated", "Frightened"],
-    QUADRANT_GREEN: ["Calm", "Grateful", "Content", "Peaceful", "Relaxed", "Serene", "Satisfied", "Reflective"],
-    QUADRANT_BLUE: ["Sad", "Drained", "Lonely", "Depressed", "Exhausted", "Disappointed", "Bored", "Gloomy"],
-    QUADRANT_HOMEOSTASIS: ["Centered", "Balanced", "Neutral", "Even-keeled"]
+SUGGESTED_DESCRIPTORS: dict[str, list[str]] = {
+    QUADRANT_YELLOW: [
+        "Joyful",
+        "Excited",
+        "Motivated",
+        "Inspired",
+        "Energized",
+        "Proud",
+        "Optimistic",
+        "Playful",
+    ],
+    QUADRANT_RED: [
+        "Anxious",
+        "Frustrated",
+        "Angry",
+        "Stressed",
+        "Overwhelmed",
+        "Restless",
+        "Irritated",
+        "Frightened",
+    ],
+    QUADRANT_GREEN: [
+        "Calm",
+        "Grateful",
+        "Content",
+        "Peaceful",
+        "Relaxed",
+        "Serene",
+        "Satisfied",
+        "Reflective",
+    ],
+    QUADRANT_BLUE: [
+        "Sad",
+        "Drained",
+        "Lonely",
+        "Depressed",
+        "Exhausted",
+        "Disappointed",
+        "Bored",
+        "Gloomy",
+    ],
+    QUADRANT_HOMEOSTASIS: ["Centered", "Balanced", "Neutral", "Even-keeled"],
 }
 
-STANDARD_CONTEXT_FACTORS: List[str] = [
-    "Work", "Sleep", "Social", "Family", "Health", "Exercise", "Hobbies", "Commute", "Nutrition", "Solitude"
+STANDARD_CONTEXT_FACTORS: list[str] = [
+    "Work",
+    "Personal",
+    "Sleep",
+    "Social",
+    "Family",
+    "Health",
+    "Exercise",
+    "Hobbies",
+    "Commute",
+    "Nutrition",
+    "Solitude",
 ]
 
 
@@ -63,7 +107,7 @@ def snap_to_grid(value: float) -> float:
     return min(VALID_GRID_STEPS, key=lambda step: abs(step - value))
 
 
-def validate_grid_coordinate(valence: float, energy: float) -> Tuple[float, float]:
+def validate_grid_coordinate(valence: float, energy: float) -> tuple[float, float]:
     """Validates and snaps coordinates to the discrete 5x5 Affect Grid."""
     snapped_v = snap_to_grid(float(valence))
     snapped_e = snap_to_grid(float(energy))
@@ -84,9 +128,11 @@ def classify_quadrant(valence: float, energy: float) -> str:
     return QUADRANT_BLUE
 
 
-def get_quadrant_info(valence: float, energy: float) -> Dict[str, str]:
+def get_quadrant_info(valence: float, energy: float) -> dict[str, str]:
     """Returns display metadata for a given coordinate."""
     quadrant = classify_quadrant(valence, energy)
-    info = QUADRANT_DESCRIPTIONS.get(quadrant, QUADRANT_DESCRIPTIONS[QUADRANT_HOMEOSTASIS]).copy()
+    info = QUADRANT_DESCRIPTIONS.get(
+        quadrant, QUADRANT_DESCRIPTIONS[QUADRANT_HOMEOSTASIS]
+    ).copy()
     info["quadrant_key"] = quadrant
     return info

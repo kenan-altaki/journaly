@@ -2,20 +2,19 @@
 
 import json
 from datetime import datetime
-from typing import List, Optional
 
 from app.db import get_connection
 from app.domain.models import (
-    MomentaryEmotion,
     DailyMood,
-    SleepAnchor,
     DreamEntry,
-    JournalEntry
+    JournalEntry,
+    MomentaryEmotion,
+    SleepAnchor,
 )
 
 
 class JournalyRepository:
-    def __init__(self, db_path: str = None):
+    def __init__(self, db_path: str | None = None):
         self.db_path = db_path
 
     # ==========================================
@@ -37,13 +36,13 @@ class JournalyRepository:
                     emotion.energy,
                     json.dumps(emotion.emotion_descriptors),
                     json.dumps(emotion.context_factors),
-                    emotion.note
-                )
+                    emotion.note,
+                ),
             )
             conn.commit()
         return emotion
 
-    def get_momentary_emotions(self, limit: int = 500) -> List[MomentaryEmotion]:
+    def get_momentary_emotions(self, limit: int = 500) -> list[MomentaryEmotion]:
         with get_connection(self.db_path) as conn:
             cursor = conn.cursor()
             cursor.execute(
@@ -53,7 +52,7 @@ class JournalyRepository:
                 ORDER BY created_at DESC
                 LIMIT ?
                 """,
-                (limit,)
+                (limit,),
             )
             rows = cursor.fetchall()
 
@@ -67,7 +66,7 @@ class JournalyRepository:
                     energy=r["energy"],
                     emotion_descriptors=json.loads(r["emotion_descriptors"]),
                     context_factors=json.loads(r["context_factors"]),
-                    note=r["note"]
+                    note=r["note"],
                 )
             )
         return results
@@ -99,13 +98,13 @@ class JournalyRepository:
                     mood.energy,
                     1 if mood.is_retrospective else 0,
                     mood.reflection_note,
-                    json.dumps(mood.context_factors)
-                )
+                    json.dumps(mood.context_factors),
+                ),
             )
             conn.commit()
         return mood
 
-    def get_daily_moods(self, limit: int = 500) -> List[DailyMood]:
+    def get_daily_moods(self, limit: int = 500) -> list[DailyMood]:
         with get_connection(self.db_path) as conn:
             cursor = conn.cursor()
             cursor.execute(
@@ -115,7 +114,7 @@ class JournalyRepository:
                 ORDER BY date DESC, created_at DESC
                 LIMIT ?
                 """,
-                (limit,)
+                (limit,),
             )
             rows = cursor.fetchall()
 
@@ -130,7 +129,7 @@ class JournalyRepository:
                     energy=r["energy"],
                     is_retrospective=bool(r["is_retrospective"]),
                     reflection_note=r["reflection_note"],
-                    context_factors=json.loads(r["context_factors"])
+                    context_factors=json.loads(r["context_factors"]),
                 )
             )
         return results
@@ -146,7 +145,9 @@ class JournalyRepository:
     # 3. Sleep Anchors
     # ==========================================
     def insert_sleep_anchor(self, anchor: SleepAnchor) -> SleepAnchor:
-        dream_json = json.dumps(anchor.dream_entry.model_dump()) if anchor.dream_entry else None
+        dream_json = (
+            json.dumps(anchor.dream_entry.model_dump()) if anchor.dream_entry else None
+        )
         with get_connection(self.db_path) as conn:
             cursor = conn.cursor()
             cursor.execute(
@@ -163,13 +164,13 @@ class JournalyRepository:
                     1 if anchor.dream_recalled else 0,
                     dream_json,
                     anchor.baseline_modifier,
-                    anchor.notes
-                )
+                    anchor.notes,
+                ),
             )
             conn.commit()
         return anchor
 
-    def get_sleep_anchors(self, limit: int = 500) -> List[SleepAnchor]:
+    def get_sleep_anchors(self, limit: int = 500) -> list[SleepAnchor]:
         with get_connection(self.db_path) as conn:
             cursor = conn.cursor()
             cursor.execute(
@@ -179,7 +180,7 @@ class JournalyRepository:
                 ORDER BY date DESC, created_at DESC
                 LIMIT ?
                 """,
-                (limit,)
+                (limit,),
             )
             rows = cursor.fetchall()
 
@@ -199,7 +200,7 @@ class JournalyRepository:
                     dream_recalled=bool(r["dream_recalled"]),
                     dream_entry=dream,
                     baseline_modifier=r["baseline_modifier"],
-                    notes=r["notes"]
+                    notes=r["notes"],
                 )
             )
         return results
@@ -231,13 +232,13 @@ class JournalyRepository:
                     entry.template_name,
                     entry.linked_affect_id,
                     entry.linked_affect_type,
-                    json.dumps(entry.context_factors)
-                )
+                    json.dumps(entry.context_factors),
+                ),
             )
             conn.commit()
         return entry
 
-    def get_journal_entries(self, limit: int = 500) -> List[JournalEntry]:
+    def get_journal_entries(self, limit: int = 500) -> list[JournalEntry]:
         with get_connection(self.db_path) as conn:
             cursor = conn.cursor()
             cursor.execute(
@@ -247,7 +248,7 @@ class JournalyRepository:
                 ORDER BY created_at DESC
                 LIMIT ?
                 """,
-                (limit,)
+                (limit,),
             )
             rows = cursor.fetchall()
 
@@ -262,7 +263,7 @@ class JournalyRepository:
                     template_name=r["template_name"],
                     linked_affect_id=r["linked_affect_id"],
                     linked_affect_type=r["linked_affect_type"],
-                    context_factors=json.loads(r["context_factors"])
+                    context_factors=json.loads(r["context_factors"]),
                 )
             )
         return results

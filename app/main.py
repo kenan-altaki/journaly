@@ -1,41 +1,41 @@
 """FastAPI application for Journaly Alpha Dogfooding Prototype."""
 
 import os
-from datetime import datetime, timezone, date, timedelta
-from typing import Optional, List
+from datetime import date, datetime, timezone
 
-from fastapi import FastAPI, HTTPException, Request, Depends
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
-from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.db import init_db, get_db_path
-from app.storage.repository import JournalyRepository
-from app.domain.affect_grid import validate_grid_coordinate, classify_quadrant, get_quadrant_info
-from app.domain.models import (
-    MomentaryEmotion,
-    MomentaryEmotionCreate,
-    DailyMood,
-    DailyMoodCreate,
-    SleepAnchor,
-    SleepAnchorCreate,
-    JournalEntry,
-    JournalEntryCreate
+from app.db import get_db_path, init_db
+from app.domain.affect_grid import (
+    validate_grid_coordinate,
 )
-from app.domain.timeline import build_unified_timeline, TimelineItem
-from app.domain.safety import evaluate_safety_card, SafetyCardPayload
 from app.domain.analytics import (
-    build_engine_diagnostic_summary,
     EngineDiagnosticSummary,
+    TriggerMatrixItem,
+    build_engine_diagnostic_summary,
     compute_baseline_affect,
     compute_trigger_matrix,
-    TriggerMatrixItem
 )
+from app.domain.models import (
+    DailyMood,
+    DailyMoodCreate,
+    JournalEntry,
+    JournalEntryCreate,
+    MomentaryEmotion,
+    MomentaryEmotionCreate,
+    SleepAnchor,
+    SleepAnchorCreate,
+)
+from app.domain.safety import SafetyCardPayload, evaluate_safety_card
+from app.domain.timeline import TimelineItem, build_unified_timeline
+from app.storage.repository import JournalyRepository
 
 app = FastAPI(
     title="Journaly Alpha Prototype API",
     description="Offline-first personal journaling & mood-tracking engine for 30-day solitary alpha dogfooding.",
-    version="0.1.0"
+    version="0.1.0",
 )
 
 # Template setup
@@ -56,17 +56,18 @@ def startup_event():
 # API Endpoints
 # ============================================================================
 
+
 @app.get("/api/health")
 def health_check():
     return {
         "status": "healthy",
         "database": get_db_path(),
-        "timestamp": datetime.now(timezone.utc).isoformat()
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
 
-@app.get("/api/timeline", response_model=List[TimelineItem])
-def get_timeline(stream_type: Optional[str] = None):
+@app.get("/api/timeline", response_model=list[TimelineItem])
+def get_timeline(stream_type: str | None = None):
     """Retrieves the unified decoupled multi-stream timeline (ADR-0011)."""
     emotions = repo.get_momentary_emotions()
     moods = repo.get_daily_moods()
@@ -91,7 +92,7 @@ def create_momentary_emotion(payload: MomentaryEmotionCreate):
         energy=e,
         emotion_descriptors=payload.emotion_descriptors,
         context_factors=payload.context_factors,
-        note=payload.note
+        note=payload.note,
     )
     saved = repo.insert_momentary_emotion(emotion)
 
@@ -102,7 +103,7 @@ def create_momentary_emotion(payload: MomentaryEmotionCreate):
     return {
         "record": saved.model_dump(),
         "quadrant_info": saved.quadrant_info,
-        "safety_card": safety_card.model_dump()
+        "safety_card": safety_card.model_dump(),
     }
 
 
@@ -120,7 +121,7 @@ def create_daily_mood(payload: DailyMoodCreate):
         # If target date is before today, it's retrospective
         target_dt = date.fromisoformat(target_date)
         current_dt = created_at.date()
-        is_retro = (target_dt < current_dt)
+        is_retro = target_dt < current_dt
 
     mood = DailyMood(
         date=target_date,
@@ -129,7 +130,7 @@ def create_daily_mood(payload: DailyMoodCreate):
         energy=e,
         is_retrospective=is_retro,
         reflection_note=payload.reflection_note,
-        context_factors=payload.context_factors
+        context_factors=payload.context_factors,
     )
     return repo.insert_daily_mood(mood)
 
@@ -150,7 +151,7 @@ def create_sleep_anchor(payload: SleepAnchorCreate):
         dream_recalled=payload.dream_recalled or (payload.dream_entry is not None),
         dream_entry=payload.dream_entry,
         baseline_modifier=baseline_mod,
-        notes=payload.notes
+        notes=payload.notes,
     )
     return repo.insert_sleep_anchor(anchor)
 
@@ -166,7 +167,7 @@ def create_journal_entry(payload: JournalEntryCreate):
         template_name=payload.template_name,
         linked_affect_id=payload.linked_affect_id,
         linked_affect_type=payload.linked_affect_type,
-        context_factors=payload.context_factors
+        context_factors=payload.context_factors,
     )
     return repo.insert_journal_entry(entry)
 
@@ -201,7 +202,7 @@ def get_engine_diagnostics():
     return build_engine_diagnostic_summary(emotions, moods, anchors, journals)
 
 
-@app.get("/api/analytics/trigger-matrix", response_model=List[TriggerMatrixItem])
+@app.get("/api/analytics/trigger-matrix", response_model=list[TriggerMatrixItem])
 def get_trigger_matrix():
     """Returns association-only Trigger Matrix with sample size N (ADR-0021)."""
     emotions = repo.get_momentary_emotions()
@@ -219,6 +220,7 @@ def check_safety_distress():
 # ============================================================================
 # Web UI Endpoint
 # ============================================================================
+
 
 @app.get("/", response_class=HTMLResponse)
 def index_view(request: Request):
@@ -239,6 +241,6 @@ def index_view(request: Request):
             "timeline": timeline_items,
             "diagnostics": diagnostics,
             "safety_card": safety_card,
-            "db_path": get_db_path()
-        }
+            "db_path": get_db_path(),
+        },
     )

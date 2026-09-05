@@ -2,10 +2,12 @@
 
 import os
 import sqlite3
-from pathlib import Path
 from contextlib import contextmanager
+from pathlib import Path
 
-DEFAULT_DB_PATH = os.getenv("DATABASE_PATH") or os.getenv("DATA_DIR", "./data") + "/journaly.db"
+DEFAULT_DB_PATH = (
+    os.getenv("DATABASE_PATH") or os.getenv("DATA_DIR", "./data") + "/journaly.db"
+)
 
 
 def get_db_path() -> str:
@@ -16,7 +18,7 @@ def get_db_path() -> str:
     return path
 
 
-def init_db(db_path: str = None) -> None:
+def init_db(db_path: str | None = None) -> None:
     """Initializes SQLite schema and WAL mode."""
     target_path = db_path or get_db_path()
     Path(target_path).parent.mkdir(parents=True, exist_ok=True)
@@ -40,7 +42,9 @@ def init_db(db_path: str = None) -> None:
             note TEXT
         );
         """)
-        cursor.execute("CREATE INDEX IF NOT EXISTS idx_emotions_created ON momentary_emotions(created_at);")
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_emotions_created ON momentary_emotions(created_at);"
+        )
 
         # 2. Daily Moods (ADR-0011, ADR-0014)
         cursor.execute("""
@@ -55,7 +59,9 @@ def init_db(db_path: str = None) -> None:
             context_factors TEXT NOT NULL DEFAULT '[]'
         );
         """)
-        cursor.execute("CREATE INDEX IF NOT EXISTS idx_moods_date ON daily_moods(date);")
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_moods_date ON daily_moods(date);"
+        )
 
         # 3. Sleep Anchors (ADR-0007, ADR-0011)
         cursor.execute("""
@@ -70,7 +76,9 @@ def init_db(db_path: str = None) -> None:
             notes TEXT
         );
         """)
-        cursor.execute("CREATE INDEX IF NOT EXISTS idx_sleep_date ON sleep_anchors(date);")
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_sleep_date ON sleep_anchors(date);"
+        )
 
         # 4. Journal Entries (ADR-0011)
         cursor.execute("""
@@ -85,7 +93,9 @@ def init_db(db_path: str = None) -> None:
             context_factors TEXT NOT NULL DEFAULT '[]'
         );
         """)
-        cursor.execute("CREATE INDEX IF NOT EXISTS idx_journal_created ON journal_entries(created_at);")
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_journal_created ON journal_entries(created_at);"
+        )
 
         conn.commit()
     finally:
@@ -93,7 +103,7 @@ def init_db(db_path: str = None) -> None:
 
 
 @contextmanager
-def get_connection(db_path: str = None):
+def get_connection(db_path: str | None = None):
     """Context manager for SQLite connection with Row factory."""
     target_path = db_path or get_db_path()
     conn = sqlite3.connect(target_path)
