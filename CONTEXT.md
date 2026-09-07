@@ -27,8 +27,12 @@ A context-aware reflection question suggested in the editor based on the user's 
 _Avoid_: Smart prompt, AI question, feeling prompt, suggested question
 
 **Reflect Action**:
-A contextual trigger from an existing Momentary Emotion or Sleep Anchor that initiates a Journal Entry explicitly linked to that affective event.
+A contextual trigger from an existing Momentary Emotion, Sleep Anchor, or Daily Mood that initiates a Journal Entry explicitly linked to that affective event.
 _Avoid_: Convert to note, reply, quote, attach note
+
+**Linked Reflection**:
+A Journal Entry created in direct association with an affective event (Momentary Emotion, Sleep Anchor, or Daily Mood), presented together with that event on the Timeline while maintaining independent persistence.
+_Avoid_: Attached note, comment, sub-entry, caption
 
 ### Emotional States
 
@@ -57,7 +61,7 @@ A precise vocabulary term used to label an affective state, guided by emotional 
 _Avoid_: Tag, emotion label, feeling chip
 
 **Context Factor**:
-A situational or environmental attribute linked to an emotional state or entry (e.g., Work, Sleep, Social).
+A situational or environmental attribute linked to an emotional state or entry (e.g., Work, Sleep, Social, Intimacy, Growth).
 _Avoid_: Category, activity tag, trigger
 
 **Affect Grid**:
