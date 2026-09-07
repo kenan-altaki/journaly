@@ -84,6 +84,14 @@ _Avoid_: Dream log, nightmare note
 A Daily Mood recorded after the day has concluded (permissible until midday the following day), flagged to separate recall bias from real-time baselines.
 _Avoid_: Backdated mood, late entry, past rating, yesterday's score
 
+**Emotional Ambivalence**:
+The concurrent or rapidly alternating experience of conflicting affective states, represented in Journaly through rapid consecutive Momentary Emotions or cross-spectrum Emotion Descriptors rather than multi-coordinate grid selections.
+_Avoid_: Mixed mood, dual score, split emotion, multi-point affect
+
+**Rapid Multi-Entry**:
+A low-friction interaction pattern enabling users to record consecutive discrete Momentary Emotions back-to-back without navigation penalties, preserving independent context factor attribution for complex emotional states.
+_Avoid_: Batch check-in, multi-log, bulk entry
+
 ### Scheduling & Cadence
 
 **Check-in Window**:
