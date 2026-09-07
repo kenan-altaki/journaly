@@ -101,6 +101,14 @@ def init_db(db_path: str | None = None) -> None:
     finally:
         conn.close()
 
+    # Automatically check and migrate legacy check-in notes to JournalEntries (ADR-0024)
+    try:
+        from app.storage.migration import migrate_legacy_notes_to_journal_entries
+
+        migrate_legacy_notes_to_journal_entries(target_path)
+    except Exception as e:
+        print(f"[DB] Migration notice: {e}")
+
 
 @contextmanager
 def get_connection(db_path: str | None = None):

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 from pydantic import BaseModel, Field, field_validator
 
-from app.domain.affect_grid import get_quadrant_info
+from app.domain.affect_grid import get_zone_info
 
 
 class AffectGridCoordinate(BaseModel):
@@ -30,12 +30,35 @@ class AffectGridCoordinate(BaseModel):
         return snap_to_grid(v)
 
 
+class JournalEntry(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    title: str
+    content: str
+    template_name: str | None = None
+    linked_affect_id: str | None = None
+    linked_affect_type: str | None = None  # momentary_emotion | sleep_anchor | daily_mood
+    context_factors: list[str] = Field(default_factory=list)
+
+
+class JournalEntryCreate(BaseModel):
+    title: str = "Journal Entry"
+    content: str
+    template_name: str | None = None
+    linked_affect_id: str | None = None
+    linked_affect_type: str | None = None  # momentary_emotion | sleep_anchor | daily_mood
+    context_factors: list[str] = Field(default_factory=list)
+    created_at: datetime | None = None
+
+
 class MomentaryEmotionCreate(BaseModel):
     valence: float = Field(..., ge=-1.0, le=1.0)
     energy: float = Field(..., ge=-1.0, le=1.0)
     emotion_descriptors: list[str] = Field(default_factory=list)
     context_factors: list[str] = Field(default_factory=list)
-    note: str | None = None
+    note: str | None = None  # Deprecated in favor of reflection_content
+    reflection_content: str | None = None  # ADR-0024
+    reflection_title: str | None = None
     created_at: datetime | None = None
 
 
@@ -47,17 +70,24 @@ class MomentaryEmotion(BaseModel):
     emotion_descriptors: list[str] = Field(default_factory=list)
     context_factors: list[str] = Field(default_factory=list)
     note: str | None = None
+    linked_journal_entry: JournalEntry | None = None  # ADR-0024 Compound card
+
+    @property
+    def zone_info(self):
+        return get_zone_info(self.valence, self.energy)
 
     @property
     def quadrant_info(self):
-        return get_quadrant_info(self.valence, self.energy)
+        return self.zone_info
 
 
 class DailyMoodCreate(BaseModel):
     valence: float = Field(..., ge=-1.0, le=1.0)
     energy: float = Field(..., ge=-1.0, le=1.0)
     date: str | None = None  # YYYY-MM-DD target date
-    reflection_note: str | None = None
+    reflection_note: str | None = None  # Deprecated in favor of reflection_content
+    reflection_content: str | None = None  # ADR-0024
+    reflection_title: str | None = None
     context_factors: list[str] = Field(default_factory=list)
     is_retrospective: bool | None = None
     created_at: datetime | None = None
@@ -72,10 +102,15 @@ class DailyMood(BaseModel):
     is_retrospective: bool = False  # ADR-0014
     reflection_note: str | None = None
     context_factors: list[str] = Field(default_factory=list)
+    linked_journal_entry: JournalEntry | None = None  # ADR-0024 Compound card
+
+    @property
+    def zone_info(self):
+        return get_zone_info(self.valence, self.energy)
 
     @property
     def quadrant_info(self):
-        return get_quadrant_info(self.valence, self.energy)
+        return self.zone_info
 
 
 class DreamEntry(BaseModel):
@@ -92,7 +127,9 @@ class SleepAnchorCreate(BaseModel):
     )
     dream_recalled: bool = False
     dream_entry: DreamEntry | None = None
-    notes: str | None = None
+    notes: str | None = None  # Deprecated in favor of reflection_content
+    reflection_content: str | None = None  # ADR-0024
+    reflection_title: str | None = None
     created_at: datetime | None = None
 
 
@@ -103,28 +140,6 @@ class SleepAnchor(BaseModel):
     sleep_quality: int = Field(..., ge=1, le=5)
     dream_recalled: bool = False
     dream_entry: DreamEntry | None = None
-    baseline_modifier: float = (
-        0.0  # B_0 offset based on sleep quality: (sleep_quality - 3) * 0.25
-    )
+    baseline_modifier: float = 0.0  # B_0 offset based on sleep quality
     notes: str | None = None
-
-
-class JournalEntryCreate(BaseModel):
-    title: str = "Journal Entry"
-    content: str
-    template_name: str | None = None
-    linked_affect_id: str | None = None
-    linked_affect_type: str | None = None  # momentary_emotion | sleep_anchor
-    context_factors: list[str] = Field(default_factory=list)
-    created_at: datetime | None = None
-
-
-class JournalEntry(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    title: str
-    content: str
-    template_name: str | None = None
-    linked_affect_id: str | None = None
-    linked_affect_type: str | None = None
-    context_factors: list[str] = Field(default_factory=list)
+    linked_journal_entry: JournalEntry | None = None  # ADR-0024 Compound card

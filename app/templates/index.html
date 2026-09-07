@@ -4,31 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Journaly · 30-Day Alpha Dogfooding Prototype</title>
+  <title>Journaly Alpha · 30-Day Solitary Dogfooding</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0B0F19;
-      --bg-card: #131B2E;
-      --bg-card-hover: #1E293B;
-      --bg-input: #0F172A;
-      --border: #1E293B;
-      --border-accent: #334155;
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
+      --bg-base: #0B0F19;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --bg-input: #1F2937;
+      --border: #374151;
+      --border-accent: #4B5563;
+      --text-main: #F9FAFB;
+      --text-muted: #9CA3AF;
       --accent-primary: #6366F1;
       --accent-hover: #4F46E5;
-      --quad-yellow: #F59E0B;
+      --accent-active: #4338CA;
       --quad-red: #EF4444;
+      --quad-yellow: #F59E0B;
       --quad-green: #10B981;
       --quad-blue: #3B82F6;
       --quad-center: #8B5CF6;
-      --radius-sm: 8px;
-      --radius-md: 12px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
       --radius-lg: 16px;
     }
 
@@ -39,124 +40,96 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-dark);
+      background-color: var(--bg-base);
       color: var(--text-main);
+      font-family: 'Inter', sans-serif;
       line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      padding-bottom: 4rem;
     }
 
+    /* Top Navigation */
     header {
-      background: rgba(19, 27, 46, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
-      padding: 0.85rem 1.5rem;
+      padding: 0.75rem 1.5rem;
     }
 
     .header-inner {
-      max-width: 1280px;
+      max-width: 1300px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .logo-area {
+    .brand {
       display: flex;
       align-items: center;
       gap: 0.75rem;
     }
 
-    .logo-badge {
-      background: linear-gradient(135deg, #6366F1, #A855F7);
-      color: white;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.25rem 0.6rem;
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
       border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
     }
 
-    .logo-title {
-      font-size: 1.15rem;
+    .brand-title {
       font-weight: 700;
+      font-size: 1.15rem;
       letter-spacing: -0.02em;
     }
 
-    .alpha-pill {
+    .brand-subtitle {
       font-size: 0.75rem;
-      background: rgba(99, 102, 241, 0.15);
-      color: #A5B4FC;
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      padding: 0.2rem 0.55rem;
-      border-radius: 9999px;
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.85rem;
-    }
-
-    .db-status {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
       color: var(--text-muted);
-      font-size: 0.8rem;
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #10B981;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #10B981;
+    .badge-alpha {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #A5B4FC;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    .nav-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.4rem 0.8rem;
-      border-radius: var(--radius-sm);
-      transition: all 0.2s;
-    }
-
-    .nav-link:hover {
-      color: var(--text-main);
-      background: var(--bg-card-hover);
-    }
-
+    /* Main Container */
     main {
-      flex: 1;
-      max-width: 1280px;
-      width: 100%;
+      max-width: 1300px;
       margin: 1.5rem auto;
-      padding: 0 1.25rem;
+      padding: 0 1rem;
       display: grid;
-      grid-template-columns: 1fr 380px;
+      grid-template-columns: 1fr 420px;
       gap: 1.5rem;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 992px) {
       main {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Tabs */
+    /* Tab Bar for Check-ins */
     .tab-bar {
       display: flex;
       gap: 0.5rem;
-      background: var(--bg-input);
-      padding: 0.3rem;
+      background: var(--bg-card);
+      padding: 0.35rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       margin-bottom: 1.25rem;
@@ -164,39 +137,42 @@
     }
 
     .tab-btn {
-      background: transparent;
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
       border: none;
+      background: transparent;
       color: var(--text-muted);
-      padding: 0.55rem 1rem;
-      font-size: 0.875rem;
-      font-weight: 500;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      white-space: nowrap;
       transition: all 0.15s;
+      white-space: nowrap;
+      text-align: center;
     }
 
     .tab-btn:hover {
       color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      background: var(--accent-primary);
+      color: white;
     }
 
-    /* Cards & Containers */
+    /* Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
     }
 
     .card-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
       margin-bottom: 0.5rem;
       display: flex;
@@ -210,7 +186,7 @@
       margin-bottom: 1.25rem;
     }
 
-    /* 5x5 Affect Grid (ADR-0018) */
+    /* 5x5 Affect Grid (ADR-0018, 13 Zones) */
     .grid-container {
       display: flex;
       flex-direction: column;
@@ -238,15 +214,15 @@
 
     .affect-grid-5x5 {
       display: grid;
-      grid-template-columns: repeat(5, 52px);
-      grid-template-rows: repeat(5, 52px);
+      grid-template-columns: repeat(5, 54px);
+      grid-template-rows: repeat(5, 54px);
       gap: 6px;
     }
 
     @media (max-width: 480px) {
       .affect-grid-5x5 {
-        grid-template-columns: repeat(5, 42px);
-        grid-template-rows: repeat(5, 42px);
+        grid-template-columns: repeat(5, 44px);
+        grid-template-rows: repeat(5, 44px);
         gap: 4px;
       }
     }
@@ -259,9 +235,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       font-family: 'JetBrains Mono', monospace;
-      transition: transform 0.1s, border-color 0.1s;
+      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
       user-select: none;
     }
 
@@ -273,44 +249,76 @@
 
     .grid-cell.selected {
       border-color: #FFFFFF !important;
-      box-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.7);
       transform: scale(1.12);
       z-index: 10;
     }
 
-    /* Quadrant Colors */
-    .cell-yellow {
-      background: rgba(245, 158, 11, 0.35);
-      color: #FDE68A;
+    /* 13 Zone Cell Palettes */
+    .cell-homeostasis {
+      background: rgba(139, 92, 246, 0.55);
+      color: #EDE9FE;
+      font-weight: 700;
     }
-
-    .cell-red {
+    .cell-extreme-high-neg {
+      background: rgba(185, 28, 28, 0.65);
+      color: #FEE2E2;
+      font-weight: 700;
+    }
+    .cell-mod-high-neg {
       background: rgba(239, 68, 68, 0.35);
       color: #FECACA;
     }
-
-    .cell-green {
-      background: rgba(16, 185, 129, 0.35);
-      color: #A7F3D0;
+    .cell-extreme-high-pos {
+      background: rgba(217, 119, 6, 0.65);
+      color: #FEF3C7;
+      font-weight: 700;
     }
-
-    .cell-blue {
+    .cell-mod-high-pos {
+      background: rgba(245, 158, 11, 0.35);
+      color: #FDE68A;
+    }
+    .cell-extreme-low-neg {
+      background: rgba(29, 78, 216, 0.65);
+      color: #DBEAFE;
+      font-weight: 700;
+    }
+    .cell-mod-low-neg {
       background: rgba(59, 130, 246, 0.35);
       color: #BFDBFE;
     }
-
-    .cell-homeostasis {
-      background: rgba(139, 92, 246, 0.5);
-      color: #E9D5FF;
+    .cell-extreme-low-pos {
+      background: rgba(4, 120, 87, 0.65);
+      color: #D1FAE5;
       font-weight: 700;
+    }
+    .cell-mod-low-pos {
+      background: rgba(16, 185, 129, 0.35);
+      color: #A7F3D0;
+    }
+    .cell-neutral-high-energy {
+      background: rgba(236, 72, 153, 0.45);
+      color: #FCE7F3;
+    }
+    .cell-neutral-low-energy {
+      background: rgba(100, 116, 139, 0.45);
+      color: #F1F5F9;
+    }
+    .cell-neutral-pleasant {
+      background: rgba(20, 184, 166, 0.45);
+      color: #CCFBF1;
+    }
+    .cell-neutral-unpleasant {
+      background: rgba(249, 115, 22, 0.45);
+      color: #FFEDD5;
     }
 
     .grid-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.6rem;
       margin-top: 0.85rem;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       justify-content: center;
     }
 
@@ -398,6 +406,20 @@
       min-height: 80px;
     }
 
+    .text-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-primary);
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 0;
+      font-weight: 500;
+    }
+
+    .text-btn:hover {
+      text-decoration: underline;
+    }
+
     .btn {
       background: var(--accent-primary);
       color: white;
@@ -436,17 +458,77 @@
       padding: 0.25rem 0.5rem;
       font-size: 0.75rem;
       border-radius: 4px;
+      cursor: pointer;
     }
 
     .btn-danger-outline:hover {
       background: rgba(239, 68, 68, 0.2);
     }
 
-    /* Timeline Items (ADR-0011) */
+    /* Stream Filter Bar */
+    .stream-filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .filter-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-accent);
+      color: var(--text-main);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: white;
+    }
+
+    /* Timeline Date Spine & Grouping */
     .timeline-stream {
       display: flex;
       flex-direction: column;
       gap: 1rem;
+    }
+
+    .timeline-date-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0 0.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-date-divider span {
+      background: var(--bg-card);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-date-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
     .timeline-card {
@@ -489,12 +571,12 @@
       border-radius: 4px;
     }
 
-    .badge-emotion {
+    .badge-momentary {
       background: rgba(245, 158, 11, 0.15);
       color: #FBBF24;
     }
 
-    .badge-mood {
+    .badge-daily {
       background: rgba(139, 92, 246, 0.15);
       color: #C084FC;
     }
@@ -525,6 +607,33 @@
       font-size: 0.85rem;
       color: #CBD5E1;
       margin-bottom: 0.5rem;
+    }
+
+    /* Compound Card Reflection Box (ADR-0024) */
+    .compound-reflection-box {
+      margin-top: 0.75rem;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      border-left: 3px solid #0EA5E9;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+    }
+
+    .compound-reflection-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #38BDF8;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .compound-reflection-content {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #E2E8F0;
+      white-space: pre-wrap;
     }
 
     .timeline-footer {
@@ -604,39 +713,68 @@
 
     th {
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
       text-transform: uppercase;
       font-size: 0.7rem;
     }
 
-    /* Safety Card Banner (ADR-0013) */
-    .safety-banner {
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
+    /* Star Rating */
+    .star-rating {
       display: flex;
-      gap: 1rem;
+      gap: 0.35rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .star-rating span {
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+
+    .star-rating span.active {
+      color: #FBBF24;
+    }
+
+    /* Safety Card Banner */
+    .safety-banner {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-left: 4px solid var(--quad-red);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
       align-items: flex-start;
+      gap: 1rem;
     }
 
     .safety-icon {
       font-size: 1.5rem;
-      line-height: 1;
+      color: #EF4444;
     }
 
     .safety-title {
       font-weight: 700;
-      color: #F87171;
-      margin-bottom: 0.25rem;
       font-size: 0.95rem;
+      color: #FCA5A5;
+      margin-bottom: 0.25rem;
     }
 
     .safety-text {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: #FECACA;
       margin-bottom: 0.75rem;
+    }
+
+    .alpha-pill {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6EE7B7;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
     }
 
     .empty-state {
@@ -646,57 +784,38 @@
     }
 
     .empty-icon {
-      font-size: 2.5rem;
+      font-size: 2rem;
       margin-bottom: 0.5rem;
       opacity: 0.5;
-    }
-
-    /* Star rating */
-    .star-rating {
-      display: flex;
-      gap: 0.5rem;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .star-rating span {
-      color: #475569;
-      transition: color 0.15s;
-    }
-
-    .star-rating span.active {
-      color: #FBBF24;
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Top Header -->
+  <!-- Top Navigation Header -->
   <header>
     <div class="header-inner">
-      <div class="logo-area">
-        <span class="logo-badge">J</span>
-        <span class="logo-title">Journaly</span>
-        <span class="alpha-pill">N-of-1 Alpha (ADR-0023)</span>
-      </div>
-
-      <div class="header-actions">
-        <div class="db-status">
-          <span class="status-dot"></span>
-          <span>SQLite: {{ db_path }}</span>
+      <div class="brand">
+        <div class="brand-logo">J</div>
+        <div>
+          <div class="brand-title">Journaly Alpha</div>
+          <div class="brand-subtitle">Solitary Dogfooding Prototype · 13-Zone Discrete Affect Grid</div>
         </div>
-        <a href="/docs" target="_blank" class="nav-link">API Docs</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span class="badge-alpha">Phase 1 Alpha · Day {{ diagnostics.alpha_day_count }}/30</span>
       </div>
     </div>
   </header>
 
-  <!-- Main 2-Column Layout -->
+  <!-- Main View -->
   <main>
     <!-- Left Column: Check-in Actions & Multi-Stream Timeline -->
     <div>
-      <!-- Safety Card Trigger (ADR-0013) -->
-      {% if safety_card.triggered %}
+
+      <!-- On-Device Distress Safety Card (ADR-0013) -->
+      {% if safety_card.should_display %}
       <div class="safety-banner" id="safetyBanner">
         <div class="safety-icon">🤍</div>
         <div>
@@ -723,10 +842,10 @@
         <button class="tab-btn active" onclick="switchStreamTab('emotionTab', this)">⚡ Momentary Emotion</button>
         <button class="tab-btn" onclick="switchStreamTab('sleepTab', this)">🌙 Sleep Anchor</button>
         <button class="tab-btn" onclick="switchStreamTab('moodTab', this)">🌅 Daily Mood</button>
-        <button class="tab-btn" onclick="switchStreamTab('journalTab', this)">📖 Journal Entry</button>
+        <button class="tab-btn" onclick="switchStreamTab('journalTab', this)">📖 Standalone Journal</button>
       </div>
 
-      <!-- Tab 1: Momentary Emotion (ADR-0011, ADR-0018) -->
+      <!-- Tab 1: Momentary Emotion (ADR-0011, ADR-0018, ADR-0024) -->
       <div id="emotionTab" class="stream-tab-content">
         <div class="card">
           <div class="card-title">
@@ -737,7 +856,7 @@
             </span>
           </div>
           <div class="card-desc">
-            Sub-5-second check-in on the discrete 5×5 Affect Grid. Tap any cell to record your acute state.
+            Sub-5-second check-in on the 13-zone Affect Grid. Tap any cell to record acute state; optionally add a linked reflection.
           </div>
 
           <!-- 5x5 Affect Grid -->
@@ -745,60 +864,70 @@
             <div class="grid-axis-label">▲ High Activation / Energy</div>
             <div class="grid-wrapper">
               <div class="affect-grid-5x5" id="affectGrid">
-                <!-- Populated dynamically via JS -->
+                <!-- Populated dynamically via JS with 13 zones -->
               </div>
             </div>
             <div class="grid-axis-label" style="margin-top: 0.4rem;">▼ Low Activation / Lethargic</div>
 
             <div class="grid-legend">
               <div class="legend-item">
-                <div class="legend-dot" style="background: var(--quad-red);"></div> High Unpleasant (Red)
+                <div class="legend-dot" style="background: var(--quad-red);"></div> High Unpleasant
               </div>
               <div class="legend-item">
-                <div class="legend-dot" style="background: var(--quad-yellow);"></div> High Pleasant (Yellow)
+                <div class="legend-dot" style="background: var(--quad-yellow);"></div> High Pleasant
               </div>
               <div class="legend-item">
-                <div class="legend-dot" style="background: var(--quad-blue);"></div> Low Unpleasant (Blue)
+                <div class="legend-dot" style="background: var(--quad-blue);"></div> Low Unpleasant
               </div>
               <div class="legend-item">
-                <div class="legend-dot" style="background: var(--quad-green);"></div> Low Pleasant (Green)
+                <div class="legend-dot" style="background: var(--quad-green);"></div> Low Pleasant
               </div>
               <div class="legend-item">
                 <div class="legend-dot" style="background: var(--quad-center);"></div> Homeostasis
               </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #EC4899;"></div> Neutral Axes
+              </div>
             </div>
           </div>
 
-          <!-- Emotion Descriptors Scaffolding -->
+          <!-- Emotion Descriptors Scaffolding (Multi-select within active zone) -->
           <div class="form-group">
-            <label class="form-label">Emotion Descriptors (Tap to select)</label>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label class="form-label" style="margin-bottom: 0;">Emotion Descriptors (Tap to select)</label>
+              <span id="zoneBadgeDisplay" style="font-size: 0.72rem; color: var(--text-muted); font-family: 'JetBrains Mono';">
+                Homeostasis · Equilibrium
+              </span>
+            </div>
             <div class="chips-container" id="emotionDescriptorsChips">
-              <!-- Dynamically populated based on quadrant -->
+              <!-- Dynamically populated based on active 13 zone -->
             </div>
           </div>
 
-          <!-- Context Factors (Trigger Matrix inputs) -->
+          <!-- Context Factors (Trigger Matrix inputs, including Intimacy & Growth) -->
           <div class="form-group">
             <label class="form-label">Context Factors (Situational attribution)</label>
             <div class="chips-container" id="contextFactorsChips">
-              <div class="chip" onclick="toggleChip(this)">Work</div>
-              <div class="chip" onclick="toggleChip(this)">Personal</div>
-              <div class="chip" onclick="toggleChip(this)">Sleep</div>
-              <div class="chip" onclick="toggleChip(this)">Social</div>
-              <div class="chip" onclick="toggleChip(this)">Family</div>
-              <div class="chip" onclick="toggleChip(this)">Health</div>
-              <div class="chip" onclick="toggleChip(this)">Exercise</div>
-              <div class="chip" onclick="toggleChip(this)">Hobbies</div>
-              <div class="chip" onclick="toggleChip(this)">Commute</div>
-              <div class="chip" onclick="toggleChip(this)">Nutrition</div>
-              <div class="chip" onclick="toggleChip(this)">Solitude</div>
+              {% for factor in context_factors %}
+              <div class="chip" onclick="toggleChip(this)">{{ factor }}</div>
+              {% endfor %}
             </div>
           </div>
 
-          <!-- Brief Acute Note -->
-          <div class="form-group">
-            <label class="form-label">Brief Acute Note (Optional)</label>
-            <input type="text" id="emotionNote" class="form-input" placeholder="What's happening right now?">
+          <!-- Unified Linked Reflection (ADR-0024) -->
+          <div class="form-group" style="background: rgba(255, 255, 255, 0.02); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px dashed var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label class="form-label" style="margin-bottom: 0; font-weight: 600; color: #E2E8F0;">
+                ✍️ Write Reflection (Optional Journal Entry)
+              </label>
+              <button type="button" class="text-btn" onclick="toggleTitleInput('emotionReflectTitleWrap')">
+                + Customize Title
+              </button>
+            </div>
+            <div id="emotionReflectTitleWrap" style="display: none; margin-bottom: 0.5rem;">
+              <input type="text" id="emotionReflectTitle" class="form-input" placeholder="Custom reflection title...">
+            </div>
+            <textarea id="emotionReflectContent" class="form-textarea" placeholder="Reflect on this feeling in depth... (auto-creates a linked Journal Entry)"></textarea>
           </div>
 
           <button class="btn" style="width: 100%;" onclick="submitMomentaryEmotion()">
@@ -807,7 +936,7 @@
         </div>
       </div>
 
-      <!-- Tab 2: Sleep Anchor (ADR-0007) -->
+      <!-- Tab 2: Sleep Anchor (ADR-0007, ADR-0024) -->
       <div id="sleepTab" class="stream-tab-content" style="display: none;">
         <div class="card">
           <div class="card-title">Morning Sleep Anchor</div>
@@ -860,10 +989,20 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">Morning Notes</label>
-            <input type="text" id="sleepNotes" class="form-input"
-              placeholder="Woke up refreshed, slight headache, etc.">
+          <!-- Unified Linked Reflection for Sleep -->
+          <div class="form-group" style="background: rgba(255, 255, 255, 0.02); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px dashed var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label class="form-label" style="margin-bottom: 0; font-weight: 600; color: #E2E8F0;">
+                ✍️ Morning Reflection (Optional Journal Entry)
+              </label>
+              <button type="button" class="text-btn" onclick="toggleTitleInput('sleepReflectTitleWrap')">
+                + Customize Title
+              </button>
+            </div>
+            <div id="sleepReflectTitleWrap" style="display: none; margin-bottom: 0.5rem;">
+              <input type="text" id="sleepReflectTitle" class="form-input" placeholder="Custom morning reflection title...">
+            </div>
+            <textarea id="sleepReflectContent" class="form-textarea" placeholder="How did you wake up? Any lingering physical sensations or dream insights?"></textarea>
           </div>
 
           <button class="btn" style="width: 100%;" onclick="submitSleepAnchor()">
@@ -872,21 +1011,19 @@
         </div>
       </div>
 
-      <!-- Tab 3: Daily Mood (ADR-0014) -->
+      <!-- Tab 3: Daily Mood (ADR-0014, ADR-0024) -->
       <div id="moodTab" class="stream-tab-content" style="display: none;">
         <div class="card">
           <div class="card-title">Daily Mood Reflection</div>
           <div class="card-desc">
-            End-of-day aggregate evaluation. Permissive retrospective logging until midday next day with recall bias
-            flag.
+            End-of-day aggregate evaluation. Permissive retrospective logging until midday next day with recall bias flag.
           </div>
 
           <div class="form-group">
             <label class="form-label">Target Day</label>
             <input type="date" id="dailyMoodDate" class="form-input" onchange="checkRetrospectiveFlag()">
             <span id="retroNotice" style="display: none; font-size: 0.75rem; color: #F59E0B; margin-top: 0.25rem;">
-              ⚠️ Date is prior to today. Will be logged with <code>is_retrospective = true</code> (ADR-0014 recall bias
-              flag).
+              ⚠️ Date is prior to today. Will be logged with <code>is_retrospective = true</code> (ADR-0014 recall bias flag).
             </span>
           </div>
 
@@ -916,10 +1053,30 @@
             </div>
           </div>
 
+          <!-- Context Factors for Daily Mood -->
           <div class="form-group">
-            <label class="form-label">End of Day Reflection Note</label>
-            <textarea id="dailyReflectionNote" class="form-textarea"
-              placeholder="Summary of what defined the day overall..."></textarea>
+            <label class="form-label">Day Context Factors</label>
+            <div class="chips-container" id="moodContextFactorsChips">
+              {% for factor in context_factors %}
+              <div class="chip" onclick="toggleChip(this)">{{ factor }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Unified Linked Reflection for Daily Mood -->
+          <div class="form-group" style="background: rgba(255, 255, 255, 0.02); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px dashed var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label class="form-label" style="margin-bottom: 0; font-weight: 600; color: #E2E8F0;">
+                ✍️ End-of-Day Reflection (Optional Journal Entry)
+              </label>
+              <button type="button" class="text-btn" onclick="toggleTitleInput('moodReflectTitleWrap')">
+                + Customize Title
+              </button>
+            </div>
+            <div id="moodReflectTitleWrap" style="display: none; margin-bottom: 0.5rem;">
+              <input type="text" id="moodReflectTitle" class="form-input" placeholder="Custom daily reflection title...">
+            </div>
+            <textarea id="moodReflectContent" class="form-textarea" placeholder="Summary of what defined the day overall... (auto-creates a linked Journal Entry)"></textarea>
           </div>
 
           <button class="btn" style="width: 100%;" onclick="submitDailyMood()">
@@ -928,7 +1085,7 @@
         </div>
       </div>
 
-      <!-- Tab 4: Journal Entry & Reflect Action (ADR-0011, CONTEXT.md) -->
+      <!-- Tab 4: Standalone Journal Entry & Reflect Action (ADR-0024) -->
       <div id="journalTab" class="stream-tab-content" style="display: none;">
         <div class="card">
           <div class="card-title">
@@ -939,7 +1096,7 @@
             </span>
           </div>
           <div class="card-desc">
-            Unconstrained or template-guided reflection. Decoupled from quantitative rating requirements.
+            Unconstrained or template-guided reflection. Can be standalone or linked to an existing check-in.
           </div>
 
           <!-- Template Selector -->
@@ -955,7 +1112,7 @@
 
           <div class="form-group">
             <label class="form-label">Title</label>
-            <input type="text" id="journalTitle" class="form-input" value="Evening Reflection">
+            <input type="text" id="journalTitle" class="form-input" value="Reflection">
           </div>
 
           <div class="form-group">
@@ -973,63 +1130,90 @@
         </div>
       </div>
 
-      <!-- Multi-Stream Timeline Stream (ADR-0011) -->
+      <!-- Decoupled Multi-Stream Timeline (ADR-0024 Compound Cards & Filtering) -->
       <div class="card">
         <div class="card-title">
-          <span>Decoupled Multi-Stream Timeline</span>
+          <span>Timeline Stream</span>
           <span style="font-size: 0.8rem; color: var(--text-muted);" id="timelineCount">
             {{ timeline|length }} items
           </span>
         </div>
         <div class="card-desc">
-          Unified reverse-chronological stream presenting Momentary Emotions, Sleep Anchors, Daily Moods, and Journal
-          Entries.
+          Unified reverse-chronological stream with date spines and compound reflection cards.
+        </div>
+
+        <!-- Stream Filter Chips -->
+        <div class="stream-filter-bar">
+          <button class="filter-pill active" onclick="filterTimeline('all', this)">All</button>
+          <button class="filter-pill" onclick="filterTimeline('journal', this)">📖 Journal Stream</button>
+          <button class="filter-pill" onclick="filterTimeline('momentary_emotion', this)">⚡ Momentary Emotions</button>
+          <button class="filter-pill" onclick="filterTimeline('sleep_anchor', this)">🌙 Sleep Anchors</button>
+          <button class="filter-pill" onclick="filterTimeline('daily_mood', this)">🌅 Daily Moods</button>
         </div>
 
         <div class="timeline-stream" id="timelineStream">
           {% if timeline %}
-          {% for item in timeline %}
-          <div class="timeline-card">
-            <div class="stream-indicator" style="background-color: {{ item.quadrant_color or '#6366F1' }};"></div>
-            <div class="timeline-content">
-              <div class="timeline-meta">
-                <span class="timeline-badge badge-{{ item.stream_type.split('_')[0] }}">
-                  {{ item.stream_type.replace('_', ' ').title() }}
-                </span>
-                <span class="timeline-timestamp">{{ item.timestamp[:16].replace('T', ' ') }}</span>
-              </div>
-
-              <div class="timeline-title">{{ item.display_title }}</div>
-              <div class="timeline-subtitle">{{ item.display_subtitle }}</div>
-
-              <div class="timeline-footer">
-                <div class="timeline-tags">
-                  {% for tag in item.tags %}
-                  <span class="timeline-tag">{{ tag }}</span>
-                  {% endfor %}
+            {% set ns = namespace(current_date='') %}
+            {% for item in timeline %}
+              {% if item.date_group != ns.current_date %}
+                {% set ns.current_date = item.date_group %}
+                <div class="timeline-date-divider" data-date-group="{{ item.date_group }}">
+                  <span>{{ item.date_group }}</span>
                 </div>
+              {% endif %}
 
-                <div style="display: flex; gap: 0.5rem; align-items: center;">
-                  {% if item.can_reflect %}
-                  <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.5rem;"
-                    onclick="triggerReflectAction('{{ item.id }}', '{{ item.stream_type }}', '{{ item.display_title }}')">
-                    Reflect ✍️
-                  </button>
+              <div class="timeline-card" data-stream="{{ item.stream_type }}" data-has-journal="{{ 'true' if item.linked_journal else 'false' }}">
+                <div class="stream-indicator" style="background-color: {{ item.quadrant_color or '#6366F1' }};"></div>
+                <div class="timeline-content">
+                  <div class="timeline-meta">
+                    <span class="timeline-badge badge-{{ item.stream_type.split('_')[0] }}">
+                      {{ item.stream_type.replace('_', ' ').title() }}
+                    </span>
+                    <span class="timeline-timestamp">{{ item.timestamp[:16].replace('T', ' ') }}</span>
+                  </div>
+
+                  <div class="timeline-title">{{ item.display_title }}</div>
+                  <div class="timeline-subtitle">{{ item.display_subtitle }}</div>
+
+                  <!-- Compound Card Linked Reflection (ADR-0024) -->
+                  {% if item.linked_journal %}
+                  <div class="compound-reflection-box">
+                    <div class="compound-reflection-title">
+                      <span>✍️</span>
+                      <span>{{ item.linked_journal.title }}</span>
+                    </div>
+                    <div class="compound-reflection-content">{{ item.linked_journal.content }}</div>
+                  </div>
                   {% endif %}
-                  <button class="btn-danger-outline" onclick="deleteItem('{{ item.stream_type }}', '{{ item.id }}')">
-                    ✕
-                  </button>
+
+                  <div class="timeline-footer">
+                    <div class="timeline-tags">
+                      {% for tag in item.tags %}
+                      <span class="timeline-tag">{{ tag }}</span>
+                      {% endfor %}
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                      {% if item.can_reflect %}
+                      <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 0.25rem 0.5rem;"
+                        onclick="triggerReflectAction('{{ item.id }}', '{{ item.stream_type }}', '{{ item.display_title }}')">
+                        + Reflect ✍️
+                      </button>
+                      {% endif %}
+                      <button class="btn-danger-outline" onclick="deleteItem('{{ item.stream_type }}', '{{ item.id }}')">
+                        ✕
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-          {% endfor %}
+            {% endfor %}
           {% else %}
           <div class="empty-state">
             <div class="empty-icon">🍃</div>
             <p>No records logged yet.</p>
             <p style="font-size: 0.8rem; margin-top: 0.25rem;">
-              Select a cell on the 5×5 Affect Grid above or log a Sleep Anchor to start your 30-day alpha dataset.
+              Select a cell on the 5×5 Affect Grid above or log a Sleep Anchor to start your alpha dataset.
             </p>
           </div>
           {% endif %}
@@ -1099,8 +1283,7 @@
           <span style="font-size: 0.75rem; color: #A5B4FC;">ADR-0021</span>
         </div>
         <div class="card-desc">
-          Context factor delta shifts ($\Delta V$, $\Delta E$) against rolling baseline. Association-only transparency
-          ($N \ge 3$).
+          Rank-ordered attribution mapping context factors to net affect delta shifts ($\Delta V$, $\Delta E$).
         </div>
 
         {% if diagnostics.trigger_matrix %}
@@ -1137,15 +1320,13 @@
         </div>
         {% else %}
         <div style="font-size: 0.8rem; color: var(--text-muted); padding: 0.5rem 0;">
-          No context factors tagged yet. Add tags like "Work" or "Sleep" when logging Momentary Emotions to compute
-          delta shifts.
+          No context factors tagged yet. Add tags like "Work" or "Sleep" when logging Momentary Emotions to compute delta shifts.
         </div>
         {% endif %}
 
         <div
           style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.85rem; line-height: 1.4; border-top: 1px solid var(--border); padding-top: 0.5rem;">
-          ℹ️ <strong>Association Transparency</strong>: Observed deltas represent behavioral co-occurrence correlations,
-          not confirmed medical causation.
+          ℹ️ <strong>Association Transparency</strong>: Observed deltas represent behavioral co-occurrence correlations, not confirmed medical causation.
         </div>
       </div>
 
@@ -1202,12 +1383,37 @@
     let selectedEnergy = 0.0;
     let selectedSleepQuality = 3;
 
-    const QUADRANT_DESCRIPTORS = {
-      "high_energy_positive": ["Joyful", "Excited", "Motivated", "Inspired", "Energized", "Proud", "Optimistic", "Playful"],
-      "high_energy_negative": ["Anxious", "Frustrated", "Angry", "Stressed", "Overwhelmed", "Restless", "Irritated", "Frightened"],
-      "low_energy_positive": ["Calm", "Grateful", "Content", "Peaceful", "Relaxed", "Serene", "Satisfied", "Reflective"],
-      "low_energy_negative": ["Sad", "Drained", "Lonely", "Depressed", "Exhausted", "Disappointed", "Bored", "Gloomy"],
-      "homeostasis": ["Centered", "Balanced", "Neutral", "Even-keeled"]
+    // 13 Zones Descriptors Dictionary
+    const ZONE_DESCRIPTORS = {
+      "homeostasis": ["Centered", "Balanced", "Grounded", "Neutral"],
+      "extreme_high_negative": ["Enraged", "Panicked", "Overwhelmed", "Furious"],
+      "moderate_high_negative": ["Anxious", "Frustrated", "Irritated", "Stressed", "Restless"],
+      "extreme_high_positive": ["Ecstatic", "Exhilarated", "Euphoric", "Thrilled"],
+      "moderate_high_positive": ["Joyful", "Excited", "Motivated", "Inspired", "Playful"],
+      "extreme_low_negative": ["Despairing", "Depressed", "Burned Out", "Hopeless"],
+      "moderate_low_negative": ["Sad", "Fatigued", "Melancholy", "Drained", "Bored"],
+      "extreme_low_positive": ["Serene", "Blissful", "Deeply Peaceful", "Transcendent"],
+      "moderate_low_positive": ["Calm", "Content", "Relaxed", "Grateful", "Satisfied"],
+      "neutral_high_energy": ["Alert", "Hyper", "Aroused", "Wired"],
+      "neutral_low_energy": ["Sluggish", "Sleepy", "Subdued", "Drowsy"],
+      "neutral_pleasant": ["Pleased", "Cheerful", "At Ease", "Comfortable"],
+      "neutral_unpleasant": ["Discontent", "Bothered", "Uneasy", "Gloomy"]
+    };
+
+    const ZONE_NAMES = {
+      "homeostasis": "Homeostasis · Equilibrium",
+      "extreme_high_negative": "Extreme High Energy · Unpleasant",
+      "moderate_high_negative": "High Energy · Unpleasant",
+      "extreme_high_positive": "Extreme High Energy · Pleasant",
+      "moderate_high_positive": "High Energy · Pleasant",
+      "extreme_low_negative": "Extreme Low Energy · Unpleasant",
+      "moderate_low_negative": "Low Energy · Unpleasant",
+      "extreme_low_positive": "Extreme Low Energy · Pleasant",
+      "moderate_low_positive": "Low Energy · Pleasant",
+      "neutral_high_energy": "High Activation · Neutral Valence",
+      "neutral_low_energy": "Low Activation · Neutral Valence",
+      "neutral_pleasant": "Baseline Activation · Pleasant",
+      "neutral_unpleasant": "Baseline Activation · Unpleasant"
     };
 
     const TEMPLATES = {
@@ -1216,6 +1422,44 @@
       "Affect Deep-Dive": "### Immediate Affect Trigger\nWhat specifically happened right before this feeling?\n\n### Bodily Sensations\nWhere do I feel this physiological activation?\n\n### Perspective Shift\nWhat is one constructive reframe of this situation?\n",
       "Gratitude & Grounding": "### 3 Things I am Grateful For\n1. \n2. \n3. \n\n### Present Grounding\nRight now, in this moment, I am safe and focused on..."
     };
+
+    // Classify coordinate into one of the 13 zones
+    function classifyZone(v, e) {
+      if (v === 0.0 && e === 0.0) return "homeostasis";
+      if (v === 0.0) return e > 0.0 ? "neutral_high_energy" : "neutral_low_energy";
+      if (e === 0.0) return v > 0.0 ? "neutral_pleasant" : "neutral_unpleasant";
+
+      if (v < 0.0 && e > 0.0) {
+        return (v === -1.0 && e === 1.0) ? "extreme_high_negative" : "moderate_high_negative";
+      }
+      if (v > 0.0 && e > 0.0) {
+        return (v === 1.0 && e === 1.0) ? "extreme_high_positive" : "moderate_high_positive";
+      }
+      if (v < 0.0 && e < 0.0) {
+        return (v === -1.0 && e === -1.0) ? "extreme_low_negative" : "moderate_low_negative";
+      }
+      return (v === 1.0 && e === -1.0) ? "extreme_low_positive" : "moderate_low_positive";
+    }
+
+    function getCellClass(v, e) {
+      const zone = classifyZone(v, e);
+      switch(zone) {
+        case "homeostasis": return "cell-homeostasis";
+        case "extreme_high_negative": return "cell-extreme-high-neg";
+        case "moderate_high_negative": return "cell-mod-high-neg";
+        case "extreme_high_positive": return "cell-extreme-high-pos";
+        case "moderate_high_positive": return "cell-mod-high-pos";
+        case "extreme_low_negative": return "cell-extreme-low-neg";
+        case "moderate_low_negative": return "cell-mod-low-neg";
+        case "extreme_low_positive": return "cell-extreme-low-pos";
+        case "moderate_low_positive": return "cell-mod-low-pos";
+        case "neutral_high_energy": return "cell-neutral-high-energy";
+        case "neutral_low_energy": return "cell-neutral-low-energy";
+        case "neutral_pleasant": return "cell-neutral-pleasant";
+        case "neutral_unpleasant": return "cell-neutral-unpleasant";
+        default: return "cell-homeostasis";
+      }
+    }
 
     // Initialize 5x5 Affect Grid
     function initAffectGrid() {
@@ -1247,22 +1491,6 @@
       updateDescriptorsChips("homeostasis");
     }
 
-    function getCellClass(v, e) {
-      if (v === 0.0 && e === 0.0) return "cell-homeostasis";
-      if (e >= 0.0 && v > 0.0) return "cell-yellow";
-      if (e > 0.0 && v <= 0.0) return "cell-red";
-      if (e <= 0.0 && v >= 0.0) return "cell-green";
-      return "cell-blue";
-    }
-
-    function classifyQuad(v, e) {
-      if (v === 0.0 && e === 0.0) return "homeostasis";
-      if (e >= 0.0 && v > 0.0) return "high_energy_positive";
-      if (e > 0.0 && v <= 0.0) return "high_energy_negative";
-      if (e <= 0.0 && v >= 0.0) return "low_energy_positive";
-      return "low_energy_negative";
-    }
-
     function selectGridCell(v, e, cellEl) {
       selectedValence = v;
       selectedEnergy = e;
@@ -1270,17 +1498,20 @@
       document.querySelectorAll(".grid-cell").forEach(c => c.classList.remove("selected"));
       cellEl.classList.add("selected");
 
-      const quad = classifyQuad(v, e);
-      document.getElementById("selectedCoordsDisplay").innerText =
-        `Valence: ${v >= 0 ? '+' : ''}${v.toFixed(1)} · Energy: ${e >= 0 ? '+' : ''}${e.toFixed(1)} (${quad.replace(/_/g, ' ')})`;
+      const zone = classifyZone(v, e);
+      const zoneName = ZONE_NAMES[zone] || zone;
 
-      updateDescriptorsChips(quad);
+      document.getElementById("selectedCoordsDisplay").innerText =
+        `Valence: ${v >= 0 ? '+' : ''}${v.toFixed(1)} · Energy: ${e >= 0 ? '+' : ''}${e.toFixed(1)}`;
+      document.getElementById("zoneBadgeDisplay").innerText = zoneName;
+
+      updateDescriptorsChips(zone);
     }
 
-    function updateDescriptorsChips(quad) {
+    function updateDescriptorsChips(zone) {
       const container = document.getElementById("emotionDescriptorsChips");
       container.innerHTML = "";
-      const descriptors = QUADRANT_DESCRIPTORS[quad] || QUADRANT_DESCRIPTORS["homeostasis"];
+      const descriptors = ZONE_DESCRIPTORS[zone] || ZONE_DESCRIPTORS["homeostasis"];
       descriptors.forEach(desc => {
         const chip = document.createElement("div");
         chip.className = "chip";
@@ -1294,6 +1525,11 @@
       el.classList.toggle("active");
     }
 
+    function toggleTitleInput(wrapId) {
+      const el = document.getElementById(wrapId);
+      el.style.display = (el.style.display === "none") ? "block" : "none";
+    }
+
     function getActiveChips(containerId) {
       const chips = document.querySelectorAll(`#${containerId} .chip.active`);
       return Array.from(chips).map(c => c.innerText);
@@ -1305,6 +1541,40 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(tabId).style.display = "block";
       btn.classList.add("active");
+    }
+
+    // Stream Filtering for Timeline
+    function filterTimeline(type, btn) {
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+
+      const cards = document.querySelectorAll(".timeline-card");
+      cards.forEach(card => {
+        const stream = card.dataset.stream;
+        const hasJournal = card.dataset.hasJournal === "true";
+
+        if (type === "all") {
+          card.style.display = "flex";
+        } else if (type === "journal") {
+          card.style.display = (stream === "journal_entry" || hasJournal) ? "flex" : "none";
+        } else {
+          card.style.display = (stream === type) ? "flex" : "none";
+        }
+      });
+
+      // Show/hide date divider banners depending on whether any card underneath is visible
+      document.querySelectorAll(".timeline-date-divider").forEach(div => {
+        let next = div.nextElementSibling;
+        let anyVisible = false;
+        while (next && !next.classList.contains("timeline-date-divider")) {
+          if (next.classList.contains("timeline-card") && next.style.display !== "none") {
+            anyVisible = true;
+            break;
+          }
+          next = next.nextElementSibling;
+        }
+        div.style.display = anyVisible ? "flex" : "none";
+      });
     }
 
     // Sleep Quality Rating
@@ -1348,7 +1618,6 @@
     }
 
     function triggerReflectAction(affectId, affectType, title) {
-      // Switch to journal tab
       const journalTabBtn = document.querySelectorAll(".tab-btn")[3];
       switchStreamTab("journalTab", journalTabBtn);
 
@@ -1358,7 +1627,6 @@
       document.getElementById("linkedAffectBadge").style.display = "inline-block";
       document.getElementById("linkedAffectBadge").innerText = `Linked to ${affectType.replace('_', ' ')}`;
 
-      // Pre-seed with deep-dive template
       document.getElementById("journalTemplateSelect").value = "Affect Deep-Dive";
       applyJournalTemplate("Affect Deep-Dive");
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1368,7 +1636,8 @@
     async function submitMomentaryEmotion() {
       const descriptors = getActiveChips("emotionDescriptorsChips");
       const factors = getActiveChips("contextFactorsChips");
-      const note = document.getElementById("emotionNote").value;
+      const reflectionContent = document.getElementById("emotionReflectContent").value;
+      const reflectionTitle = document.getElementById("emotionReflectTitle").value;
 
       try {
         const res = await fetch("/api/emotions", {
@@ -1379,12 +1648,12 @@
             energy: selectedEnergy,
             emotion_descriptors: descriptors,
             context_factors: factors,
-            note: note || null
+            reflection_content: reflectionContent || null,
+            reflection_title: reflectionTitle || null
           })
         });
 
         if (res.ok) {
-          const data = await res.json();
           window.location.reload();
         } else {
           alert("Error logging emotion.");
@@ -1405,7 +1674,8 @@
           affective_tone: document.getElementById("dreamTone").value
         };
       }
-      const notes = document.getElementById("sleepNotes").value;
+      const reflectionContent = document.getElementById("sleepReflectContent").value;
+      const reflectionTitle = document.getElementById("sleepReflectTitle").value;
 
       try {
         const res = await fetch("/api/sleep-anchors", {
@@ -1416,7 +1686,8 @@
             sleep_quality: selectedSleepQuality,
             dream_recalled: dreamRecalled,
             dream_entry: dreamEntry,
-            notes: notes || null
+            reflection_content: reflectionContent || null,
+            reflection_title: reflectionTitle || null
           })
         });
 
@@ -1435,7 +1706,9 @@
       const date = document.getElementById("dailyMoodDate").value;
       const v = parseFloat(document.getElementById("dailyValence").value);
       const e = parseFloat(document.getElementById("dailyEnergy").value);
-      const note = document.getElementById("dailyReflectionNote").value;
+      const factors = getActiveChips("moodContextFactorsChips");
+      const reflectionContent = document.getElementById("moodReflectContent").value;
+      const reflectionTitle = document.getElementById("moodReflectTitle").value;
 
       try {
         const res = await fetch("/api/daily-moods", {
@@ -1445,7 +1718,9 @@
             date: date || undefined,
             valence: v,
             energy: e,
-            reflection_note: note || null
+            context_factors: factors,
+            reflection_content: reflectionContent || null,
+            reflection_title: reflectionTitle || null
           })
         });
 
@@ -1492,7 +1767,7 @@
     }
 
     async function deleteItem(streamType, itemId) {
-      if (!confirm("Delete this record from local SQLite?")) return;
+      if (!confirm("Delete this record from local SQLite? (Any linked journal reflection will be safely preserved)")) return;
       try {
         const res = await fetch(`/api/timeline/${streamType}/${itemId}`, { method: "DELETE" });
         if (res.ok) {
@@ -1518,8 +1793,10 @@
     document.addEventListener("DOMContentLoaded", () => {
       initAffectGrid();
       const today = new Date().toISOString().split("T")[0];
-      document.getElementById("sleepDate").value = today;
-      document.getElementById("dailyMoodDate").value = today;
+      const sleepDateEl = document.getElementById("sleepDate");
+      if (sleepDateEl) sleepDateEl.value = today;
+      const dailyMoodDateEl = document.getElementById("dailyMoodDate");
+      if (dailyMoodDateEl) dailyMoodDateEl.value = today;
     });
   </script>
 
@@ -1529,93 +1806,56 @@
     <div
       style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #F8FAFC;">🌱 Guided Grounding Exercises</h3>
-        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;"
-          onclick="closeModal('groundingModal')">✕</button>
+        <h3 style="font-size: 1.15rem; font-weight: 700;">Grounding: 5-4-3-2-1 Exercise</h3>
+        <button onclick="closeModal('groundingModal')" class="btn-secondary"
+          style="border-radius: 9999px; width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer;">✕</button>
       </div>
-
-      <div style="margin-bottom: 1.25rem;">
-        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">5-4-3-2-1 Sensory
-          Technique (3 min)</div>
-        <p style="font-size: 0.85rem; color: #CBD5E1; line-height: 1.5;">
-          Take a deep breath. Look around your space and name silently or aloud:
-          <br>• <strong>5 things you can see</strong>
-          <br>• <strong>4 things you can physically feel</strong> (e.g. feet on floor, fabric)
-          <br>• <strong>3 things you can hear</strong>
-          <br>• <strong>2 things you can smell</strong>
-          <br>• <strong>1 positive affirmation</strong> or focus for this present moment
-        </p>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">
+        When acute activation or distress feels heavy, gently reconnect with your immediate physical surroundings:
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
+        <div><strong>5 Things</strong> you can see around you right now.</div>
+        <div><strong>4 Things</strong> you can physically touch (the chair, your sleeve, cool air).</div>
+        <div><strong>3 Things</strong> you can hear (clock ticking, distant traffic, your breath).</div>
+        <div><strong>2 Things</strong> you can smell (coffee, paper, ambient scent).</div>
+        <div><strong>1 Thing</strong> you can taste (or take a slow sip of cold water).</div>
       </div>
-
-      <div style="margin-bottom: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-        <div style="font-weight: 600; color: #A5B4FC; font-size: 0.95rem; margin-bottom: 0.25rem;">Box Breathing (Square
-          Respiration - 2 min)</div>
-        <p style="font-size: 0.85rem; color: #CBD5E1; line-height: 1.5;">
-          Slow your sympathetic nervous system:
-          <br>1. Inhale slowly through nose for <strong>4 seconds</strong>
-          <br>2. Hold breath gently for <strong>4 seconds</strong>
-          <br>3. Exhale smoothly through mouth for <strong>4 seconds</strong>
-          <br>4. Hold empty lungs for <strong>4 seconds</strong>
-          <br>Repeat for 4 to 6 cycles.
-        </p>
+      <div style="margin-top: 1.5rem; text-align: right;">
+        <button class="btn" onclick="closeModal('groundingModal')">I'm Centered</button>
       </div>
-
-      <button class="btn" style="width: 100%;" onclick="closeModal('groundingModal')">Close</button>
     </div>
   </div>
 
-  <!-- Crisis Contacts Modal -->
+  <!-- Free Support Contacts Modal -->
   <div id="crisisModal"
     style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem;">
     <div
       style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #F87171;">🤍 Free, Confidential Support</h3>
-        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;"
-          onclick="closeModal('crisisModal')">✕</button>
+        <h3 style="font-size: 1.15rem; font-weight: 700;">Free Support & Crisis Lines</h3>
+        <button onclick="closeModal('crisisModal')" class="btn-secondary"
+          style="border-radius: 9999px; width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer;">✕</button>
       </div>
-
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
-        Journaly is a self-reflection tool, not an emergency medical service. If you need someone to talk to right now,
-        trained compassionate help is free and confidential:
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">
+        Journaly is an offline-first reflective tool, not clinical care. If you are experiencing acute crisis or overwhelming distress, support is available 24/7:
       </p>
-
-      <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
-        <div
-          style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
-          <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">988 Suicide & Crisis Lifeline</div>
-          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Call or text
-            988 (US & Canada) · 24/7 Free</div>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">Immediate support from trained crisis counselors.
-          </div>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
+        <div style="background: var(--bg-input); padding: 0.75rem; border-radius: var(--radius-sm);">
+          <strong>United States & Canada:</strong> Call or text <strong>988</strong> (Suicide & Crisis Lifeline).
         </div>
-
-        <div
-          style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
-          <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">Crisis Text Line</div>
-          <div style="font-size: 0.8rem; color: #10B981; font-family: 'JetBrains Mono'; margin: 0.2rem 0;">Text HOME to
-            741741 (US, UK, Canada) · 24/7 Free</div>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">Free SMS-based crisis counseling and de-escalation.
-          </div>
+        <div style="background: var(--bg-input); padding: 0.75rem; border-radius: var(--radius-sm);">
+          <strong>United Kingdom:</strong> Call <strong>111</strong> (NHS Mental Health) or text <strong>SHOUT to 85258</strong>.
         </div>
-
-        <div
-          style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
-          <div style="font-weight: 600; color: #F8FAFC; font-size: 0.9rem;">International Support Directory</div>
-          <div style="font-size: 0.8rem; color: #60A5FA; margin: 0.2rem 0;">
-            <a href="https://findahelpline.com" target="_blank"
-              style="color: #60A5FA; text-decoration: underline;">findahelpline.com</a> /
-            <a href="https://www.befrienders.org" target="_blank"
-              style="color: #60A5FA; text-decoration: underline;">befrienders.org</a>
-          </div>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">Free confidential crisis lines across 130+
-            countries.</div>
+        <div style="background: var(--bg-input); padding: 0.75rem; border-radius: var(--radius-sm);">
+          <strong>International:</strong> Visit <a href="https://findahelpline.com" target="_blank" style="color: #60A5FA;">findahelpline.com</a> for free, confidential support in your country.
         </div>
       </div>
-
-      <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal('crisisModal')">Close</button>
+      <div style="margin-top: 1.5rem; text-align: right;">
+        <button class="btn btn-secondary" onclick="closeModal('crisisModal')">Close</button>
+      </div>
     </div>
   </div>
+
 </body>
 
 </html>
