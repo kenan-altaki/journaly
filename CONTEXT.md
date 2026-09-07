@@ -61,7 +61,7 @@ A precise vocabulary term used to label an affective state, guided by emotional 
 _Avoid_: Tag, emotion label, feeling chip
 
 **Context Factor**:
-A situational or environmental attribute linked to an emotional state or entry (e.g., Work, Sleep, Social, Intimacy, Growth).
+A situational or environmental attribute linked to an emotional state or entry, selected from the canonical 15-factor taxonomy (Work, Chores, Social, Family, Partner, Dating, Solitude, Sleep, Exercise, Health, Nutrition, Growth, Mindfulness, Hobbies, Commute).
 _Avoid_: Category, activity tag, trigger
 
 **Affect Grid**:
