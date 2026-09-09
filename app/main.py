@@ -9,6 +9,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.db import get_db_path, init_db
 from app.domain.affect_grid import (
+    CONTEXT_FACTOR_CATEGORIES,
     STANDARD_CONTEXT_FACTORS,
     ZONE_DESCRIPTORS,
     ZONE_METADATA,
@@ -78,6 +79,7 @@ def get_grid_zones():
         "zones": ZONE_METADATA,
         "descriptors": ZONE_DESCRIPTORS,
         "context_factors": STANDARD_CONTEXT_FACTORS,
+        "context_factor_categories": CONTEXT_FACTOR_CATEGORIES,
     }
 
 
@@ -295,6 +297,7 @@ def index_view(request: Request, stream_filter: str | None = None):
             "zones": ZONE_METADATA,
             "zone_descriptors": ZONE_DESCRIPTORS,
             "context_factors": STANDARD_CONTEXT_FACTORS,
+            "context_factor_categories": CONTEXT_FACTOR_CATEGORIES,
             "active_stream": stream_filter or "all",
         },
     )

@@ -101,11 +101,15 @@ def init_db(db_path: str | None = None) -> None:
     finally:
         conn.close()
 
-    # Automatically check and migrate legacy check-in notes to JournalEntries (ADR-0024)
+    # Automatically check and migrate legacy check-in notes (ADR-0024) and context factors (ADR-0025)
     try:
-        from app.storage.migration import migrate_legacy_notes_to_journal_entries
+        from app.storage.migration import (
+            migrate_legacy_context_factors,
+            migrate_legacy_notes_to_journal_entries,
+        )
 
         migrate_legacy_notes_to_journal_entries(target_path)
+        migrate_legacy_context_factors(target_path)
     except Exception as e:
         print(f"[DB] Migration notice: {e}")
 

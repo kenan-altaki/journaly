@@ -141,19 +141,29 @@ SUGGESTED_DESCRIPTORS = ZONE_DESCRIPTORS
 
 STANDARD_CONTEXT_FACTORS: list[str] = [
     "Work",
-    "Personal",
-    "Sleep",
+    "Chores",
     "Social",
     "Family",
-    "Health",
+    "Partner",
+    "Dating",
+    "Solitude",
+    "Sleep",
     "Exercise",
+    "Health",
+    "Nutrition",
+    "Growth",
+    "Mindfulness",
     "Hobbies",
     "Commute",
-    "Nutrition",
-    "Solitude",
-    "Intimacy",
-    "Growth",
 ]
+
+CONTEXT_FACTOR_CATEGORIES: dict[str, list[str]] = {
+    "Duty": ["Work", "Chores"],
+    "People": ["Social", "Family", "Partner", "Dating", "Solitude"],
+    "Body": ["Sleep", "Exercise", "Health", "Nutrition"],
+    "Mind": ["Growth", "Mindfulness"],
+    "Life": ["Hobbies", "Commute"],
+}
 
 
 def snap_to_grid(value: float) -> float:

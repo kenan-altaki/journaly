@@ -217,8 +217,88 @@ def migrate_legacy_notes_to_journal_entries(db_path: str) -> dict[str, int]:
     }
 
 
+def migrate_legacy_context_factors(db_path: str) -> dict[str, int]:
+    """Inspects database tables for legacy 'Intimacy' context factors and rewrites them to 'Partner' (ADR-0025)."""
+    if not os.path.exists(db_path):
+        return {"emotions": 0, "moods": 0, "journal": 0, "total": 0}
+
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+
+    # Check if tables exist
+    cursor.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('momentary_emotions', 'daily_moods', 'journal_entries')"
+    )
+    tables = {r[0] for r in cursor.fetchall()}
+    if not {"momentary_emotions", "daily_moods", "journal_entries"}.issubset(tables):
+        conn.close()
+        return {"emotions": 0, "moods": 0, "journal": 0, "total": 0}
+
+    def find_candidates(table_name: str) -> list[tuple[str, str]]:
+        cursor.execute(f"SELECT id, context_factors FROM {table_name} WHERE context_factors LIKE '%\"Intimacy\"%'")
+        candidates = []
+        for r in cursor.fetchall():
+            try:
+                factors = json.loads(r["context_factors"])
+            except Exception:
+                factors = []
+            if "Intimacy" in factors:
+                # Replace "Intimacy" with "Partner", deduplicating while preserving order
+                updated = []
+                for f in factors:
+                    new_f = "Partner" if f == "Intimacy" else f
+                    if new_f not in updated:
+                        updated.append(new_f)
+                candidates.append((r["id"], json.dumps(updated)))
+        return candidates
+
+    emotions_to_update = find_candidates("momentary_emotions")
+    moods_to_update = find_candidates("daily_moods")
+    journal_to_update = find_candidates("journal_entries")
+
+    total_candidates = len(emotions_to_update) + len(moods_to_update) + len(journal_to_update)
+    if total_candidates == 0:
+        conn.close()
+        return {"emotions": 0, "moods": 0, "journal": 0, "total": 0}
+
+    # Create safety backup before write transactions
+    timestamp_str = datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup_path = f"{db_path}.bak-{timestamp_str}"
+    try:
+        shutil.copy2(db_path, backup_path)
+        print(f"[Migration] Created safety backup at: {backup_path}")
+    except Exception as e:
+        print(f"[Migration] Warning: Could not create backup: {e}")
+
+    for row_id, new_json in emotions_to_update:
+        cursor.execute("UPDATE momentary_emotions SET context_factors = ? WHERE id = ?", (new_json, row_id))
+
+    for row_id, new_json in moods_to_update:
+        cursor.execute("UPDATE daily_moods SET context_factors = ? WHERE id = ?", (new_json, row_id))
+
+    for row_id, new_json in journal_to_update:
+        cursor.execute("UPDATE journal_entries SET context_factors = ? WHERE id = ?", (new_json, row_id))
+
+    conn.commit()
+    conn.close()
+
+    print(
+        f"[Migration] Successfully migrated {total_candidates} legacy 'Intimacy' records to 'Partner' "
+        f"(Emotions: {len(emotions_to_update)}, Moods: {len(moods_to_update)}, Journal: {len(journal_to_update)})."
+    )
+
+    return {
+        "emotions": len(emotions_to_update),
+        "moods": len(moods_to_update),
+        "journal": len(journal_to_update),
+        "total": total_candidates,
+    }
+
+
 if __name__ == "__main__":
     from app.db import get_db_path
 
     path = get_db_path()
     migrate_legacy_notes_to_journal_entries(path)
+    migrate_legacy_context_factors(path)

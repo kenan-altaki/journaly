@@ -904,12 +904,19 @@
             </div>
           </div>
 
-          <!-- Context Factors (Trigger Matrix inputs, including Intimacy & Growth) -->
-          <div class="form-group">
-            <label class="form-label">Context Factors (Situational attribution)</label>
-            <div class="chips-container" id="contextFactorsChips">
-              {% for factor in context_factors %}
-              <div class="chip" onclick="toggleChip(this)">{{ factor }}</div>
+          <!-- Context Factors (ADR-0025: 15-Factor Categorized Compact Layout) -->
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label class="form-label" style="margin-bottom: 0.35rem; font-weight: 600; color: #CBD5E1;">Context Factors (Situational attribution)</label>
+            <div id="contextFactorsChips" style="display: flex; flex-direction: column; gap: 0.3rem; background: rgba(255, 255, 255, 0.015); padding: 0.5rem 0.6rem; border-radius: var(--radius-sm); border: 1px solid rgba(255, 255, 255, 0.06);">
+              {% for cat_name, factors in context_factor_categories.items() %}
+              <div class="factor-category-row" style="display: flex; align-items: center; gap: 0.45rem;">
+                <span class="factor-category-label" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); width: 44px; flex-shrink: 0; text-align: right;">{{ cat_name }}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
+                  {% for factor in factors %}
+                  <div class="chip context-chip" data-factor="{{ factor }}" onclick="toggleChip(this)" style="font-size: 0.76rem; padding: 0.22rem 0.55rem;">{{ factor }}</div>
+                  {% endfor %}
+                </div>
+              </div>
               {% endfor %}
             </div>
           </div>
@@ -1053,12 +1060,19 @@
             </div>
           </div>
 
-          <!-- Context Factors for Daily Mood -->
-          <div class="form-group">
-            <label class="form-label">Day Context Factors</label>
-            <div class="chips-container" id="moodContextFactorsChips">
-              {% for factor in context_factors %}
-              <div class="chip" onclick="toggleChip(this)">{{ factor }}</div>
+          <!-- Context Factors for Daily Mood (ADR-0025: 15-Factor Categorized Compact Layout) -->
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label class="form-label" style="margin-bottom: 0.35rem; font-weight: 600; color: #CBD5E1;">Day Context Factors</label>
+            <div id="moodContextFactorsChips" style="display: flex; flex-direction: column; gap: 0.3rem; background: rgba(255, 255, 255, 0.015); padding: 0.5rem 0.6rem; border-radius: var(--radius-sm); border: 1px solid rgba(255, 255, 255, 0.06);">
+              {% for cat_name, factors in context_factor_categories.items() %}
+              <div class="factor-category-row" style="display: flex; align-items: center; gap: 0.45rem;">
+                <span class="factor-category-label" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); width: 44px; flex-shrink: 0; text-align: right;">{{ cat_name }}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
+                  {% for factor in factors %}
+                  <div class="chip context-chip" data-factor="{{ factor }}" onclick="toggleChip(this)" style="font-size: 0.76rem; padding: 0.22rem 0.55rem;">{{ factor }}</div>
+                  {% endfor %}
+                </div>
+              </div>
               {% endfor %}
             </div>
           </div>
@@ -1532,7 +1546,7 @@
 
     function getActiveChips(containerId) {
       const chips = document.querySelectorAll(`#${containerId} .chip.active`);
-      return Array.from(chips).map(c => c.innerText);
+      return Array.from(chips).map(c => (c.dataset.factor || c.innerText).trim());
     }
 
     // Tab Switching
