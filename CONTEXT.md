@@ -27,8 +27,12 @@ A context-aware reflection question suggested in the editor based on the user's 
 _Avoid_: Smart prompt, AI question, feeling prompt, suggested question
 
 **Reflect Action**:
-A contextual trigger from an existing Momentary Emotion or Sleep Anchor that initiates a Journal Entry explicitly linked to that affective event.
+A contextual trigger from an existing Momentary Emotion, Sleep Anchor, or Daily Mood that initiates a Journal Entry explicitly linked to that affective event.
 _Avoid_: Convert to note, reply, quote, attach note
+
+**Linked Reflection**:
+A Journal Entry created in direct association with an affective event (Momentary Emotion, Sleep Anchor, or Daily Mood), presented together with that event on the Timeline while maintaining independent persistence.
+_Avoid_: Attached note, comment, sub-entry, caption
 
 ### Emotional States
 
@@ -57,7 +61,7 @@ A precise vocabulary term used to label an affective state, guided by emotional 
 _Avoid_: Tag, emotion label, feeling chip
 
 **Context Factor**:
-A situational or environmental attribute linked to an emotional state or entry (e.g., Work, Sleep, Social).
+A situational or environmental attribute linked to an emotional state or entry, selected from the canonical 15-factor taxonomy (Work, Chores, Social, Family, Partner, Dating, Solitude, Sleep, Exercise, Health, Nutrition, Growth, Mindfulness, Hobbies, Commute).
 _Avoid_: Category, activity tag, trigger
 
 **Affect Grid**:
@@ -79,6 +83,14 @@ _Avoid_: Dream log, nightmare note
 **Retrospective Log**:
 A Daily Mood recorded after the day has concluded (permissible until midday the following day), flagged to separate recall bias from real-time baselines.
 _Avoid_: Backdated mood, late entry, past rating, yesterday's score
+
+**Emotional Ambivalence**:
+The concurrent or rapidly alternating experience of conflicting affective states, represented in Journaly through rapid consecutive Momentary Emotions or cross-spectrum Emotion Descriptors rather than multi-coordinate grid selections.
+_Avoid_: Mixed mood, dual score, split emotion, multi-point affect
+
+**Rapid Multi-Entry**:
+A low-friction interaction pattern enabling users to record consecutive discrete Momentary Emotions back-to-back without navigation penalties, preserving independent context factor attribution for complex emotional states.
+_Avoid_: Batch check-in, multi-log, bulk entry
 
 ### Scheduling & Cadence
 

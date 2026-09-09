@@ -1,7 +1,8 @@
 # Research: Mood Measurement Models for Digital Journaling
 
 **Date:** September 2026  
-**Objective:** Compare clinical, psychological, and industry mood measurement frameworks to establish an optimal data and interaction model for Journaly.
+**Objective:** Compare clinical, psychological, and industry mood measurement frameworks to establish an optimal data and interaction model for Journaly.  
+**Decision produced:** [ADR-0006 — Continuous 2D Affect Coordinate with Neutral Snap](../adr/0006-continuous-2d-affect-coordinate-with-neutral-snap.md) (subsequently superseded by [ADR-0018 — Discrete 5×5 Affect Grid as Universal Default](../adr/0018-discrete-5x5-affect-grid-as-universal-default.md))
 
 ---
 
