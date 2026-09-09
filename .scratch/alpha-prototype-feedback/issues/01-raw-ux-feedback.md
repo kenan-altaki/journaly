@@ -49,7 +49,7 @@ User feedback gathered from 30-day solitary alpha dogfooding (`prototype/fastapi
 
 ## Round 2 Decisions (2026-09-09)
 - **Q1 (Sleep Anchor & Dream Trigger)**: Adopted Option A. Local notification scheduled for target wake time (with first-device-unlock detection) displaying a direct 1-tap "Record Dream" affordance to capture hypnopompic recall within the critical 5-minute window.
-- **Q2 (Bedtime Daily Mood Re-notification Cadence)**: Adopted Option A. Bounded two-nudge cadence: initial invitation at Bedtime - 3h (e.g. 20:00), followed by a single accountability nudge at Bedtime - 30m (e.g. 22:30). Automatically transitions to Retrospective Log eligibility after Bedtime + 1h.
+- **Q2 (Bedtime Daily Mood Re-notification Cadence)**: Adopted Option A. Bounded two-nudge cadence: initial invitation at Bedtime - 3h (e.g. 20:00), followed by a single accountability nudge at Bedtime - 30m (e.g. 22:30). Automatically transitions to Retrospective Log eligibility after midnight (per ADR-0014); hard cutoff at midday the following day.
 - **Q3 (Descriptor Granularity per Cell)**: Adopted Option A. Curated 2–3 precise adjectives per grid cell across all variants with instant fast-log (selecting an adjective logs immediately, or tapping "Log" records the bare coordinate).
 - **Q4 (Prototype 2 Hosting & Vessel)**: Adopted Option A. Branch `prototype/ui-granularity-variants` off `prototype/fastapi-alpha-runner`, integrating the floating variant switcher on top of the live FastAPI web runner.
 

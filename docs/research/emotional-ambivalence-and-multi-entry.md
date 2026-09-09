@@ -1,7 +1,8 @@
 # Research: Emotional Ambivalence, Core Affect, and Multi-Entry vs. Multi-Cell Affect Grid Dynamics
 
 **Date:** September 2026  
-**Objective:** Evaluate psychological frameworks, ecological momentary assessment (EMA) methodologies, human-computer interaction (HCI) trade-offs, and statistical attribution models to determine whether emotional ambivalence is best captured via multi-cell Affect Grid selection or discrete multi-entry check-ins.
+**Objective:** Evaluate psychological frameworks, ecological momentary assessment (EMA) methodologies, human-computer interaction (HCI) trade-offs, and statistical attribution models to determine whether emotional ambivalence is best captured via multi-cell Affect Grid selection or discrete multi-entry check-ins.  
+**Decision produced:** [ADR-0026 — Single-Coordinate Affect Grid Invariance and Rapid Multi-Entry](../adr/0026-single-coordinate-affect-grid-invariance-and-rapid-multi-entry.md)
 
 ---
 

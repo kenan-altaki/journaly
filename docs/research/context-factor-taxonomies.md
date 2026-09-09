@@ -1,7 +1,8 @@
 # Research: Context Factor Taxonomies and Ontologies for Digital Journaling
 
 **Date:** September 2026  
-**Objective:** Establish an empirically grounded, inclusive, and statistically robust situational context factor taxonomy for Journaly's Momentary Emotion, Daily Mood, and Trigger Matrix attribution engine.
+**Objective:** Establish an empirically grounded, inclusive, and statistically robust situational context factor taxonomy for Journaly's Momentary Emotion, Daily Mood, and Trigger Matrix attribution engine.  
+**Decision produced:** [ADR-0025 — Fifteen-Factor Canonical Context Taxonomy and Intimacy Deprecation](../adr/0025-fifteen-factor-canonical-context-taxonomy.md)
 
 ---
 

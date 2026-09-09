@@ -1,6 +1,6 @@
 # Issue 02: Research Context Factor Grouping and Unlogged Factor Reminders
 
-Status: needs-triage
+Status: ready-for-agent
 Type: research
 Author: Kenan
 Date: 2026-09-09
