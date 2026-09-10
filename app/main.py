@@ -9,6 +9,9 @@ from fastapi.templating import Jinja2Templates
 
 from app.db import get_db_path, init_db
 from app.domain.affect_grid import (
+    CELL_DESCRIPTORS_5x5,
+    CELL_DESCRIPTORS_7x5,
+    CELL_DESCRIPTORS_7x7,
     CONTEXT_FACTOR_CATEGORIES,
     STANDARD_CONTEXT_FACTORS,
     ZONE_DESCRIPTORS,
@@ -299,5 +302,30 @@ def index_view(request: Request, stream_filter: str | None = None):
             "context_factors": STANDARD_CONTEXT_FACTORS,
             "context_factor_categories": CONTEXT_FACTOR_CATEGORIES,
             "active_stream": stream_filter or "all",
+        },
+    )
+
+
+# ============================================================================
+# PROTOTYPE 2 — Grid Granularity Variants (throwaway, branch only)
+# ============================================================================
+
+
+@app.get("/prototype/grid-variants", response_class=HTMLResponse)
+def prototype_grid_variants(request: Request, variant: str = "5x5"):
+    """PROTOTYPE 2: Multi-variant Affect Grid UI (5x5 vs 7x5 vs 7x7).
+
+    Serves a floating-switcher UI for evaluating three grid resolutions with
+    per-cell Emotion Descriptor palettes. Not for production.
+    Branch: prototype/ui-granularity-variants
+    """
+    return templates.TemplateResponse(
+        request=request,
+        name="grid_variants.html",
+        context={
+            "context_factors": STANDARD_CONTEXT_FACTORS,
+            "cell_descriptors_5x5": CELL_DESCRIPTORS_5x5,
+            "cell_descriptors_7x5": CELL_DESCRIPTORS_7x5,
+            "cell_descriptors_7x7": CELL_DESCRIPTORS_7x7,
         },
     )
