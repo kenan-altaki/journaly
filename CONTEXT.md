@@ -34,6 +34,14 @@ _Avoid_: Convert to note, reply, quote, attach note
 A Journal Entry created in direct association with an affective event (Momentary Emotion, Sleep Anchor, or Daily Mood), presented together with that event on the Timeline while maintaining independent persistence.
 _Avoid_: Attached note, comment, sub-entry, caption
 
+**Compound Card**:
+A cohesive Timeline presentation unit that renders an affective event together with its Linked Reflection in a single visual card container.
+_Avoid_: Merged card, grouped item, bundle, dual card
+
+**Standalone Entry**:
+A Journal Entry authored without linkage to an affective event, rendered as an independent narrative card on the Timeline.
+_Avoid_: Unlinked note, free entry, orphan entry
+
 ### Emotional States
 
 **Momentary Emotion**:
@@ -63,6 +71,10 @@ _Avoid_: Tag, emotion label, feeling chip
 **Context Factor**:
 A situational or environmental attribute linked to an emotional state or entry, selected from the canonical 15-factor taxonomy (Work, Chores, Social, Family, Partner, Dating, Solitude, Sleep, Exercise, Health, Nutrition, Growth, Mindfulness, Hobbies, Commute).
 _Avoid_: Category, activity tag, trigger
+
+**Pinned Factor**:
+A user-selected Context Factor designated for intentional daily tracking and gentle in-app elevation during check-ins.
+_Avoid_: Goal, habit, target, required factor
 
 **Affect Grid**:
 A discrete 5×5 matrix mapping Energy across Valence to capture emotional states with universal accessibility and optimal cognitive resolution.
@@ -97,6 +109,10 @@ _Avoid_: Batch check-in, multi-log, bulk entry
 **Check-in Window**:
 A user-configured daily timeframe—customizable per day of the week—for triggering local reminders for Momentary Emotions or Daily Moods.
 _Avoid_: Alarm, alert, notification time
+
+**Bounded Nudge**:
+A scheduled, strictly non-repeating local notification delivered at a defined offset within a Check-in Window to invite completion without coercive persistence.
+_Avoid_: Nag, alarm, re-alert, follow-up ping
 
 ### Navigation & Exploration
 
