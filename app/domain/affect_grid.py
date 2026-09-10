@@ -178,6 +178,47 @@ def validate_grid_coordinate(valence: float, energy: float) -> tuple[float, floa
     return snapped_v, snapped_e
 
 
+# Valid step sets for each grid variant
+# 7-step values: -1.0, -0.67, -0.33, 0.0, +0.33, +0.67, +1.0
+GRID_STEPS_7 = (-1.0, -0.67, -0.33, 0.0, 0.33, 0.67, 1.0)
+
+_STEPS_5 = frozenset(VALID_GRID_STEPS)
+_STEPS_7 = frozenset(GRID_STEPS_7)
+_VALID_STEPS_BY_VARIANT: dict[str, tuple[frozenset, frozenset]] = {
+    "5x5": (_STEPS_5, _STEPS_5),
+    "7x5": (_STEPS_7, _STEPS_5),  # 7 valence steps, 5 energy steps
+    "7x7": (_STEPS_7, _STEPS_7),
+}
+
+
+def validate_grid_coordinate_for_variant(
+    valence: float, energy: float, grid_variant: str
+) -> tuple[float, float]:
+    """Validates that (valence, energy) are valid steps for the given grid variant.
+
+    Rounds to 2 decimal places to handle float representation noise from the client,
+    then checks membership in the variant's step set.
+    Raises ValueError for coordinates outside the variant's discrete steps.
+    """
+    valid_val_steps, valid_eng_steps = _VALID_STEPS_BY_VARIANT.get(
+        grid_variant, (_STEPS_5, _STEPS_5)
+    )
+    v = round(float(valence), 2)
+    e = round(float(energy), 2)
+
+    if v not in valid_val_steps:
+        raise ValueError(
+            f"Valence {v} is not a valid step for grid variant '{grid_variant}'. "
+            f"Valid steps: {sorted(valid_val_steps)}"
+        )
+    if e not in valid_eng_steps:
+        raise ValueError(
+            f"Energy {e} is not a valid step for grid variant '{grid_variant}'. "
+            f"Valid steps: {sorted(valid_eng_steps)}"
+        )
+    return v, e
+
+
 def classify_zone(valence: float, energy: float) -> str:
     """Classifies an Affect Grid coordinate into one of the 13 discrete zones."""
     v, e = validate_grid_coordinate(valence, energy)

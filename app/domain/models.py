@@ -21,13 +21,7 @@ class AffectGridCoordinate(BaseModel):
         le=1.0,
         description="Activation: -1.0 (Lethargic) to +1.0 (Energized)",
     )
-
-    @field_validator("valence", "energy")
-    @classmethod
-    def snap_coordinate(cls, v: float) -> float:
-        from app.domain.affect_grid import snap_to_grid
-
-        return snap_to_grid(v)
+    # Note: coordinate snapping removed — validation is now variant-aware in the API layer.
 
 
 class JournalEntry(BaseModel):
@@ -54,6 +48,7 @@ class JournalEntryCreate(BaseModel):
 class MomentaryEmotionCreate(BaseModel):
     valence: float = Field(..., ge=-1.0, le=1.0)
     energy: float = Field(..., ge=-1.0, le=1.0)
+    grid_variant: str = "5x5"  # which grid the coordinate came from
     emotion_descriptors: list[str] = Field(default_factory=list)
     context_factors: list[str] = Field(default_factory=list)
     note: str | None = None  # Deprecated in favor of reflection_content
@@ -67,6 +62,7 @@ class MomentaryEmotion(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     valence: float
     energy: float
+    grid_variant: str = "5x5"  # which grid the coordinate came from
     emotion_descriptors: list[str] = Field(default_factory=list)
     context_factors: list[str] = Field(default_factory=list)
     note: str | None = None
@@ -84,6 +80,7 @@ class MomentaryEmotion(BaseModel):
 class DailyMoodCreate(BaseModel):
     valence: float = Field(..., ge=-1.0, le=1.0)
     energy: float = Field(..., ge=-1.0, le=1.0)
+    grid_variant: str = "5x5"  # which grid the coordinate came from
     date: str | None = None  # YYYY-MM-DD target date
     reflection_note: str | None = None  # Deprecated in favor of reflection_content
     reflection_content: str | None = None  # ADR-0024
@@ -99,6 +96,7 @@ class DailyMood(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     valence: float
     energy: float
+    grid_variant: str = "5x5"  # which grid the coordinate came from
     is_retrospective: bool = False  # ADR-0014
     reflection_note: str | None = None
     context_factors: list[str] = Field(default_factory=list)

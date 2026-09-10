@@ -313,6 +313,47 @@
       color: #FFEDD5;
     }
 
+    /* Multi-Variant Affect Grid */
+    .grid-variant-switcher {
+      display: flex;
+      gap: 0.2rem;
+      margin-bottom: 0.65rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      align-self: flex-start;
+    }
+    .variant-tab {
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .variant-tab:hover { background: var(--bg-input); color: var(--text-main); }
+    .variant-tab.active { background: var(--accent-primary); color: #fff; }
+
+    /* Dynamic grid sizing for 7-column variants */
+    .affect-grid-7x5,
+    .affect-grid-7x7 {
+      display: grid;
+      gap: 4px;
+    }
+    .affect-grid-7x5 { grid-template-columns: repeat(7, 40px); grid-template-rows: repeat(5, 40px); }
+    .affect-grid-7x7 { grid-template-columns: repeat(7, 40px); grid-template-rows: repeat(7, 40px); }
+    @media (max-width: 480px) {
+      .affect-grid-7x5 { grid-template-columns: repeat(7, 34px); grid-template-rows: repeat(5, 34px); }
+      .affect-grid-7x7 { grid-template-columns: repeat(7, 34px); grid-template-rows: repeat(7, 34px); }
+    }
+
     .grid-legend {
       display: flex;
       flex-wrap: wrap;
@@ -856,10 +897,17 @@
             </span>
           </div>
           <div class="card-desc">
-            Sub-5-second check-in on the 13-zone Affect Grid. Tap any cell to record acute state; optionally add a linked reflection.
+            Sub-5-second check-in. Tap any cell, then pick a descriptor or log the bare coordinate.
           </div>
 
-          <!-- 5x5 Affect Grid -->
+          <!-- Grid Variant Switcher -->
+          <div class="grid-variant-switcher" id="emotionVariantSwitcher">
+            <button class="variant-tab" id="ev-5x5" onclick="setGridVariant('5x5')">5×5<br><small style="opacity:.7;font-weight:400">25 cells</small></button>
+            <button class="variant-tab" id="ev-7x5" onclick="setGridVariant('7x5')">7×5<br><small style="opacity:.7;font-weight:400">35 cells</small></button>
+            <button class="variant-tab" id="ev-7x7" onclick="setGridVariant('7x7')">7×7<br><small style="opacity:.7;font-weight:400">49 cells</small></button>
+          </div>
+
+          <!-- Affect Grid (dynamically rendered by JS) -->
           <div class="grid-container">
             <div class="grid-axis-label">▲ High Activation / Energy</div>
             <div class="grid-wrapper">
@@ -891,17 +939,13 @@
             </div>
           </div>
 
-          <!-- Emotion Descriptors Scaffolding (Multi-select within active zone) -->
+          <!-- Emotion Descriptors (per-cell palette) -->
           <div class="form-group">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-              <label class="form-label" style="margin-bottom: 0;">Emotion Descriptors (Tap to select)</label>
-              <span id="zoneBadgeDisplay" style="font-size: 0.72rem; color: var(--text-muted); font-family: 'JetBrains Mono';">
-                Homeostasis · Equilibrium
-              </span>
+              <label class="form-label" style="margin-bottom: 0;">Emotion Descriptors <span id="emotionDescHint" style="font-weight:400;color:var(--text-muted)">(tap a cell first)</span></label>
+              <span id="zoneBadgeDisplay" style="font-size: 0.72rem; color: var(--text-muted); font-family: 'JetBrains Mono';">—</span>
             </div>
-            <div class="chips-container" id="emotionDescriptorsChips">
-              <!-- Dynamically populated based on active 13 zone -->
-            </div>
+            <div class="chips-container" id="emotionDescriptorsChips"></div>
           </div>
 
           <!-- Context Factors (ADR-0025: 15-Factor Categorized Compact Layout) -->
@@ -1036,27 +1080,32 @@
 
           <div class="form-group">
             <label class="form-label">Day Affect Grid Position</label>
-            <div style="display: flex; gap: 1rem;">
-              <div style="flex: 1;">
-                <label class="form-label" style="font-size: 0.75rem;">Valence (Pleasantness)</label>
-                <select id="dailyValence" class="form-select">
-                  <option value="-1.0">-1.0 (Very Unpleasant)</option>
-                  <option value="-0.5">-0.5 (Unpleasant)</option>
-                  <option value="0.0" selected>0.0 (Neutral Baseline)</option>
-                  <option value="0.5">+0.5 (Pleasant)</option>
-                  <option value="1.0">+1.0 (Very Pleasant)</option>
-                </select>
+
+            <!-- Grid Variant Switcher (shared variant, same localStorage key) -->
+            <div class="grid-variant-switcher" id="moodVariantSwitcher">
+              <button class="variant-tab" id="mv-5x5" onclick="setGridVariant('5x5')">5×5<br><small style="opacity:.7;font-weight:400">25 cells</small></button>
+              <button class="variant-tab" id="mv-7x5" onclick="setGridVariant('7x5')">7×5<br><small style="opacity:.7;font-weight:400">35 cells</small></button>
+              <button class="variant-tab" id="mv-7x7" onclick="setGridVariant('7x7')">7×7<br><small style="opacity:.7;font-weight:400">49 cells</small></button>
+            </div>
+
+            <div class="grid-container">
+              <div class="grid-axis-label">▲ High Activation / Energy</div>
+              <div class="grid-wrapper">
+                <div id="moodAffectGrid"></div>
               </div>
-              <div style="flex: 1;">
-                <label class="form-label" style="font-size: 0.75rem;">Energy (Activation)</label>
-                <select id="dailyEnergy" class="form-select">
-                  <option value="-1.0">-1.0 (Lethargic / Drained)</option>
-                  <option value="-0.5">-0.5 (Low Energy)</option>
-                  <option value="0.0" selected>0.0 (Moderate Energy)</option>
-                  <option value="0.5">+0.5 (High Energy)</option>
-                  <option value="1.0">+1.0 (Very Energized)</option>
-                </select>
+              <div class="grid-axis-label" style="margin-top: 0.4rem;">▼ Low Activation / Lethargic</div>
+              <div style="display:flex;justify-content:space-between;font-size:0.65rem;color:var(--text-muted);margin-top:0.25rem;width:100%;">
+                <span style="color:#EF4444">← Unpleasant</span><span style="color:#10B981">Pleasant →</span>
               </div>
+            </div>
+
+            <!-- Daily Mood per-cell descriptors -->
+            <div class="form-group" style="margin-top:0.75rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <label class="form-label" style="margin-bottom: 0;">Emotion Descriptors <span id="moodDescHint" style="font-weight:400;color:var(--text-muted)">(tap a cell first)</span></label>
+                <span id="moodZoneBadge" style="font-size: 0.72rem; color: var(--text-muted); font-family: 'JetBrains Mono';">—</span>
+              </div>
+              <div class="chips-container" id="moodDescriptorsChips"></div>
             </div>
           </div>
 
@@ -1392,27 +1441,44 @@
 
   <script>
     // State
-    const VALID_STEPS = [-1.0, -0.5, 0.0, 0.5, 1.0];
+    // Per-cell descriptor palettes (all three variants) — injected server-side
+    const CELL_DESCRIPTORS = {
+      "5x5": {{ cell_descriptors_5x5 | tojson }},
+      "7x5": {{ cell_descriptors_7x5 | tojson }},
+      "7x7": {{ cell_descriptors_7x7 | tojson }},
+    };
+
+    const STEPS5 = [-1.0, -0.5, 0.0, 0.5, 1.0];
+    const STEPS7 = {{ grid_steps_7 | tojson }};
+
+    const VALID_STEPS = [-1.0, -0.5, 0.0, 0.5, 1.0]; // legacy compat
     let selectedValence = 0.0;
-    let selectedEnergy = 0.0;
+    let selectedEnergy  = 0.0;
+    let selectedMoodValence = 0.0;
+    let selectedMoodEnergy  = 0.0;
     let selectedSleepQuality = 3;
 
-    // 13 Zones Descriptors Dictionary
-    const ZONE_DESCRIPTORS = {
-      "homeostasis": ["Centered", "Balanced", "Grounded", "Neutral"],
-      "extreme_high_negative": ["Enraged", "Panicked", "Overwhelmed", "Furious"],
-      "moderate_high_negative": ["Anxious", "Frustrated", "Irritated", "Stressed", "Restless"],
-      "extreme_high_positive": ["Ecstatic", "Exhilarated", "Euphoric", "Thrilled"],
-      "moderate_high_positive": ["Joyful", "Excited", "Motivated", "Inspired", "Playful"],
-      "extreme_low_negative": ["Despairing", "Depressed", "Burned Out", "Hopeless"],
-      "moderate_low_negative": ["Sad", "Fatigued", "Melancholy", "Drained", "Bored"],
-      "extreme_low_positive": ["Serene", "Blissful", "Deeply Peaceful", "Transcendent"],
-      "moderate_low_positive": ["Calm", "Content", "Relaxed", "Grateful", "Satisfied"],
-      "neutral_high_energy": ["Alert", "Hyper", "Aroused", "Wired"],
-      "neutral_low_energy": ["Sluggish", "Sleepy", "Subdued", "Drowsy"],
-      "neutral_pleasant": ["Pleased", "Cheerful", "At Ease", "Comfortable"],
-      "neutral_unpleasant": ["Discontent", "Bothered", "Uneasy", "Gloomy"]
-    };
+    // Active grid variant (persisted in localStorage)
+    const LS_KEY = 'journaly_grid_variant';
+    let activeVariant = localStorage.getItem(LS_KEY) || '5x5';
+
+    function getSteps(variant) {
+      if (variant === '5x5') return { val: STEPS5, eng: STEPS5 };
+      if (variant === '7x5') return { val: STEPS7, eng: STEPS5 };
+      return { val: STEPS7, eng: STEPS7 };
+    }
+
+    function cellKey(v, e) { return `v=${v.toFixed(2)},e=${e.toFixed(2)}`; }
+
+    // Circumplex-derived colour for a (valence, energy) coordinate
+    function cellColorHsl(v, e) {
+      const hue = v < 0 ? 0 + (1+v)*40 : v > 0 ? 120 + (1-v)*40 : 220;
+      const l = 22 + e * 8;
+      const s = 50 + Math.abs(v)*20 + Math.abs(e)*10;
+      return `hsl(${Math.round(hue)},${Math.round(s)}%,${Math.round(l)}%)`;
+    }
+
+
 
     const ZONE_NAMES = {
       "homeostasis": "Homeostasis · Equilibrium",
@@ -1437,22 +1503,18 @@
       "Gratitude & Grounding": "### 3 Things I am Grateful For\n1. \n2. \n3. \n\n### Present Grounding\nRight now, in this moment, I am safe and focused on..."
     };
 
-    // Classify coordinate into one of the 13 zones
-    function classifyZone(v, e) {
-      if (v === 0.0 && e === 0.0) return "homeostasis";
-      if (v === 0.0) return e > 0.0 ? "neutral_high_energy" : "neutral_low_energy";
-      if (e === 0.0) return v > 0.0 ? "neutral_pleasant" : "neutral_unpleasant";
+    // Zone classification (still used for colour/badge on 5x5; approximated on 7-step by snapping)
+    function snapTo5(x) { return [-1.0,-0.5,0.0,0.5,1.0].reduce((a,b) => Math.abs(b-x)<Math.abs(a-x)?b:a); }
 
-      if (v < 0.0 && e > 0.0) {
-        return (v === -1.0 && e === 1.0) ? "extreme_high_negative" : "moderate_high_negative";
-      }
-      if (v > 0.0 && e > 0.0) {
-        return (v === 1.0 && e === 1.0) ? "extreme_high_positive" : "moderate_high_positive";
-      }
-      if (v < 0.0 && e < 0.0) {
-        return (v === -1.0 && e === -1.0) ? "extreme_low_negative" : "moderate_low_negative";
-      }
-      return (v === 1.0 && e === -1.0) ? "extreme_low_positive" : "moderate_low_positive";
+    function classifyZone(v, e) {
+      const sv = snapTo5(v), se = snapTo5(e);
+      if (sv === 0.0 && se === 0.0) return "homeostasis";
+      if (sv === 0.0) return se > 0.0 ? "neutral_high_energy" : "neutral_low_energy";
+      if (se === 0.0) return sv > 0.0 ? "neutral_pleasant" : "neutral_unpleasant";
+      if (sv < 0.0 && se > 0.0) return (sv === -1.0 && se === 1.0) ? "extreme_high_negative" : "moderate_high_negative";
+      if (sv > 0.0 && se > 0.0) return (sv === 1.0 && se === 1.0) ? "extreme_high_positive" : "moderate_high_positive";
+      if (sv < 0.0 && se < 0.0) return (sv === -1.0 && se === -1.0) ? "extreme_low_negative" : "moderate_low_negative";
+      return (sv === 1.0 && se === -1.0) ? "extreme_low_positive" : "moderate_low_positive";
     }
 
     function getCellClass(v, e) {
@@ -1475,65 +1537,125 @@
       }
     }
 
-    // Initialize 5x5 Affect Grid
-    function initAffectGrid() {
-      const grid = document.getElementById("affectGrid");
-      grid.innerHTML = "";
-
-      // Energy goes from +1.0 (top) down to -1.0 (bottom)
-      const energyLevels = [1.0, 0.5, 0.0, -0.5, -1.0];
-      // Valence goes from -1.0 (left) to +1.0 (right)
-      const valenceLevels = [-1.0, -0.5, 0.0, 0.5, 1.0];
-
-      energyLevels.forEach(e => {
-        valenceLevels.forEach(v => {
-          const cell = document.createElement("div");
-          cell.className = "grid-cell " + getCellClass(v, e);
-          cell.dataset.valence = v;
-          cell.dataset.energy = e;
-          cell.innerHTML = `<span>${v >= 0 ? '+' : ''}${v}</span><span>${e >= 0 ? '+' : ''}${e}</span>`;
-
-          if (v === 0.0 && e === 0.0) {
-            cell.classList.add("selected");
-          }
-
-          cell.onclick = () => selectGridCell(v, e, cell);
-          grid.appendChild(cell);
+    // ── Grid Variant Switcher ──────────────────────────────────────────────
+    function setGridVariant(v) {
+      activeVariant = v;
+      localStorage.setItem(LS_KEY, v);
+      // Re-render both grids
+      initAffectGrid();
+      initMoodGrid();
+      // Update all switcher tabs
+      ['5x5','7x5','7x7'].forEach(key => {
+        ['ev','mv'].forEach(prefix => {
+          const el = document.getElementById(`${prefix}-${key}`);
+          if (el) el.classList.toggle('active', key === v);
         });
       });
-
-      updateDescriptorsChips("homeostasis");
     }
 
-    function selectGridCell(v, e, cellEl) {
+    // ── Shared grid renderer ───────────────────────────────────────────────
+    function renderGridInto(containerEl, onCellSelect, currentV, currentE) {
+      containerEl.innerHTML = '';
+      const { val, eng } = getSteps(activeVariant);
+      const numCols = val.length;
+      containerEl.style.display = 'grid';
+      containerEl.style.gridTemplateColumns = `repeat(${numCols}, 1fr)`;
+      containerEl.style.gap = '4px';
+      // Set a reasonable cell size from parent width later; use fixed px for now
+      const cellPx = activeVariant === '5x5' ? 54 : 40;
+      containerEl.style.gridTemplateRows = `repeat(${eng.length}, ${cellPx}px)`;
+      containerEl.style.gridTemplateColumns = `repeat(${numCols}, ${cellPx}px)`;
+
+      const engDesc = [...eng].reverse();
+      engDesc.forEach(e => {
+        val.forEach(v => {
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell';
+          cell.style.background = cellColorHsl(v, e);
+          cell.style.fontSize = activeVariant === '5x5' ? '0.68rem' : '0.55rem';
+          cell.style.fontFamily = "'JetBrains Mono', monospace";
+          cell.style.color = 'rgba(255,255,255,0.75)';
+          cell.style.display = 'flex';
+          cell.style.flexDirection = 'column';
+          cell.style.alignItems = 'center';
+          cell.style.justifyContent = 'center';
+          cell.style.borderRadius = '4px';
+          cell.style.border = '2px solid transparent';
+          cell.style.cursor = 'pointer';
+          cell.style.transition = 'transform 0.1s, border-color 0.1s';
+          cell.style.userSelect = 'none';
+          cell.dataset.v = v;
+          cell.dataset.e = e;
+          if (activeVariant === '5x5') {
+            cell.innerHTML = `<span>${v >= 0 ? '+' : ''}${v}</span><span>${e >= 0 ? '+' : ''}${e}</span>`;
+          }
+          if (v === currentV && e === currentE) {
+            cell.classList.add('selected');
+          }
+          cell.onclick = () => onCellSelect(v, e, cell, containerEl);
+          containerEl.appendChild(cell);
+        });
+      });
+    }
+
+    // ── Emotion Grid ──────────────────────────────────────────────────────
+    function initAffectGrid() {
+      const grid = document.getElementById('affectGrid');
+      renderGridInto(grid, onEmotionCellSelect, selectedValence, selectedEnergy);
+      updateDescriptorsChips(selectedValence, selectedEnergy, 'emotionDescriptorsChips', 'zoneBadgeDisplay', 'emotionDescHint');
+    }
+
+    function onEmotionCellSelect(v, e, cellEl, containerEl) {
       selectedValence = v;
-      selectedEnergy = e;
-
-      document.querySelectorAll(".grid-cell").forEach(c => c.classList.remove("selected"));
-      cellEl.classList.add("selected");
-
-      const zone = classifyZone(v, e);
-      const zoneName = ZONE_NAMES[zone] || zone;
-
-      document.getElementById("selectedCoordsDisplay").innerText =
-        `Valence: ${v >= 0 ? '+' : ''}${v.toFixed(1)} · Energy: ${e >= 0 ? '+' : ''}${e.toFixed(1)}`;
-      document.getElementById("zoneBadgeDisplay").innerText = zoneName;
-
-      updateDescriptorsChips(zone);
+      selectedEnergy  = e;
+      containerEl.querySelectorAll('.grid-cell').forEach(c => c.classList.remove('selected'));
+      cellEl.classList.add('selected');
+      document.getElementById('selectedCoordsDisplay').innerText =
+        `v=${v >= 0 ? '+' : ''}${v.toFixed(2)} · e=${e >= 0 ? '+' : ''}${e.toFixed(2)} [${activeVariant}]`;
+      updateDescriptorsChips(v, e, 'emotionDescriptorsChips', 'zoneBadgeDisplay', 'emotionDescHint');
     }
 
-    function updateDescriptorsChips(zone) {
-      const container = document.getElementById("emotionDescriptorsChips");
-      container.innerHTML = "";
-      const descriptors = ZONE_DESCRIPTORS[zone] || ZONE_DESCRIPTORS["homeostasis"];
+    // ── Mood Grid ─────────────────────────────────────────────────────────
+    function initMoodGrid() {
+      const grid = document.getElementById('moodAffectGrid');
+      if (!grid) return;
+      renderGridInto(grid, onMoodCellSelect, selectedMoodValence, selectedMoodEnergy);
+      updateDescriptorsChips(selectedMoodValence, selectedMoodEnergy, 'moodDescriptorsChips', 'moodZoneBadge', 'moodDescHint');
+    }
+
+    function onMoodCellSelect(v, e, cellEl, containerEl) {
+      selectedMoodValence = v;
+      selectedMoodEnergy  = e;
+      containerEl.querySelectorAll('.grid-cell').forEach(c => c.classList.remove('selected'));
+      cellEl.classList.add('selected');
+      document.getElementById('moodZoneBadge').innerText =
+        `v=${v >= 0 ? '+' : ''}${v.toFixed(2)} · e=${e >= 0 ? '+' : ''}${e.toFixed(2)}`;
+      updateDescriptorsChips(v, e, 'moodDescriptorsChips', 'moodZoneBadge', 'moodDescHint');
+    }
+
+    // ── Per-cell descriptor chips ─────────────────────────────────────────
+    function updateDescriptorsChips(v, e, chipsContainerId, badgeId, hintId) {
+      const container = document.getElementById(chipsContainerId);
+      container.innerHTML = '';
+      const key = cellKey(v, e);
+      const descriptors = (CELL_DESCRIPTORS[activeVariant] || {})[key] || [];
+      if (hintId) {
+        const hint = document.getElementById(hintId);
+        if (hint) hint.style.display = descriptors.length ? 'none' : 'inline';
+      }
+      if (badgeId) {
+        const badge = document.getElementById(badgeId);
+        if (badge && descriptors.length) badge.innerText = `${descriptors.length} descriptors`;
+      }
       descriptors.forEach(desc => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
+        const chip = document.createElement('div');
+        chip.className = 'chip';
         chip.innerText = desc;
         chip.onclick = () => toggleChip(chip);
         container.appendChild(chip);
       });
     }
+
 
     function toggleChip(el) {
       el.classList.toggle("active");
@@ -1648,34 +1770,28 @@
 
     // Submit Handlers
     async function submitMomentaryEmotion() {
-      const descriptors = getActiveChips("emotionDescriptorsChips");
-      const factors = getActiveChips("contextFactorsChips");
-      const reflectionContent = document.getElementById("emotionReflectContent").value;
-      const reflectionTitle = document.getElementById("emotionReflectTitle").value;
+      const descriptors = getActiveChips('emotionDescriptorsChips');
+      const factors = getActiveChips('contextFactorsChips');
+      const reflectionContent = document.getElementById('emotionReflectContent').value;
+      const reflectionTitle   = document.getElementById('emotionReflectTitle').value;
 
       try {
-        const res = await fetch("/api/emotions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+        const res = await fetch('/api/emotions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             valence: selectedValence,
-            energy: selectedEnergy,
+            energy:  selectedEnergy,
+            grid_variant: activeVariant,
             emotion_descriptors: descriptors,
             context_factors: factors,
             reflection_content: reflectionContent || null,
-            reflection_title: reflectionTitle || null
+            reflection_title:   reflectionTitle   || null,
           })
         });
-
-        if (res.ok) {
-          window.location.reload();
-        } else {
-          alert("Error logging emotion.");
-        }
-      } catch (err) {
-        console.error(err);
-        alert("Network error.");
-      }
+        if (res.ok) { window.location.reload(); }
+        else { alert('Error logging emotion.'); }
+      } catch (err) { console.error(err); alert('Network error.'); }
     }
 
     async function submitSleepAnchor() {
@@ -1717,36 +1833,29 @@
     }
 
     async function submitDailyMood() {
-      const date = document.getElementById("dailyMoodDate").value;
-      const v = parseFloat(document.getElementById("dailyValence").value);
-      const e = parseFloat(document.getElementById("dailyEnergy").value);
-      const factors = getActiveChips("moodContextFactorsChips");
-      const reflectionContent = document.getElementById("moodReflectContent").value;
-      const reflectionTitle = document.getElementById("moodReflectTitle").value;
+      const date    = document.getElementById('dailyMoodDate').value;
+      const factors = getActiveChips('moodContextFactorsChips');
+      const descriptors = getActiveChips('moodDescriptorsChips');
+      const reflectionContent = document.getElementById('moodReflectContent').value;
+      const reflectionTitle   = document.getElementById('moodReflectTitle').value;
 
       try {
-        const res = await fetch("/api/daily-moods", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+        const res = await fetch('/api/daily-moods', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             date: date || undefined,
-            valence: v,
-            energy: e,
+            valence: selectedMoodValence,
+            energy:  selectedMoodEnergy,
+            grid_variant: activeVariant,
             context_factors: factors,
             reflection_content: reflectionContent || null,
-            reflection_title: reflectionTitle || null
+            reflection_title:   reflectionTitle   || null,
           })
         });
-
-        if (res.ok) {
-          window.location.reload();
-        } else {
-          alert("Error logging daily mood.");
-        }
-      } catch (err) {
-        console.error(err);
-        alert("Network error.");
-      }
+        if (res.ok) { window.location.reload(); }
+        else { alert('Error logging daily mood.'); }
+      } catch (err) { console.error(err); alert('Network error.'); }
     }
 
     async function submitJournalEntry() {
@@ -1806,6 +1915,9 @@
     // Set today's date in pickers
     document.addEventListener("DOMContentLoaded", () => {
       initAffectGrid();
+      initMoodGrid();
+      // Restore active variant tabs from localStorage
+      setGridVariant(activeVariant);
       const today = new Date().toISOString().split("T")[0];
       const sleepDateEl = document.getElementById("sleepDate");
       if (sleepDateEl) sleepDateEl.value = today;

@@ -60,8 +60,8 @@ class JournalyRepository:
             cursor.execute(
                 """
                 INSERT INTO momentary_emotions (
-                    id, created_at, valence, energy, emotion_descriptors, context_factors, note
-                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    id, created_at, valence, energy, emotion_descriptors, context_factors, note, grid_variant
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     emotion.id,
@@ -71,6 +71,7 @@ class JournalyRepository:
                     json.dumps(emotion.emotion_descriptors),
                     json.dumps(emotion.context_factors),
                     emotion.note,
+                    emotion.grid_variant,
                 ),
             )
             if linked_reflection:
@@ -104,7 +105,7 @@ class JournalyRepository:
             cursor = conn.cursor()
             cursor.execute(
                 """
-                SELECT id, created_at, valence, energy, emotion_descriptors, context_factors, note
+                SELECT id, created_at, valence, energy, emotion_descriptors, context_factors, note, grid_variant
                 FROM momentary_emotions
                 ORDER BY created_at DESC
                 LIMIT ?
@@ -121,6 +122,7 @@ class JournalyRepository:
                     created_at=datetime.fromisoformat(r["created_at"]),
                     valence=r["valence"],
                     energy=r["energy"],
+                    grid_variant=r["grid_variant"] if r["grid_variant"] else "5x5",
                     emotion_descriptors=json.loads(r["emotion_descriptors"]),
                     context_factors=json.loads(r["context_factors"]),
                     note=r["note"],
@@ -156,8 +158,8 @@ class JournalyRepository:
             cursor.execute(
                 """
                 INSERT INTO daily_moods (
-                    id, date, created_at, valence, energy, is_retrospective, reflection_note, context_factors
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    id, date, created_at, valence, energy, is_retrospective, reflection_note, context_factors, grid_variant
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     mood.id,
@@ -168,6 +170,7 @@ class JournalyRepository:
                     1 if mood.is_retrospective else 0,
                     mood.reflection_note,
                     json.dumps(mood.context_factors),
+                    mood.grid_variant,
                 ),
             )
             if linked_reflection:
@@ -201,7 +204,7 @@ class JournalyRepository:
             cursor = conn.cursor()
             cursor.execute(
                 """
-                SELECT id, date, created_at, valence, energy, is_retrospective, reflection_note, context_factors
+                SELECT id, date, created_at, valence, energy, is_retrospective, reflection_note, context_factors, grid_variant
                 FROM daily_moods
                 ORDER BY date DESC, created_at DESC
                 LIMIT ?
@@ -219,6 +222,7 @@ class JournalyRepository:
                     created_at=datetime.fromisoformat(r["created_at"]),
                     valence=r["valence"],
                     energy=r["energy"],
+                    grid_variant=r["grid_variant"] if r["grid_variant"] else "5x5",
                     is_retrospective=bool(r["is_retrospective"]),
                     reflection_note=r["reflection_note"],
                     context_factors=json.loads(r["context_factors"]),

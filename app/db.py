@@ -39,7 +39,8 @@ def init_db(db_path: str | None = None) -> None:
             energy REAL NOT NULL,
             emotion_descriptors TEXT NOT NULL DEFAULT '[]',
             context_factors TEXT NOT NULL DEFAULT '[]',
-            note TEXT
+            note TEXT,
+            grid_variant TEXT NOT NULL DEFAULT '5x5'
         );
         """)
         cursor.execute(
@@ -56,7 +57,8 @@ def init_db(db_path: str | None = None) -> None:
             energy REAL NOT NULL,
             is_retrospective INTEGER NOT NULL DEFAULT 0,
             reflection_note TEXT,
-            context_factors TEXT NOT NULL DEFAULT '[]'
+            context_factors TEXT NOT NULL DEFAULT '[]',
+            grid_variant TEXT NOT NULL DEFAULT '5x5'
         );
         """)
         cursor.execute(
@@ -101,15 +103,17 @@ def init_db(db_path: str | None = None) -> None:
     finally:
         conn.close()
 
-    # Automatically check and migrate legacy check-in notes (ADR-0024) and context factors (ADR-0025)
+    # Automatically check and migrate on startup (ADR-0024, ADR-0025, grid_variant column)
     try:
         from app.storage.migration import (
+            migrate_add_grid_variant_column,
             migrate_legacy_context_factors,
             migrate_legacy_notes_to_journal_entries,
         )
 
         migrate_legacy_notes_to_journal_entries(target_path)
         migrate_legacy_context_factors(target_path)
+        migrate_add_grid_variant_column(target_path)
     except Exception as e:
         print(f"[DB] Migration notice: {e}")
 

@@ -296,6 +296,40 @@ def migrate_legacy_context_factors(db_path: str) -> dict[str, int]:
     }
 
 
+def migrate_add_grid_variant_column(db_path: str) -> dict[str, bool]:
+    """Adds grid_variant column to momentary_emotions and daily_moods (idempotent).
+
+    Uses ALTER TABLE … ADD COLUMN which is a no-op if the column already exists
+    in SQLite 3.37+ (IF NOT EXISTS clause). Falls back to checking PRAGMA table_info
+    on older SQLite versions.
+    """
+    if not os.path.exists(db_path):
+        return {"momentary_emotions": False, "daily_moods": False}
+
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+
+    results: dict[str, bool] = {}
+
+    for table in ("momentary_emotions", "daily_moods"):
+        # Check if column already exists via PRAGMA (works on all SQLite versions)
+        cursor.execute(f"PRAGMA table_info({table})")
+        columns = {row["name"] for row in cursor.fetchall()}
+        if "grid_variant" in columns:
+            results[table] = False  # already migrated
+            continue
+        cursor.execute(
+            f"ALTER TABLE {table} ADD COLUMN grid_variant TEXT NOT NULL DEFAULT '5x5'"
+        )
+        results[table] = True
+        print(f"[Migration] Added grid_variant column to {table}.")
+
+    conn.commit()
+    conn.close()
+    return results
+
+
 if __name__ == "__main__":
     from app.db import get_db_path
 

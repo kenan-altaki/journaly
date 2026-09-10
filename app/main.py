@@ -13,12 +13,14 @@ from app.domain.affect_grid import (
     CELL_DESCRIPTORS_7x5,
     CELL_DESCRIPTORS_7x7,
     CONTEXT_FACTOR_CATEGORIES,
+    GRID_STEPS_7,
     STANDARD_CONTEXT_FACTORS,
     ZONE_DESCRIPTORS,
     ZONE_METADATA,
     classify_zone,
     get_zone_info,
     validate_grid_coordinate,
+    validate_grid_coordinate_for_variant,
 )
 from app.domain.analytics import (
     EngineDiagnosticSummary,
@@ -100,8 +102,18 @@ def get_timeline(stream_type: str | None = None):
 
 @app.post("/api/emotions", response_model=dict)
 def create_momentary_emotion(payload: MomentaryEmotionCreate):
-    """Logs an acute Momentary Emotion on the discrete 5x5 Affect Grid with optional linked reflection."""
-    v, e = validate_grid_coordinate(payload.valence, payload.energy)
+    """Logs an acute Momentary Emotion on the Affect Grid with optional linked reflection.
+
+    Accepts coordinates from 5x5, 7x5, or 7x7 grid variants; validates against the
+    variant's discrete step set and stores the variant alongside the coordinate.
+    """
+    try:
+        v, e = validate_grid_coordinate_for_variant(
+            payload.valence, payload.energy, payload.grid_variant
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
     created_at = payload.created_at or datetime.now(timezone.utc)
 
     # Prepare linked reflection if provided
@@ -123,6 +135,7 @@ def create_momentary_emotion(payload: MomentaryEmotionCreate):
         created_at=created_at,
         valence=v,
         energy=e,
+        grid_variant=payload.grid_variant,
         emotion_descriptors=payload.emotion_descriptors,
         context_factors=payload.context_factors,
         note=payload.note,
@@ -143,8 +156,18 @@ def create_momentary_emotion(payload: MomentaryEmotionCreate):
 
 @app.post("/api/daily-moods", response_model=DailyMood)
 def create_daily_mood(payload: DailyMoodCreate):
-    """Logs an aggregate Daily Mood with retrospective recall bias detection and optional linked reflection."""
-    v, e = validate_grid_coordinate(payload.valence, payload.energy)
+    """Logs an aggregate Daily Mood with retrospective recall bias detection and optional linked reflection.
+
+    Accepts coordinates from 5x5, 7x5, or 7x7 grid variants; validates against the
+    variant's discrete step set and stores the variant alongside the coordinate.
+    """
+    try:
+        v, e = validate_grid_coordinate_for_variant(
+            payload.valence, payload.energy, payload.grid_variant
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
     created_at = payload.created_at or datetime.now(timezone.utc)
     today_str = created_at.strftime("%Y-%m-%d")
     target_date = payload.date or today_str
@@ -172,6 +195,7 @@ def create_daily_mood(payload: DailyMoodCreate):
         created_at=created_at,
         valence=v,
         energy=e,
+        grid_variant=payload.grid_variant,
         is_retrospective=is_retro,
         reflection_note=payload.reflection_note,
         context_factors=payload.context_factors,
@@ -302,6 +326,11 @@ def index_view(request: Request, stream_filter: str | None = None):
             "context_factors": STANDARD_CONTEXT_FACTORS,
             "context_factor_categories": CONTEXT_FACTOR_CATEGORIES,
             "active_stream": stream_filter or "all",
+            # Grid variant descriptor palettes for multi-variant check-in UI
+            "cell_descriptors_5x5": CELL_DESCRIPTORS_5x5,
+            "cell_descriptors_7x5": CELL_DESCRIPTORS_7x5,
+            "cell_descriptors_7x7": CELL_DESCRIPTORS_7x7,
+            "grid_steps_7": list(GRID_STEPS_7),
         },
     )
 
