@@ -1,6 +1,6 @@
 # Issue 01: Multi-Variant Affect Grid UI Prototype (5×5 vs. 7×5 vs. 7×7)
 
-Status: ready-for-agent
+Status: done
 Type: prototype
 Author: Kenan
 Date: 2026-09-10
