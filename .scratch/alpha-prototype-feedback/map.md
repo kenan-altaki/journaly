@@ -17,6 +17,11 @@
   - Descriptor granularity: curated 2–3 precise adjectives per grid cell; instant fast-log on adjective selection.
   - Prototype 2 hosted on `prototype/ui-granularity-variants` branch off `prototype/fastapi-alpha-runner`.
 
+- **2026-09-10 — Three Core Pillars Decomposed into Dedicated Epics**:
+  - Issue 02 resolved and decomposed into two dedicated epics: Context Factor Grouping ([`.scratch/context-factor-grouping/`](../context-factor-grouping/map.md)) and Non-Punitive Discipline ([`.scratch/non-punitive-discipline/`](../non-punitive-discipline/map.md)).
+  - Affect Grid Granularity and Emotion Descriptors elevated to dedicated epic ([`.scratch/affect-grid-granularity/`](../affect-grid-granularity/map.md)) coordinating Prototype 2 (`prototype/ui-granularity-variants`).
+  - Ratified [ADR-0027](../../docs/adr/0027-bounded-nudges-and-pinned-factor-reminders.md) governing Bounded Nudges and Pinned Context Factors.
+
 ## Notes
 
 - Alpha is in-progress (30-day N-of-1). This map will grow as observations accumulate.
@@ -25,6 +30,6 @@
 
 ## Fog
 
-- Prototype 2 (UI granularity variants) not yet built.
-- Issue 02 (context factor grouping UI) open and ready for agent.
+- Prototype 2 (UI granularity variants) tracked in [`.scratch/affect-grid-granularity/`](../affect-grid-granularity/map.md).
+- Issue 02 resolved (superseded by dedicated epics).
 - Issue 03 (traditional journaling hierarchy) open, pending future design phase.
