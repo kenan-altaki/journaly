@@ -1,6 +1,6 @@
 # Issue 01: Raw Alpha Prototype UX Feedback and Second Prototype Requirements
 
-Status: needs-info
+Status: resolved
 Type: grilling
 Author: Kenan
 Date: 2026-09-09
@@ -52,8 +52,6 @@ User feedback gathered from 30-day solitary alpha dogfooding (`prototype/fastapi
 - **Q2 (Bedtime Daily Mood Re-notification Cadence)**: Adopted Option A. Bounded two-nudge cadence: initial invitation at Bedtime - 3h (e.g. 20:00), followed by a single accountability nudge at Bedtime - 30m (e.g. 22:30). Automatically transitions to Retrospective Log eligibility after midnight (per ADR-0014); hard cutoff at midday the following day.
 - **Q3 (Descriptor Granularity per Cell)**: Adopted Option A. Curated 2–3 precise adjectives per grid cell across all variants with instant fast-log (selecting an adjective logs immediately, or tapping "Log" records the bare coordinate).
 - **Q4 (Prototype 2 Hosting & Vessel)**: Adopted Option A. Branch `prototype/ui-granularity-variants` off `prototype/fastapi-alpha-runner`, integrating the floating variant switcher on top of the live FastAPI web runner.
-
-Status: ready-for-agent
 
 ## Comments
 - Kenan approved Round 1 and Round 2 recommended answers. Frontier is empty and shared understanding is reached.

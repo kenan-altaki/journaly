@@ -1,18 +1,26 @@
 # Issue 03: Discussion: Traditional Diary/Journaling vs. Affect Check-in UI Hierarchy
 
-Status: needs-info
+Status: resolved
 Type: grilling
 Author: Kenan
 Date: 2026-09-09
 Blocked by: 
 
 ## Objective
-Explore the relationship and top-level navigation hierarchy between traditional freeform long-form journaling (diary) and rapid affective check-ins (Affect Grid, Sleep Anchor, Daily Mood) per [ADR-0024](file:///home/kenan/Documents/MTI/journaly/docs/adr/0024-unified-reflective-journaling-and-compound-timeline-cards.md).
+Explore the relationship and top-level navigation hierarchy between traditional freeform long-form journaling (diary) and rapid affective check-ins (Affect Grid, Sleep Anchor, Daily Mood) per [ADR-0024](../../docs/adr/0024-unified-reflective-journaling-and-compound-timeline-cards.md).
 
-## Context & Questions for Future Discussion
-1. Should traditional journaling and affect check-ins be co-equal top-level tabs, or should journaling be an expandable reflection on check-ins?
-2. How do reflective prompts (e.g. adaptive prompts based on immediate grid coordinates) interact with unconstrained free writing?
-3. How should timeline display balance long text entries against short momentary emotion badges?
+## Grilling Decisions (2026-09-10)
+
+1. **Top-Level Navigation**: Adopted unified Timeline tab with central persistent `+` action sheet providing distinct entry doors: *Log Emotion* (Affect Grid), *Write Journal Entry* (blank canvas), and active anchor window triggers (*Sleep Anchor*, *Daily Mood*).
+2. **Title-less Journal Entries**: Completely eliminated title fields from database schema and UI. All reflections are pure, frictionless stream-of-consciousness text, identified by timestamp and opening excerpt. Milestone headers can be authored organically using Markdown `# Headings` within the body.
+3. **Ambient Adaptive Prompts**: Quiet suggestion chips float above the keyboard driven by a local deterministic Circumplex quadrant and context factor dictionary; zero cloud or LLM reliance.
+4. **Timeline Compound Card Density**: Bounded 3-line excerpt fading into an in-place expansion affordance.
+5. **Temporal Anchoring**: Compound Cards remain anchored to the timestamp of the originating affective event to preserve chronological narrative integrity.
+6. **Bi-Directional Decoupling Safety**: Standalone entries and affect check-ins can be linked or unlinked retroactively via contextual menus without data loss.
+7. **Unified Search**: Single search experience querying both SQLite FTS5 narrative text and affective descriptors/tags.
+
+Formally ratified in [ADR-0028](../../docs/adr/0028-titleless-journaling-ambient-prompts-and-timeline-hierarchy.md).
 
 ## Comments
-- Deferred from Round 1 of alpha prototype UX grilling for subsequent design phase.
+- Grilling completed 2026-09-10; frontier empty and shared understanding reached.
+

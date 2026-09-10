@@ -34,6 +34,14 @@ _Avoid_: Convert to note, reply, quote, attach note
 A Journal Entry created in direct association with an affective event (Momentary Emotion, Sleep Anchor, or Daily Mood), presented together with that event on the Timeline while maintaining independent persistence.
 _Avoid_: Attached note, comment, sub-entry, caption
 
+**Compound Card**:
+A cohesive Timeline presentation unit that renders an affective event together with its Linked Reflection in a single visual card container.
+_Avoid_: Merged card, grouped item, bundle, dual card
+
+**Standalone Entry**:
+A Journal Entry authored without linkage to an affective event, rendered as an independent narrative card on the Timeline.
+_Avoid_: Unlinked note, free entry, orphan entry
+
 ### Emotional States
 
 **Momentary Emotion**:

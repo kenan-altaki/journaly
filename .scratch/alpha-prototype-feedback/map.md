@@ -22,6 +22,14 @@
   - Affect Grid Granularity and Emotion Descriptors elevated to dedicated epic ([`.scratch/affect-grid-granularity/`](../affect-grid-granularity/map.md)) coordinating Prototype 2 (`prototype/ui-granularity-variants`).
   - Ratified [ADR-0027](../../docs/adr/0027-bounded-nudges-and-pinned-factor-reminders.md) governing Bounded Nudges and Pinned Context Factors.
 
+- **2026-09-10 — Traditional Journaling vs. Affect Check-in UI Hierarchy Settled ([ADR-0028](../../docs/adr/0028-titleless-journaling-ambient-prompts-and-timeline-hierarchy.md))**:
+  - Adopted unified Timeline tab with central multi-action sheet (`+`) providing distinct entry doors for unconstrained journal authoring alongside momentary affect check-ins and contextual anchors.
+  - Eliminated titles completely from `JournalEntry` domain model and UI; all reflections are pure, frictionless stream-of-consciousness text (with Markdown `# Heading` support within body).
+  - Adopted ambient, non-intrusive `Adaptive Prompt` suggestion chips floating above the keyboard driven by an offline deterministic circumplex dictionary; zero cloud/LLM dependency.
+  - Adopted bounded 3-line card preview with in-place expansion for compound cards and standalone entries.
+  - Preserved causal chronology by anchoring compound cards to the originating affect event timestamp.
+  - Sourced from [03-discussion-traditional-journaling-hierarchy.md](issues/03-discussion-traditional-journaling-hierarchy.md).
+
 ## Notes
 
 - Alpha is in-progress (30-day N-of-1). This map will grow as observations accumulate.
@@ -32,4 +40,5 @@
 
 - Prototype 2 (UI granularity variants) tracked in [`.scratch/affect-grid-granularity/`](../affect-grid-granularity/map.md).
 - Issue 02 resolved (superseded by dedicated epics).
-- Issue 03 (traditional journaling hierarchy) open, pending future design phase.
+- Issue 03 resolved (ratified in [ADR-0028](../../docs/adr/0028-titleless-journaling-ambient-prompts-and-timeline-hierarchy.md)).
+- All immediate feedback issues resolved; dogfooding alpha continues.
