@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journaly — A Calmer, Smarter Way to Understand Yourself</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --text-light: #6b7280;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --quad-yellow-bg: #fef3c7;
+      --quad-yellow-border: #fde68a;
+      --quad-yellow-text: #92400e;
+      --quad-red-bg: #fee2e2;
+      --quad-red-border: #fecaca;
+      --quad-red-text: #991b1b;
+      --quad-blue-bg: #dbeafe;
+      --quad-blue-border: #bfdbfe;
+      --quad-blue-text: #1e40af;
+      --quad-green-bg: #d1fae5;
+      --quad-green-border: #a7f3d0;
+      --quad-green-text: #065f46;
+      --quad-purple-bg: #ede9fe;
+      --quad-purple-border: #ddd6fe;
+      --quad-purple-text: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.6;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen container */
+    .document-container {
+      max-width: 840px;
+      margin: 2rem auto;
+      background: var(--bg-card);
+      padding: 3.5rem 4rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    /* Print action bar on screen */
+    .screen-action-bar {
+      max-width: 840px;
+      margin: 1.5rem auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .screen-action-bar span {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .print-btn {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .print-btn:hover {
+      background: #4338ca;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      color: var(--text-main);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Header & Hero */
+    .header-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+
+    .tagline {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .personal-intro {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1.1rem 1.4rem;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .personal-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Grid comparisons & feature cards */
+    .problem-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .problem-card {
+      background: #fef2f2;
+      border: 1px solid #fee2e2;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .problem-card h4 {
+      color: #991b1b;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .problem-card p {
+      color: #7f1d1d;
+      font-size: 0.85rem;
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
+
+    /* The Affect Grid Showcase */
+    .grid-showcase {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .affect-matrix-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.75rem;
+      position: relative;
+      margin: 1.25rem 0 0.5rem 0;
+    }
+
+    .matrix-quadrant {
+      padding: 1rem;
+      border-radius: 8px;
+      border-width: 1.5px;
+      border-style: solid;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .quad-high-unpleasant {
+      background: var(--quad-red-bg);
+      border-color: var(--quad-red-border);
+      color: var(--quad-red-text);
+    }
+
+    .quad-high-pleasant {
+      background: var(--quad-yellow-bg);
+      border-color: var(--quad-yellow-border);
+      color: var(--quad-yellow-text);
+    }
+
+    .quad-low-unpleasant {
+      background: var(--quad-blue-bg);
+      border-color: var(--quad-blue-border);
+      color: var(--quad-blue-text);
+    }
+
+    .quad-low-pleasant {
+      background: var(--quad-green-bg);
+      border-color: var(--quad-green-border);
+      color: var(--quad-green-text);
+    }
+
+    .matrix-quadrant h4 {
+      font-size: 0.95rem;
+      color: inherit;
+      margin-bottom: 0.25rem;
+    }
+
+    .matrix-quadrant p {
+      font-size: 0.82rem;
+      color: inherit;
+      opacity: 0.9;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .matrix-center-badge {
+      text-align: center;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      background: var(--quad-purple-bg);
+      border: 1px dashed var(--quad-purple-border);
+      border-radius: 8px;
+      color: var(--quad-purple-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Streams layout */
+    .stream-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .stream-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      background: #fafafa;
+    }
+
+    .stream-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+    }
+
+    .stream-card p {
+      font-size: 0.85rem;
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
+
+    /* Factors list */
+    .factors-pill-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.85rem 0 1.25rem 0;
+    }
+
+    .factor-pill {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Insights cards */
+    .insight-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .insight-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      color: #1e293b;
+    }
+
+    .insight-card p {
+      font-size: 0.86rem;
+      margin-bottom: 0;
+    }
+
+    /* Questions / Feedback Box */
+    .feedback-box {
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .feedback-box h3 {
+      color: #1e40af;
+      margin-top: 0;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feedback-list {
+      list-style-type: none;
+    }
+
+    .feedback-list li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
+
+    .feedback-list li::before {
+      content: "💬";
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      font-size: 0.9rem;
+    }
+
+    .doc-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Print Specific Styling */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm 12mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        font-size: 10pt !important;
+        color: #111827 !important;
+        line-height: 1.45 !important;
+      }
+
+      .screen-action-bar {
+        display: none !important;
+      }
+
+      .document-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+
+      h1 {
+        font-size: 20pt !important;
+        margin-bottom: 2pt !important;
+      }
+
+      h2 {
+        font-size: 12.5pt !important;
+        margin-top: 10pt !important;
+        margin-bottom: 5pt !important;
+        padding-bottom: 2pt !important;
+        page-break-after: avoid;
+      }
+
+      h3 {
+        font-size: 10.5pt !important;
+        margin-top: 8pt !important;
+        margin-bottom: 4pt !important;
+        page-break-after: avoid;
+      }
+
+      h4 {
+        font-size: 9.5pt !important;
+        margin-bottom: 2pt !important;
+      }
+
+      p {
+        font-size: 9pt !important;
+        line-height: 1.4 !important;
+        margin-bottom: 5pt !important;
+      }
+
+      .tagline {
+        font-size: 10.5pt !important;
+        margin-bottom: 8pt !important;
+      }
+
+      .header-badge {
+        padding: 2pt 6pt !important;
+        font-size: 7pt !important;
+        margin-bottom: 6pt !important;
+      }
+
+      .personal-intro {
+        font-size: 9pt !important;
+        padding: 7pt 10pt !important;
+        margin-bottom: 10pt !important;
+      }
+
+      .problem-cards {
+        gap: 6pt !important;
+        margin: 8pt 0 !important;
+      }
+
+      .problem-card {
+        padding: 7pt 9pt !important;
+      }
+
+      .problem-card p {
+        font-size: 8.2pt !important;
+      }
+
+      .grid-showcase {
+        padding: 8pt 10pt !important;
+        margin: 6pt 0 !important;
+      }
+
+      .affect-matrix-visual {
+        gap: 6pt !important;
+        margin: 6pt 0 4pt 0 !important;
+      }
+
+      .matrix-quadrant {
+        padding: 6pt 8pt !important;
+      }
+
+      .matrix-quadrant h4 {
+        font-size: 8.8pt !important;
+      }
+
+      .matrix-quadrant p {
+        font-size: 7.8pt !important;
+      }
+
+      .matrix-center-badge {
+        padding: 4pt 6pt !important;
+        font-size: 8pt !important;
+        margin-top: 4pt !important;
+      }
+
+      .stream-list {
+        gap: 6pt !important;
+        margin: 6pt 0 !important;
+      }
+
+      .stream-card {
+        padding: 7pt 9pt !important;
+      }
+
+      .stream-card p {
+        font-size: 8.2pt !important;
+      }
+
+      .factors-pill-container {
+        gap: 3.5pt !important;
+        margin: 5pt 0 6pt 0 !important;
+      }
+
+      .factor-pill {
+        padding: 1.5pt 5pt !important;
+        font-size: 7.5pt !important;
+      }
+
+      .insight-card {
+        padding: 6pt 9pt !important;
+        margin-bottom: 5pt !important;
+      }
+
+      .insight-card h4 {
+        font-size: 9pt !important;
+      }
+
+      .insight-card p {
+        font-size: 8.2pt !important;
+      }
+
+      .feedback-box {
+        padding: 9pt 12pt !important;
+        margin-top: 8pt !important;
+      }
+
+      .feedback-box h3 {
+        font-size: 10.5pt !important;
+        margin-bottom: 4pt !important;
+      }
+
+      .feedback-list li {
+        font-size: 8.3pt !important;
+        margin-bottom: 4pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .doc-footer {
+        margin-top: 8pt !important;
+        padding-top: 6pt !important;
+        font-size: 7.5pt !important;
+      }
+
+      /* Explicit Page Breaks */
+      .print-page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+
+      .problem-card, 
+      .matrix-quadrant, 
+      .stream-card, 
+      .insight-card,
+      .feedback-box,
+      .grid-showcase {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Only Print Bar -->
+  <div class="screen-action-bar">
+    <span>📄 Ready to print or share with friends & family</span>
+    <button class="print-btn" onclick="window.print()">
+      🖨️ Print / Save as PDF
+    </button>
+  </div>
+
+  <div class="document-container">
+    <header>
+      <div class="header-badge">Product Concept & Overview</div>
+      <h1>Meet Journaly</h1>
+      <div class="tagline">A calm, guilt-free way to understand your mind, mood, and daily life.</div>
+    </header>
+
+    <div class="personal-intro">
+      <p><strong>A quick note from me:</strong></p>
+      <p>Hey! I've been working on a new kind of journaling and mood-tracking app called <strong>Journaly</strong>. Most wellness apps out there either feel like an intimidating daily homework assignment or pester you with annoying notifications. I wrote this quick guide to walk you through what makes Journaly different and how it's designed to help. I would love to hear your honest feedback and thoughts!</p>
+    </div>
+
+    <section>
+      <h2>The Problem: Why Most Apps Don't Work</h2>
+      <p>If you've ever downloaded a journaling app or mood tracker, chances are you stopped using it after a week or two. There are four major reasons why:</p>
+
+      <div class="problem-cards">
+        <div class="problem-card">
+          <h4>❌ The "Streak Guilt" Trap</h4>
+          <p>Miss one busy day, and the app shouts: <em>"Streak broken! 🔥❌"</em> You feel judged, or you log fake entries just to keep the number alive.</p>
+        </div>
+        <div class="problem-card">
+          <h4>❌ The "Blank Page" Intimidation</h4>
+          <p>Traditional diaries demand a multi-paragraph essay. When you're tired at 10:30 PM, staring at an empty white screen feels like homework.</p>
+        </div>
+        <div class="problem-card">
+          <h4>❌ The "Smiley Face" Oversimplification</h4>
+          <p>Rating your day "3 out of 5 stars" tells you nothing. Panic/anger and exhausted depression are both "bad," but physiologically opposite.</p>
+        </div>
+        <div class="problem-card">
+          <h4>❌ The Privacy Nightmare</h4>
+          <p>Your deepest thoughts and vulnerabilities are uploaded to someone else's cloud servers, analyzed, or fed into remote AI models.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="print-page-break">
+      <h2>How Journaly Works: Emotions on Two Axes</h2>
+      <p>Instead of a simplistic 1-to-5 star rating, Journaly is grounded in proven affective psychology (Russell's Circumplex Model). Feelings don't exist on one slider—they exist on <strong>two natural dimensions</strong>:</p>
+
+      <ul style="margin-left: 1.4rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+        <li><strong>Valence (Horizontal):</strong> Does this state feel unpleasant (left) or pleasant (right)?</li>
+        <li><strong>Energy / Activation (Vertical):</strong> Is your body and mind lethargic (bottom) or energized/buzzing (top)?</li>
+      </ul>
+
+      <div class="grid-showcase">
+        <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">The 5×5 Affect Grid</div>
+        <p style="font-size: 0.82rem; margin-bottom: 0.5rem;">A 3-second check-in. Just tap the square that matches how you feel right now.</p>
+        
+        <div class="affect-matrix-visual">
+          <div class="matrix-quadrant quad-high-unpleasant">
+            <h4>🔴 High Energy · Unpleasant</h4>
+            <p>Anxious, stressed, tense, overwhelmed, angry, frustrated</p>
+          </div>
+          <div class="matrix-quadrant quad-high-pleasant">
+            <h4>🟡 High Energy · Pleasant</h4>
+            <p>Joyful, excited, motivated, triumphant, playful, creative</p>
+          </div>
+          <div class="matrix-quadrant quad-low-unpleasant">
+            <h4>🔵 Low Energy · Unpleasant</h4>
+            <p>Fatigued, burned out, sad, lonely, drained, melancholy</p>
+          </div>
+          <div class="matrix-quadrant quad-low-pleasant">
+            <h4>🟢 Low Energy · Pleasant</h4>
+            <p>Calm, serene, content, deeply peaceful, relaxed, grateful</p>
+          </div>
+        </div>
+
+        <div class="matrix-center-badge">
+          🟣 Center (0, 0) = Homeostasis: Balanced, centered, baseline equilibrium (nothing is wrong, just existing).
+        </div>
+      </div>
+
+      <p><strong>Sub-5-second check-in:</strong> You open the app, tap one square, and you're done. If you want to add an exact emotion word (like <em>Serene</em> or <em>Restless</em>), you can tap a chip, but you're never forced to write an essay.</p>
+    </section>
+
+    <section>
+      <h2>The 4 Daily Streams of Your Life</h2>
+      <p>Your mind operates on different rhythms throughout the day. Journaly separates your life into four clean streams:</p>
+
+      <div class="stream-list">
+        <div class="stream-card">
+          <h4>🌅 1. Morning Sleep Anchor</h4>
+          <p>When you first unlock your phone, rate sleep quality (1–5) and tap 1 button to record a dream before it evaporates. Poor sleep sets your day's baseline.</p>
+        </div>
+        <div class="stream-card">
+          <h4>⚡ 2. Momentary Check-in</h4>
+          <p>Takes 3 seconds. Tap the grid anytime during the day when something hits you (excitement before a meeting, afternoon coffee buzz, sudden stress).</p>
+        </div>
+        <div class="stream-card">
+          <h4>🌙 3. Evening Daily Mood</h4>
+          <p>A reflective bird's-eye view at bedtime: looking back across everything that happened, how was your overall day?</p>
+        </div>
+        <div class="stream-card">
+          <h4>📖 4. Freeform Journaling</h4>
+          <p>Completely title-less. Just open and write whatever is on your mind. If attached to a feeling, it folds into a cohesive card on your timeline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What Actually Drives Your Mood? (The 15 Factors)</h2>
+      <p>Instead of letting you type 300 messy hashtags like <em>#coffee</em> or <em>#traffic</em> that make patterns impossible to see, Journaly uses 15 standardized life factors grounded in behavioral science:</p>
+
+      <div class="factors-pill-container">
+        <span class="factor-pill">💼 Work</span>
+        <span class="factor-pill">🧹 Chores</span>
+        <span class="factor-pill">🚗 Commute</span>
+        <span class="factor-pill">👥 Social</span>
+        <span class="factor-pill">🏡 Family</span>
+        <span class="factor-pill">❤️ Partner</span>
+        <span class="factor-pill">✨ Dating</span>
+        <span class="factor-pill">🧘 Solitude</span>
+        <span class="factor-pill">😴 Sleep</span>
+        <span class="factor-pill">🏃 Exercise</span>
+        <span class="factor-pill">🥗 Nutrition</span>
+        <span class="factor-pill">🩺 Health</span>
+        <span class="factor-pill">📚 Growth</span>
+        <span class="factor-pill">🕊️ Mindfulness</span>
+        <span class="factor-pill">🎨 Hobbies</span>
+      </div>
+
+      <p style="font-size: 0.85rem;">Notice the thoughtful distinctions: <strong>Partner</strong> (domestic shared life) is separated from <strong>Dating</strong> (courtship, early apps); <strong>Work</strong> is separated from daily <strong>Chores</strong>; and <strong>Growth</strong> (intellectual challenge) is separated from <strong>Mindfulness</strong> (calming rest).</p>
+    </section>
+
+    <section class="print-page-break">
+      <h2>What Can Journaly Do For You? (The Real Benefits)</h2>
+      <p>As you use the app, its local mathematical engine begins to reveal patterns you would never notice on your own:</p>
+
+      <div class="insight-card">
+        <h4>📊 1. The Trigger Matrix: Uncovering What Actually Moves Your Needle</h4>
+        <p>It calculates your personal correlation: When you tag <em>Exercise</em>, does your mood jump $+0.4$ and energy jump $+0.6$? Does <em>Socializing</em> make you happy but drain your battery? It shows you real numbers without guessing.</p>
+      </div>
+
+      <div class="insight-card">
+        <h4>🧠 2. Busting "Recency Bias" (The End-of-Day Trap)</h4>
+        <p>Have you ever had bad traffic at 6:30 PM and went to bed thinking <em>"Today was a total disaster"</em>? Journaly compares your evening rating with the check-ins you made at 10 AM, 1 PM, and 4 PM. When it shows you were calm and happy all day until traffic, it gently proves your day wasn't ruined.</p>
+      </div>
+
+      <div class="insight-card">
+        <h4>⏱️ 3. Recovery Latency: How Resilient Are You?</h4>
+        <p>When you get hit with acute stress, how long does it take your body and mind to return to baseline? 45 minutes? 2 hours? Seeing that you consistently bounce back within 90 minutes builds immense emotional confidence.</p>
+      </div>
+
+      <div class="insight-card">
+        <h4>🛡️ 4. Gentle Safety Support</h4>
+        <p>If you ever log acute distress, Journaly doesn't diagnose or lecture you. A quiet card offers 5-4-3-2-1 sensory grounding, Box Breathing, and direct helpline contacts.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Privacy & Gentle Design</h2>
+      <p>Journaly is built with strict principles to protect your mental health and personal data:</p>
+
+      <ul style="margin-left: 1.4rem; margin-bottom: 1.25rem; color: var(--text-muted); font-size: 0.9rem;">
+        <li><strong>No Cloud, No Leaks:</strong> Your reflections and feelings are encrypted and stored solely on your device. Nobody else can ever read them.</li>
+        <li><strong>No Annoying Nags:</strong> Reminders are "Bounded Nudges"—at most two gentle invitations inside your evening window. As soon as you log, it goes silent.</li>
+        <li><strong>Permissive Grace:</strong> Fell asleep before logging your evening mood? You can log yesterday's mood until noon the next day without breaking any rules.</li>
+      </ul>
+    </section>
+
+    <div class="feedback-box">
+      <h3>Help Me Shape Journaly: A Few Questions For You</h3>
+      <p style="font-size: 0.9rem; color: #1e3a8a; margin-bottom: 1rem;">
+        I would love your honest perspective! You can jot down a few notes or just tell me over coffee:
+      </p>
+      <ul class="feedback-list">
+        <li><strong>Does this feel like something you would actually use?</strong> What part sounds most appealing or useful to you?</li>
+        <li><strong>Have you tried journaling or mood tracking before?</strong> If you stopped, what caused you to give up?</li>
+        <li><strong>What do you think of the 5×5 emotion grid</strong> (energy vs. pleasantness) compared to standard 1-to-5 star sliders or smiley faces?</li>
+        <li><strong>Is offline privacy (stored only on your phone, zero cloud) a huge plus for you,</strong> or would you be nervous about not having an automatic cloud backup?</li>
+        <li><strong>What would make you hesitate</strong> or stop you from using an app like this?</li>
+      </ul>
+    </div>
+
+    <footer class="doc-footer">
+      <div><strong>Journaly Project</strong> · Feedback & Overview Document</div>
+      <div>Designed for printing & sharing · 2026</div>
+    </footer>
+  </div>
+
+</body>
+</html>
