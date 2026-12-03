@@ -1,7 +1,9 @@
 ---
-status: accepted
+status: superseded by ADR-0029
 supersedes: ADR-0006
 ---
+
+> **Note (2026-10-17)**: Honoured, not reversed. The accessibility requirement below stands and is better served by ADR-0029's two independent 1D controls than by a 25-cell grid. The *measurement* rationale — that 5 steps match the limit of human self-report — is retired: the 44-day alpha confirmed self-report imprecision but located it in the user's aim rather than in the scale, and ADR-0029 removes the grid's measurement authority entirely. The 5×5 discretisation turns out to have been an implementation of a constraint rather than the constraint itself.
 
 # Discrete 5x5 Affect Grid as Universal Default
 

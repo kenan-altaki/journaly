@@ -7,7 +7,7 @@
 - **2026-09-09 — Round 1 UX Grilling Decisions (day 7 of alpha)**:
   - Adopted OhLife-style local notification pattern for Daily Mood: two-nudge bounded cadence (Bedtime − 3h invitation, Bedtime − 30m accountability nudge). Retrospective Log eligibility begins after midnight; hard cutoff at midday the following day (per ADR-0014).
   - Adopted opt-in accountability reminders for morning Sleep Anchor and evening Daily Mood windows. Strictly rejects coercive locking, mandatory gating, or forced meditation.
-  - Prototype 2 scope confirmed: multi-variant UI prototype for Affect Grid granularity (5×5 per-cell palettes vs. 7×5 vs. 7×7). Full spec: [spec.md](../spec.md).
+  - Prototype 2 scope confirmed: multi-variant UI prototype for Affect Grid granularity (5×5 per-cell palettes vs. 7×5 vs. 7×7). Full spec: [spec.md](spec.md).
   - Context Factor UI grouping deferred to research ([02-research-context-factor-grouping.md](issues/02-research-context-factor-grouping.md)).
   - Traditional journaling hierarchy deferred to future discussion ([03-discussion-traditional-journaling-hierarchy.md](issues/03-discussion-traditional-journaling-hierarchy.md)).
   - Full source: [01-raw-ux-feedback.md](issues/01-raw-ux-feedback.md).
@@ -30,15 +30,19 @@
   - Preserved causal chronology by anchoring compound cards to the originating affect event timestamp.
   - Sourced from [03-discussion-traditional-journaling-hierarchy.md](issues/03-discussion-traditional-journaling-hierarchy.md).
 
+- **2026-10-17 — Alpha concluded at 44 days; effort closed**:
+  - Dataset: 112 Momentary Emotions, 29 Daily Moods, 24 Sleep Anchors, 130 Journal Entries across 2026-09-04 → 10-17.
+  - [ADR-0009](../../docs/adr/0009-alpha-data-gathering-and-engine-feasibility-validation.md)'s feasibility question answered **feasible**; exit gate changed from elapsed days to power-per-factor ([ADR-0032](../../docs/adr/0032-measurement-provenance-and-statistical-power-gating.md)).
+  - Prototype 2's grid-resolution question **abolished rather than answered**: the 7×7 preference was uncontrolled (7×5 never used; 5×5 only used before per-cell palettes existed), and [ADR-0029](../../docs/adr/0029-polar-affect-model-with-descriptor-direction-and-user-intensity.md) removes cells altogether.
+  - [ADR-0028](../../docs/adr/0028-titleless-journaling-ambient-prompts-and-timeline-hierarchy.md) marked subject-confounded: 129 of 130 entries were captions (median 70.5 characters), 1 standalone.
+  - Context factor cleanup: `Personal` retired as pre-taxonomy residue, `Morning Anchor` reclassified as derived, `Commute`/`Nutrition` flagged unused ([ADR-0025](../../docs/adr/0025-fifteen-factor-canonical-context-taxonomy.md)).
+  - Approach reframed around [`docs/problem-statement.md`](../../docs/problem-statement.md); continuation moves to [`.scratch/affect-measurement-reliability/`](../affect-measurement-reliability/map.md).
+
 ## Notes
 
-- Alpha is in-progress (30-day N-of-1). This map will grow as observations accumulate.
-- Lessons learned from the FastAPI alpha runner prototype are to be captured here; implementation details of the prototype itself are documented on the `prototype/*` branches, not on `master`.
-- The handoff skill (`/handoff`) should be used at alpha conclusion to compact findings into a formal lessons-learned document.
+- Alpha concluded 2026-10-17 after 44 days. Findings and continuation live in [`.scratch/affect-measurement-reliability/`](../affect-measurement-reliability/map.md).
+- Lessons learned from the FastAPI alpha runner prototype are captured here; implementation details of the prototype itself are documented on the `prototype/*` branches, not on `master`.
 
 ## Fog
 
-- Prototype 2 (UI granularity variants) tracked in [`.scratch/affect-grid-granularity/`](../affect-grid-granularity/map.md).
-- Issue 02 resolved (superseded by dedicated epics).
-- Issue 03 resolved (ratified in [ADR-0028](../../docs/adr/0028-titleless-journaling-ambient-prompts-and-timeline-hierarchy.md)).
-- All immediate feedback issues resolved; dogfooding alpha continues.
+- Effort complete. All issues resolved; continuation tracked under [`.scratch/affect-measurement-reliability/`](../affect-measurement-reliability/map.md).

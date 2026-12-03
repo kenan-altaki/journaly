@@ -1,7 +1,9 @@
 ---
-status: accepted
+status: accepted (subject-confounded)
 supersedes: ADR-0011
 ---
+
+> **Note (2026-10-17)**: Contingent. The linkage and orphan-preservation mechanics below are sound and strongly supported by alpha usage. The surrounding assumption about how much narrative writing users want is subject-confounded — see ADR-0028. Journaling is a byproduct of the measurement effort, not its purpose; see [the problem statement](../problem-statement.md).
 
 # Unified Reflective Journaling and Compound Timeline Cards
 

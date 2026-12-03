@@ -6,7 +6,9 @@ An offline-first personal journaling and mood-tracking system. Journaly captures
 
 ## Domain Model
 
-Start here: [`CONTEXT.md`](CONTEXT.md) defines the canonical vocabulary for all domain concepts (Affect Grid, Momentary Emotion, Sleep Anchor, Daily Mood, Trigger Matrix, Linked Reflection, etc.). Use it as the reference when reading code, ADRs, or issues.
+Start here: [`docs/problem-statement.md`](docs/problem-statement.md) states what Journaly is actually trying to solve. Where an ADR disagrees with it, the ADR is wrong.
+
+Then [`CONTEXT.md`](CONTEXT.md), which defines the canonical vocabulary for all domain concepts (Bearing, Intensity, Emotion Descriptor, Momentary Emotion, Sleep Anchor, Daily Mood, Trigger Matrix, Linked Reflection, etc.). Use it as the reference when reading code, ADRs, or issues.
 
 ---
 
@@ -16,9 +18,13 @@ All architectural decisions live in [`docs/adr/`](docs/adr/). Key decisions by a
 
 | Area | ADR |
 | :--- | :--- |
+| Polar affect model (bearing · intensity · breadth) | [ADR-0029](docs/adr/0029-polar-affect-model-with-descriptor-direction-and-user-intensity.md) |
+| Lexicon-derived descriptors with measured borders | [ADR-0030](docs/adr/0030-lexicon-derived-descriptor-coordinates-with-measured-borders.md) |
+| Occurrence vs. record timestamps | [ADR-0031](docs/adr/0031-separated-occurrence-and-record-timestamps.md) |
+| Measurement provenance & power gating | [ADR-0032](docs/adr/0032-measurement-provenance-and-statistical-power-gating.md) |
 | Tech stack (React Native + Expo + SQLite) | [ADR-0002](docs/adr/0002-react-native-expo-sqlite.md) |
 | Local-only storage (no cloud) | [ADR-0001](docs/adr/0001-local-only-storage-with-encrypted-pc-export.md) |
-| Discrete 5×5 Affect Grid | [ADR-0018](docs/adr/0018-discrete-5x5-affect-grid-as-universal-default.md) |
+| Affect grid accessibility (superseded by ADR-0029) | [ADR-0018](docs/adr/0018-discrete-5x5-affect-grid-as-universal-default.md) |
 | Decoupled multi-stream timeline | [ADR-0024](docs/adr/0024-unified-reflective-journaling-and-compound-timeline-cards.md) |
 | 15-factor context taxonomy | [ADR-0025](docs/adr/0025-fifteen-factor-canonical-context-taxonomy.md) |
 | Emotional ambivalence & rapid multi-entry | [ADR-0026](docs/adr/0026-single-coordinate-affect-grid-invariance-and-rapid-multi-entry.md) |
@@ -44,7 +50,9 @@ Active research efforts, UX feedback, and open design questions live in [`.scrat
 
 | Effort | Status | Map |
 | :--- | :--- | :--- |
-| Alpha prototype feedback (30-day N-of-1) | In progress | [map.md](.scratch/alpha-prototype-feedback/map.md) |
+| Affect measurement reliability (Prototype 3) | Active — core effort | [map.md](.scratch/affect-measurement-reliability/map.md) |
+| Alpha prototype feedback (44-day N-of-1) | Closed → problem statement + ADR-0029–0032 | [map.md](.scratch/alpha-prototype-feedback/map.md) |
+| Affect grid granularity (Prototype 2) | Closed — question abolished by ADR-0029 | [map.md](.scratch/affect-grid-granularity/map.md) |
 | Context factors research | Resolved → ADR-0025 | [map.md](.scratch/context-factors-research/map.md) |
 | Emotional ambivalence research | Resolved → ADR-0026 | [map.md](.scratch/emotional-ambivalence-research/map.md) |
 
@@ -65,11 +73,13 @@ docker compose up --build
 ```
 
 The application will be running at:
+
 - **Interactive Alpha UI**: [http://localhost:8000](http://localhost:8000)
 - **Interactive OpenAPI / Swagger Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 - **Health Check**: [http://localhost:8000/api/health](http://localhost:8000/api/health)
 
 To run locally without Docker:
+
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000

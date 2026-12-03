@@ -1,6 +1,9 @@
 ---
-status: accepted
+status: provisional
+clarified by: ADR-0029
 ---
+
+> **Note (2026-10-17)**: Provisional pending re-validation against [the problem statement](../problem-statement.md), and clarified rather than overturned by ADR-0029. Under the polar model a query may surface several overlapping descriptors and the user may confirm several, but exactly one is primary and only the primary carries coordinate authority — one coordinate, many labels. The vector-cancellation protection argued below is preserved intact. Point 1's appeal to the sub-5-second budget is weakened: the problem statement now ranks reliability above speed.
 
 # Single-Coordinate Affect Grid Invariance and Rapid Multi-Entry
 

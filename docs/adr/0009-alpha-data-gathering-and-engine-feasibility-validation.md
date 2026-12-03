@@ -1,7 +1,12 @@
 ---
 status: accepted
+amended by: ADR-0032
 relates to: ADR-0013, ADR-0023
 ---
+
+> **Answer (2026-10-17)**: **Feasible.** Across 44 days and 112 Momentary Emotions, 6 of 15 context factors reached $N \ge 10$. ADR-0032 replaces the 30-day gate with a power-per-factor gate and splits engine soundness from per-row trustworthiness, so factors that are rarely or never encountered no longer block completion. Two caveats the alpha exposed: `Sleep`'s apparent $N = 10$ was 9 system-attached artefacts over 1 genuine selection, and the sub-5-second criterion has zero evidence because tap latency was displayed but never persisted.
+
+> The divergence between Predicted Daily Score and subjective Daily Mood described below is additionally promoted to Journaly's only available convergent-validity check on affect labelling — see [the problem statement](../problem-statement.md).
 
 # Alpha Data Gathering and Engine Feasibility Validation
 
